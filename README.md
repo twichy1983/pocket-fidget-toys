@@ -4,7 +4,7 @@ Six 3D fidget toys for your phone, in one web page.
 
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
-- **Pop:** a rainbow pop-it. Flip it over and pop it again.
+- **Pop:** a pop-it in 21 shapes, from a unicorn to the word FIDGET. Keep it rainbow, pick one color, or paint it yourself. Pop them all and it flips over to go again.
 - **Spin:** a metal fidget spinner. Spin it fast for long enough and it glows, then catches fire. Grab the extinguisher to put it out.
 - **Click:** a plate with a rocker switch, a dial, a thumb stick, four keys and a slider.
 - **Jelly:** a wet, squishy jelly to poke and stretch.
