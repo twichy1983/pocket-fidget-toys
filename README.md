@@ -1,6 +1,6 @@
 # Pocket fidget toys
 
-Four 3D fidget toys for your phone, in one web page.
+Five 3D fidget toys for your phone, in one web page.
 
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
@@ -8,6 +8,7 @@ Four 3D fidget toys for your phone, in one web page.
 - **Spin:** a metal fidget spinner. Spin it fast for long enough and it glows, then catches fire. Grab the extinguisher to put it out.
 - **Click:** a plate with a rocker switch, a dial, a thumb stick, four keys and a slider.
 - **Jelly:** a wet, squishy jelly to poke and stretch.
+- **Butter:** a slow-rise foam butter stick. Squeeze it, pinch it or stretch it, and it slowly puffs back up.
 
 Turn your sound on. Some phones vibrate too.
 

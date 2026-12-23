@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pocket fidget toys</title>
-<meta name="claude:search" content="A one-screen fidget toy app for a phone, with four realistic 3D touch toys: a rainbow silicone pop-it, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, and a translucent soft-body jelly with a face. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
+<meta name="claude:search" content="A one-screen fidget toy app for a phone, with five realistic 3D touch toys: a rainbow silicone pop-it, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face, and a slow-rise foam butter stick that keeps its dents and slowly puffs back up. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#2a2530);--on:light-dark(#fff,#1d1a26);
---pop:light-dark(#ffcb3d,#3d2c04);--spin:light-dark(#62b4f5,#082a47);--click:light-dark(#ff8a68,#481a0d);--goo:light-dark(#ffb1c8,#451226)}
+--pop:light-dark(#ffcb3d,#3d2c04);--spin:light-dark(#62b4f5,#082a47);--click:light-dark(#ff8a68,#481a0d);--goo:light-dark(#ffb1c8,#451226);--butter:light-dark(#8adcbd,#0b3427)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
 body{margin:0;overflow:hidden;position:relative;color:var(--ink);background:var(--pop);font:500 16px/1.3 Fredoka,ui-rounded,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-body[data-toy=spin]{background:var(--spin)}body[data-toy=click]{background:var(--click)}body[data-toy=goo]{background:var(--goo)}
+body[data-toy=spin]{background:var(--spin)}body[data-toy=click]{background:var(--click)}body[data-toy=goo]{background:var(--goo)}body[data-toy=butter]{background:var(--butter)}
 body.dim{--ink:#fff6e8;--on:#1d1a26;--paper:#2a2530}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
@@ -25,16 +25,16 @@ h1{font-size:30px;font-weight:600;line-height:1.05;margin:0}
 #sound:active{transform:scale(.92)}
 #sound svg{width:26px;height:26px;display:block;margin:auto}
 #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
-nav{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 28px),420px);height:70px;padding:6px;border-radius:35px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-nav i{position:absolute;left:6px;top:6px;width:calc(25% - 3px);height:58px;border-radius:29px;background:var(--ink);transform:translateX(calc(var(--n,0)*100%));transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
+nav{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 28px),420px);height:70px;padding:6px;border-radius:35px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav i{position:absolute;left:6px;top:6px;width:calc(20% - 2.4px);height:58px;border-radius:29px;background:var(--ink);transform:translateX(calc(var(--n,0)*100%));transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
 nav button{position:relative;border-radius:29px;display:grid;place-content:center;justify-items:center;gap:1px;font-size:14px;transition:color .2s}
 nav button[aria-pressed=true]{color:var(--on)}
 nav svg{width:26px;height:26px;fill:currentColor}
 .keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ring{position:absolute;left:0;top:0;border:4px solid var(--ink);border-radius:50%;box-shadow:0 0 0 3px var(--paper);pointer-events:none;display:none}
 @media(orientation:landscape) and (max-height:500px){
-nav{left:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);width:76px;height:min(calc(100% - 28px),340px);grid-template:repeat(4,minmax(0,1fr))/1fr}
-nav i{width:64px;height:calc(25% - 3px);transform:translateY(calc(var(--n,0)*100%))}header{padding-right:108px}}
+nav{left:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);width:76px;height:min(calc(100% - 28px),360px);grid-template:repeat(5,minmax(0,1fr))/1fr}
+nav i{width:64px;height:calc(20% - 2.4px);transform:translateY(calc(var(--n,0)*100%))}header{padding-right:108px}}
 @media(prefers-reduced-motion:reduce){nav i,#sound,nav button{transition:none}}
 </style>
 </head>
@@ -54,12 +54,14 @@ nav i{width:64px;height:calc(25% - 3px);transform:translateY(calc(var(--n,0)*100
   <div id="a-fader" tabindex="0" role="slider" aria-label="Notched slider" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4"></div>
 </div>
 <div class="keys" id="k-goo" hidden><button aria-label="Jelly. Press space to poke it, or an arrow key to pull it."></button></div>
+<div class="keys" id="k-butter" hidden><button aria-label="Butter squishy. Press space to squeeze it, or an arrow key to dent one part. It slowly rises again."></button></div>
 <div id="ring"></div>
 <nav aria-label="Toys"><i></i>
   <button data-t="pop"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="4.500"/><circle cx="17" cy="7" r="4.500"/><circle cx="7" cy="17" r="4.500"/><path fill-rule="evenodd" d="M17 12.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5a2.500 2.500 0 0 1 0-5z"/></svg>Pop</button>
   <button data-t="spin"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="5"/><circle cx="5.500" cy="17" r="5"/><circle cx="18.500" cy="17" r="5"/><circle cx="12" cy="13" r="4.500"/></svg>Spin</button>
   <button data-t="click"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8 5h8a7 7 0 0 1 0 14H8A7 7 0 0 1 8 5zm8 2.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9z"/></svg>Click</button>
   <button data-t="goo"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 4c6 0 9.500 5 9.500 10.500 0 4-2 5.500-9.500 5.500s-9.500-1.500-9.500-5.500C2.500 9 6 4 12 4zM8.500 11a1.500 1.700 0 1 0 0 3.400a1.500 1.700 0 0 0 0-3.400zm7 0a1.500 1.700 0 1 0 0 3.400a1.500 1.700 0 0 0 0-3.400z"/></svg>Jelly</button>
+  <button data-t="butter"><svg viewBox="0 0 24 24"><path d="M7.300 5h13.200c.8 0 1.200.8.7 1.400L18 10.300H2.700l3.400-4.700C6.400 5.200 6.800 5 7.300 5zM2 12.100h15.200V19H3.500A1.500 1.500 0 0 1 2 17.500zM19 11.900l3-3.700v5.900c0 .4-.1.700-.4 1L19 18.300z"/></svg>Butter</button>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script>
@@ -70,13 +72,13 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(store,300)};
 addEventListener('pagehide',store);
 
-/* ---------- sound: pop, spin and click are live synth tones; the jelly, fire and extinguisher play buffers made once, with a few variations ---------- */
+/* ---------- sound: pop, spin and click are live synth tones; the jelly, butter, fire and extinguisher play buffers made once, with a few variations ---------- */
 let ac,noise,bus,room;const fx={},sr=44100,rnd=()=>random()*2-1,bank=(()=>{
   const make=(d,init)=>{const b=new AudioBuffer({length:sr*d|0,sampleRate:sr}),o=b.getChannelData(0),f=init();for(let i=0;i<o.length;i++)o[i]=f(i/sr)*min(1,(o.length-i)/200);return b};
   const band=q=>{let a=0,b=0;return(x,f)=>{const g=2*sin(PI*min(f,sr/6.5)/sr);b+=g*a;a+=g*(x-b-q*a);return a}};
@@ -122,6 +124,13 @@ let ac,noise,bus,room;const fx={},sr=44100,rnd=()=>random()*2-1,bank=(()=>{
     slime(o,0,3.08,.6,SQUELCH,(u,t)=>W(t+.12),u=>1.1+.42*sin(u*37+a));
     for(let t=.1;t<2.9;t+=.3+random()*.4)slime(o,t,.16,.9,SPLAT,(u,t)=>smooth(0,.01,t)*exp(-t/.045),()=>.85+random()*.02);
     let e=0,i=0;for(const x of o)e+=x*x;e=.17/Math.sqrt(e/o.length);return()=>Math.tanh(o[i++]*e)})];
+  /* butter is dense dry foam: a dull doughy thump going in, and a dry sticky patter coming off. No wet squelch and no notes */
+  const DOUGH=[260,.7,.25,1,9,.45,1.6,16,.5,-10,2,9,-1,-22,-32,-40,-50,-50],
+    dull=(o,at,d,v,lo,mid)=>{const l=band(.9),m=band(.8),s=at*sr|0;let p=0,q=0;for(let i=s;i<min(o.length,s+d*sr);i++){const t=(i-s)/sr,e=smooth(0,.009,t)*exp(-t/(d*.24));p+=.085*(l(rnd(),lo*(.75+.5*exp(-t*22)))*1.5+m(rnd(),mid*(.7+.6*exp(-t*18)))*1.1-p);q+=.085*(p-q);o[i]+=q*e*v*1.5}};
+  b.pat=()=>many(5,()=>goo(.5,.34,o=>{const c=.88+random()*.26;dull(o,0,.3,1,150*c,400*c);dull(o,.055+random()*.03,.3,.5,190*c,520*c);slime(o,.02,.4,.4,DOUGH,(u,t)=>smooth(0,.03,t)*exp(-t/.11),u=>c*(1.5-.7*u));slime(o,.01,.16,.03,PEEL,(u,t)=>exp(-t/.05))}));
+  b.tack=()=>many(5,()=>goo(.42,.3,o=>{const c=.88+random()*.26,g=.05+random()*.05;slime(o,0,.2,1,PEEL,(u,t)=>sin(PI*u)*(.35+.65*cos(PI*t/g)**2),()=>.8*c);slime(o,.03,.12,.35,SPLAT,u=>sin(PI*u),()=>.7*c);dull(o,.09,.24,.35,170*c,430*c)}));
+  b.dough=()=>[loop(2.6,()=>{const o=new Float32Array(sr*2.9|0);let g=0;for(let t=0;t<2.7;t+=.13+random()*.17){g=.45+random()*.6;dull(o,t,.3,g,130+random()*80,340+random()*200);if(random()<.5)slime(o,t+random()*.05,.09,.05*g,PEEL,u=>sin(PI*u))}
+    slime(o,0,2.88,.35,DOUGH,(u,t)=>.4+.6*sin(t*9+2*sin(t*3.1))**2,u=>1.15+.3*sin(u*31));let e=0,i=0;for(const x of o)e+=x*x;e=.17/Math.sqrt(e/o.length);return()=>Math.tanh(o[i++]*e)})];
   b.fire=()=>[loop(3.4,()=>{const lo=band(1.1),mid=band(.8),pop=band(.55);let a=0,g=0,c=0,f=2e3,e=0;return()=>{a+=.0006*(rnd()-a);g+=.0009*(rnd()-g);
     if(random()<15/sr){c=random()**3*1.5+.12;f=1300+random()*4200;e=exp(-1/(sr*(.0012+random()*.004)))}c*=e;
     return lo(rnd(),150)*(.5+a*16)*.55+mid(rnd(),620+g*9e3)*.13*(1+g*14)+pop(rnd(),f)*c}})];
@@ -193,14 +202,15 @@ function snap(freq,vol,dur=.03){
 const buzz=ms=>{if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate?.(ms)}catch{}};
 
 /* ---------- shell ---------- */
-const NAMES={pop:'Pop it',spin:'Spinner',click:'Switches',goo:'Jelly'},ORDER=Object.keys(NAMES),num=x=>x.toLocaleString();
+const NAMES={pop:'Pop it',spin:'Spinner',click:'Switches',goo:'Jelly',butter:'Butter'},ORDER=Object.keys(NAMES),num=x=>x.toLocaleString();
 let rpmNow=0,fireNow='';
 function stat(){
   $('stat').textContent={
     pop:()=>st.pops?`${num(st.pops)} pop${st.pops===1?'':'s'}`:'Tap or slide across the bubbles',
     spin:()=>fireNow||(rpmNow||st.best?`${num(rpmNow)} rpm, best ${num(st.best)}`:'Flick it, then flick again to go faster'),
     click:()=>st.clicks?`${num(st.clicks)} click${st.clicks===1?'':'s'}`:'Everything here moves',
-    goo:()=>st.stretch?`Longest stretch ${num(st.stretch)}%`:'Poke it, or grab and pull'
+    goo:()=>st.stretch?`Longest stretch ${num(st.stretch)}%`:'Poke it, or grab and pull',
+    butter:()=>st.squish?`${num(st.squish)} squish${st.squish===1?'':'es'}`:'Hold to squeeze, then watch it rise'
   }[st.toy]();
 }
 const snd=$('sound');snd.setAttribute('aria-pressed',st.sound);
@@ -254,12 +264,12 @@ Object.assign(key.shadow.camera,{near:1,far:18});
 const fitShadow=(k,x=0,y=0)=>{key.position.set(x-3.6,y+5,8.4);key.target.position.set(x,y,0);Object.assign(key.shadow.camera,{left:-k,right:k,top:k,bottom:-k}).updateProjectionMatrix();key.shadow.radius=.207/k};scene.add(key,key.target);
 
 /* table top: lit colour, soft contact darkening and a glow for light passing through the jelly */
-const wu={uAO:{value:new T.Vector4(1,1,1,0)},uGlow:{value:new T.Vector4(0,0,1,0)},uGlowC:{value:C('#ff2f6d')},uShade:{value:C('#000')}};
+const wu={uAO:{value:new T.Vector4(1,1,1,0)},uGlow:{value:new T.Vector4(0,0,1,0)},uGlowC:{value:C('#ff2f6d')},uShade:{value:C('#000')},uTurn:{value:new T.Vector2(1,0)}};
 const tableM=new T.MeshStandardMaterial({color:'#fff',roughness:.92,dithering:true});
 tableM.onBeforeCompile=s=>{Object.assign(s.uniforms,wu);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vT;').replace('#include <begin_vertex>','#include <begin_vertex>\nvT=position.xy;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vT;uniform vec4 uAO,uGlow;uniform vec3 uGlowC,uShade;')
-  .replace('#include <color_fragment>',`vec2 aq=abs(vT)-uAO.xy+uAO.z;float ad=length(max(aq,0.))+min(max(aq.x,aq.y),0.)-uAO.z;
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vT;uniform vec4 uAO,uGlow;uniform vec3 uGlowC,uShade;uniform vec2 uTurn;')
+  .replace('#include <color_fragment>',`vec2 aq=abs(vec2(dot(vT,uTurn),dot(vT,vec2(-uTurn.y,uTurn.x))))-uAO.xy+uAO.z;float ad=length(max(aq,0.))+min(max(aq.x,aq.y),0.)-uAO.z;
   diffuseColor.rgb*=1.-uAO.w*exp(-max(ad+.12,0.)*2.6);diffuseColor.rgb*=mix(1.06,.74,smoothstep(1.,11.,length(vT*vec2(1.,.8))));
   vec2 gq=(vT-uGlow.xy)/uGlow.z;totalEmissiveRadiance+=uGlowC*uGlow.w*exp(-dot(gq,gq));`)
   .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.directDiffuse=max(reflectedLight.directDiffuse,diffuseColor.rgb*uShade);')};
@@ -712,6 +722,11 @@ function Click(){
   return self;
 }
 
+/* smooth normals for a soft toy whose vertices move */
+function smoothNormals(pos,nor,idx){nor.fill(0);for(let i=0;i<idx.length;i+=3){const a=idx[i]*3,b=idx[i+1]*3,c=idx[i+2]*3,ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;
+  nor[a]+=x;nor[a+1]+=y;nor[a+2]+=z;nor[b]+=x;nor[b+1]+=y;nor[b+2]+=z;nor[c]+=x;nor[c+1]+=y;nor[c+2]+=z}
+  for(let i=0;i<nor.length;i+=3){const l=hypot(nor[i],nor[i+1],nor[i+2])||1;nor[i]/=l;nor[i+1]/=l;nor[i+2]/=l}}
+
 /* ================= jelly ================= */
 function Goo(){
   const group=new T.Group();
@@ -726,9 +741,7 @@ function Goo(){
   const start=new Uint32Array(N+1),list=[];nb.forEach((s,i)=>{list.push(...s);start[i+1]=list.length});const adj=new Uint16Array(list);
   const volume=()=>{let v=0;for(let i=0;i<idx.length;i+=3){const a=idx[i]*3,b=idx[i+1]*3,c=idx[i+2]*3;v+=pos[a]*(pos[b+1]*pos[c+2]-pos[b+2]*pos[c+1])-pos[a+1]*(pos[b]*pos[c+2]-pos[b+2]*pos[c])+pos[a+2]*(pos[b]*pos[c+1]-pos[b+1]*pos[c])}return v/6};
   const V0=volume();
-  function normals(){nor.fill(0);for(let i=0;i<idx.length;i+=3){const a=idx[i]*3,b=idx[i+1]*3,c=idx[i+2]*3,ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2],vx=pos[c]-pos[a],vy=pos[c+1]-pos[a+1],vz=pos[c+2]-pos[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;
-      nor[a]+=x;nor[a+1]+=y;nor[a+2]+=z;nor[b]+=x;nor[b+1]+=y;nor[b+2]+=z;nor[c]+=x;nor[c+1]+=y;nor[c+2]+=z}
-    for(let i=0;i<nor.length;i+=3){const l=hypot(nor[i],nor[i+1],nor[i+2])||1;nor[i]/=l;nor[i+1]/=l;nor[i+2]/=l}}
+  const normals=()=>smoothNormals(pos,nor,idx);
   normals();
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(nor,3).setUsage(T.DynamicDrawUsage));g.setIndex(new T.BufferAttribute(idx,1));g.boundingSphere=new T.Sphere(V(0,0,1),8);g.boundingBox=new T.Box3(V(-8,-8,-1),V(8,8,8));
   const jelly=part(g,mat({color:'#ff9cc4',roughness:.07,transmission:1,thickness:1.5,ior:1.38,attenuationColor:C('#ff3a86'),attenuationDistance:1,clearcoat:1,clearcoatRoughness:.03}),group);jelly.receiveShadow=false;
@@ -795,14 +808,119 @@ function Goo(){
   return self;
 }
 
+/* ================= butter ================= */
+/* slow-rise foam: it keeps every dent, then takes about ten seconds to puff back up */
+function Butter(){
+  const group=new T.Group(),body=new T.Group(),turn=1.05,cT=cos(turn),sT=sin(turn);group.add(body);body.rotation.z=turn;
+  /* a rounded box with shared vertices; X, Y and Z are half sizes, the stick lies along x */
+  const X=2.35,Y=.86,Z=.74,R=.1,rest=[],nrm=[],uv=[],ids=new Map(),tri=[];
+  const ticks=(h,n)=>{const e=[4,3,2,1].map(i=>R*Math.tan(i*PI/16));return[...e.map(q=>-h+R-q),...Array.from({length:n+1},(_,i)=>(h-R)*(2*i/n-1)),...e.reverse().map(q=>h-R+q)]};
+  const ax=ticks(X,58),ay=ticks(Y,20),az=ticks(Z,17),nx=ax.length,ny=ay.length,nz=az.length;
+  const vert=(i,j,k)=>{const q=i+j*99+k*9801;if(!ids.has(q)){
+      const p=[ax[i],ay[j],az[k]],c=[clamp(p[0],R-X,X-R),clamp(p[1],R-Y,Y-R),clamp(p[2],R-Z,Z-R)],d=p.map((v,a)=>v-c[a]),l=hypot(...d),n=d.map(v=>v/l),o=c.map((v,a)=>v+n[a]*R);
+      /* the print is one sheet folded over the top and the front side */
+      const t=n[2]<-.5?2*Y+2*Z+.5:Y-o[1]+(o[1]>0?-1:1)*(Z-o[2]);
+      ids.set(q,rest.length/3);rest.push(...o);nrm.push(...n);uv.push((o[0]+X+(abs(n[0])>.8?sign(n[0])*(Z-o[2]+.1):0))/(2*X),1-t/(2*Y+2*Z))}
+    return ids.get(q)};
+  const wall=(n,m,f,flip)=>{for(let i=0;i<n-1;i++)for(let j=0;j<m-1;j++){const a=f(i,j),b=f(i+1,j),c=f(i+1,j+1),d=f(i,j+1);flip?tri.push(a,d,c,a,c,b):tri.push(a,b,c,a,c,d)}};
+  wall(nx,ny,(i,j)=>vert(i,j,nz-1));wall(nx,ny,(i,j)=>vert(i,j,0),1);wall(nx,nz,(i,k)=>vert(i,0,k));wall(nx,nz,(i,k)=>vert(i,ny-1,k),1);wall(ny,nz,(j,k)=>vert(nx-1,j,k));wall(ny,nz,(j,k)=>vert(0,j,k),1);
+  const N=rest.length/3,idx=new Uint16Array(tri),F=n=>new Float32Array(n),pos=F(N*3),nor=F(N*3),col=F(N*3).fill(1),base=F(N*3),S=F(N*3),fold=F(N*2),shut=F(N*2),bow=F(N*2);
+  /* squeeze (K) and lengthwise squash (M, below 0 is stretched) along the stick */
+  const NB=73,K=F(NB),M=F(NB),wide=F(NB),run=F(NB),step=2*X/(NB-1),binX=b=>b*step-X;
+  /* where the foam creases when it is crushed; a fresh pattern each time it has fully risen */
+  function crumple(){const p=Array.from({length:9},()=>random()*TAU);
+    for(let i=0;i<N;i++){const x=rest[i*3],th=atan2(rest[i*3+2]/Z,rest[i*3+1]/Y),cap=1-.8*abs(nrm[i*3]);
+      const v=abs(sin(3*th+.9*sin(x*1.15+p[0])+.45*sin(x*2.5+p[1])+p[2])),u=abs(sin(x*4.6+.8*sin(th+p[3])+.45*sin(2*th+p[4]))),m=.3+.7*smooth(-.5,1,sin(2*th+x*.9+p[5])+.6*sin(x*1.7-th+p[6]));
+      fold[i*2]=(v**.65-.72)*m*cap;shut[i*2]=smooth(.42,0,v)*m*cap;fold[i*2+1]=(u**.65-.72)*(.45+.55*m)*cap;shut[i*2+1]=smooth(.42,0,u)*(.45+.55*m)*cap;
+      bow[i*2]=sin(x*1.5+p[7]);bow[i*2+1]=sin(x*1.2+p[8])}}
+  crumple();
+  function shape(){
+    for(let b=0;b<NB;b++){let s=0,n=0;for(let d=-9;d<=9;d++){const q=b+d;if(q>=0&&q<NB){s+=K[q];n++}}wide[b]=s/n;run[b]=b?run[b-1]+step*(1+.09*(K[b]+K[b-1])/2-(M[b]+M[b-1])*(M[b]>0?.27:.3)):0}
+    const mid=run[NB>>1];
+    for(let i=0;i<N;i++){const j=i*3,x=rest[j],y=rest[j+1],z=rest[j+2],e=clamp((x+X)/step,0,NB-1.001),b=e|0,t=e-b,k=K[b]+(K[b+1]-K[b])*t,m=M[b]+(M[b+1]-M[b])*t,w=max(0,wide[b]-k),L=run[b]+(run[b+1]-run[b])*t-mid;
+      const u=abs(y)/Y,v=abs(z)/Z,rd=1+((max(u,v)/(hypot(u,v)||1))*1.05-1)*min(1,k*.85+wide[b]*.35+abs(m)*.35),g=m>0?1+.13*m:1+.3*m;
+      const sy=(1-.5*k)*g+.12*w,sz=(1-.44*k)*g+.08*w,a=.42*k*bow[i*2+1],c=cos(a),s=sin(a),q=.2*(k*(1.6-.6*k)*fold[i*2]+max(0,m)*fold[i*2+1]);
+      const yy=y*rd*sy,zz=z*rd*sz;
+      base[j]=L+nrm[j]*q;base[j+1]=yy*c-zz*s+.15*k*bow[i*2]+nrm[j+1]*q;base[j+2]=max(.006,Z*sz+yy*s+zz*c+.05*k+nrm[j+2]*q);
+      const d=1-min(1,(k*shut[i*2]+max(0,m)*shut[i*2+1])*1.1);col[j]=.9+.1*d;col[j+1]=.72+.28*d;col[j+2]=.4+.6*d;
+      pos[j]=base[j]+S[j];pos[j+1]=base[j+1]+S[j+1];pos[j+2]=max(z>-.5*Z?.16+.1*(z/Z+.5):.006,base[j+2]+S[j+2])}
+    smoothNormals(pos,nor,idx)}
+  shape();
+  /* printed foam */
+  const pic=document.createElement('canvas');pic.width=1536;pic.height=1046;
+  const tex=new T.CanvasTexture(pic);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
+  (function print(){const c=pic.getContext('2d'),q=1536/(2*X),ink='#1c78b4',face='Arial,Helvetica,Roboto,sans-serif';c.fillStyle='#fef0a2';c.fillRect(0,0,1536,1046);
+    const say=(t,x,y,h,w=0,a='left')=>{c.font=`900 ${h*q}px ${face}`;c.textAlign=a;c.save();c.translate((x+X)*q,(Y-y)*q);if(w)c.scale(w*q/c.measureText(t).width,1);c.fillText(t,0,0);c.restore()};
+    c.fillStyle=ink;c.textBaseline='alphabetic';say('BUTTER',-1.98,-.12,.74,2.3);say('SALTED',-1.95,-.47,.24,.86);say('4 OZ.',.92,.06,.46,1.05);say('NET WT (113 g)',.92,-.3,.2,1.1);
+    /* tablespoon marks along the front */
+    c.fillRect(.32*q,(2*Y+.26)*q,(2*X-.64)*q,.022*q);for(let i=0;i<=8;i++)c.fillRect((.32+i*(2*X-.64)/8-.011)*q,(2*Y+.26)*q,.022*q,(i%4?.2:.34)*q);
+    c.save();c.translate(0,0);for(let i=1;i<=8;i++)say(String(i),-X+.32+(i-.5)*(2*X-.64)/8,-Y-.78,.25,0,'center');c.restore();say('TABLESPOONS',0,-Y-1.12,.16,1.3,'center');
+    /* ink sits a little unevenly on foam */
+    c.globalAlpha=.16;c.fillStyle='#fef0a2';for(let i=0;i<5200;i++)c.fillRect(random()*1536,random()*1046,1+random()*3,1+random()*2);c.globalAlpha=1;tex.needsUpdate=true})();
+  const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),d=x.createImageData(256,256);for(let i=0;i<65536;i++){const v=140+random()*70-(random()<.03?70:0);d.data.set([v,v,v,255],i*4)}x.putImageData(d,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(4.2,2.9);return t})();
+  const geo=new T.BufferGeometry();for(const[n,a,s]of[['position',pos,3],['normal',nor,3],['color',col,3]])geo.setAttribute(n,new T.BufferAttribute(a,s).setUsage(T.DynamicDrawUsage));
+  geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(new T.BufferAttribute(idx,1));geo.boundingSphere=new T.Sphere(V(0,0,1),8);
+  part(geo,mat({map:tex,vertexColors:true,roughness:.66,sheen:.3,sheenRoughness:.5,sheenColor:C('#fff0b0'),emissive:'#ffd460',emissiveMap:tex,emissiveIntensity:.33,bumpMap:grain,bumpScale:.35}),body);
+
+  const fing=new Map();let pinch=null,rubbed=0,rub=0,heard=0,loose=[],top=0;
+  /* the line under a finger, in the stick's own directions */
+  const line=(x,y)=>{const r=aimRay(x,y),o=r.origin,d=r.direction;return[o.x*cT+o.y*sT,o.y*cT-o.x*sT,o.z,d.x*cT+d.y*sT,d.y*cT-d.x*sT,d.z]};
+  const flat=f=>{const p=at(f.x,f.y,Z*1.4);return[p.x*cT+p.y*sT,p.y*cT-p.x*sT]};
+  /* nearest foam under the line: depth along it and place along the stick, or nothing */
+  const touch=l=>{let s0=1e9,xs=0;for(let i=0;i<N;i++){const j=i*3,a=base[j]-l[0],b=base[j+1]-l[1],c=base[j+2]-l[2],s=a*l[3]+b*l[4]+c*l[5];if(s<s0&&a*a+b*b+c*c-s*s<.02){s0=s;xs=rest[j]}}return s0<1e9?[s0,xs]:null};
+  const land=f=>{f.t=0;f.on=true;f.deep=0;st.squish++;save();stat();play('pat',{vol:.62,rate:.94+random()*.14,pan:(f.x/W-.5)*.6,wet:.12});buzz(12)};
+  const self={group,fit:[4.02,5.1],z:.6,pitch:.74,bg:['#7fd8b6','#0c3a2c'],bounce:'#ffd98a',ao:[X-.02,Y-.02,.1,.5],turn:[cT,sT],span:3.6,shade:'#3d8068',
+    down(p){const f={id:p.id,x:p.x,y:p.y,px:p.x,py:p.y,t:0,on:false,w:F(N)};fing.set(p.id,f);if(top<.03)crumple();if(touch(line(f.x,f.y)))land(f);
+      if(fing.size===2){const[a,b]=[...fing.values()],u=flat(a),v=flat(b);pinch={a,b,d:max(.5,hypot(u[0]-v[0],u[1]-v[1])),k:0}}},
+    move(p){const f=fing.get(p.id);if(!f)return;if(f.on)rubbed+=hypot(p.x-f.x,p.y-f.y)/W*4;f.x=p.x;f.y=p.y;if(!f.on&&touch(line(f.x,f.y)))land(f)},
+    up(p){const f=fing.get(p.id);if(!f)return;fing.delete(p.id);if(pinch&&(pinch.a===f||pinch.b===f))pinch=null;
+      if(f.on){const h=smooth(.1,1.2,f.t);play('tack',{vol:.26+h*.2,rate:1.06-h*.1+random()*.06,pan:(p.x/W-.5)*.6,wet:.1});loose.push({w:f.w,t:.16});buzz(6)}
+      if(!fing.size){rubbed=rub=0;hum('dough',0)}},
+    leave(){fing.clear();pinch=null;rubbed=rub=0;hum('dough',0)},
+    key(e){const a={' ':0,Enter:0,ArrowUp:1.45,ArrowRight:.75,ArrowLeft:-.75,ArrowDown:-1.45}[e.key];if(a===undefined||fing.has('k'))return;e.preventDefault();
+      const[x,y]=pin(a*cT,a*sT,1.4),q={id:'k',x,y};this.down(q);setTimeout(()=>{this.up(q);wake()},a?320:1100);wake()},
+    anchor:()=>[0,0,.7,1.9],
+    step(dt,now){
+      const el=clamp((now-heard)/1e3,.004,.4);heard=now;let work=min(1,rubbed/el/7);rubbed=0;
+      const two=pinch&&fing.size>1;
+      /* foam creeps back at a steady pace, so shallow dents fill first and deep ones last */
+      top=0;for(let b=0;b<NB;b++){K[b]-=dt*.21*K[b]/(K[b]+.2);M[b]-=dt*.21*M[b]/(abs(M[b])+.22);top=max(top,K[b],abs(M[b]))}
+      for(let j=0;j<N*3;j+=3){const l=hypot(S[j],S[j+1],S[j+2]);if(l){const q=max(0,1-dt*.17/(l+.17));S[j]*=q;S[j+1]*=q;S[j+2]*=q;top=max(top,l)}}
+      loose=loose.filter(o=>{for(let i=0;i<N;i++)if(o.w[i]){const q=1-o.w[i]*dt*1.15,j=i*3;S[j]*=q;S[j+1]*=q;S[j+2]*=q}return(o.t-=dt)>0});
+      for(const f of fing.values()){if(!f.on)continue;const l=line(f.x,f.y),h=touch(l),was=line(f.px,f.py),t=h?h[0]:0;
+        const mx=(l[3]-was[3])*t,my=(l[4]-was[4])*t,mz=(l[5]-was[5])*t;f.px=f.x;f.py=f.y;f.t+=dt;if(!h){f.w.fill(0);continue}
+        const D=(two?.32:.68-.24*smooth(.3,1,f.t))*(1-exp(-f.t/.06)),r=1-exp(-dt*26);
+        for(let i=0;i<N;i++){const j=i*3,a=base[j]-l[0],b=base[j+1]-l[1],c=base[j+2]-l[2],s=a*l[3]+b*l[4]+c*l[5],q=a*a+b*b+c*c-s*s;if(q>2.4||s-h[0]>1.7){f.w[i]=0;continue}
+          const in_=1-smooth(.3,1.6,s-h[0]),w=(.82*exp(-((q/.22)**1.15))+.18*exp(-q/.7))*in_,go=w*D-(S[j]*l[3]+S[j+1]*l[4]+S[j+2]*l[5]);f.w[i]=w;
+          let x=0,y=0,z=0;if(go>0&&w>.004){x=l[3]*go*r;y=l[4]*go*r;z=l[5]*go*r}
+          /* the skin drags along with the finger, and foam swells up around it */
+          const tug=w*.42;x+=mx*tug;y+=my*tug;z+=mz*tug;
+          const n=nrm[j]*S[j]+nrm[j+1]*S[j+1]+nrm[j+2]*S[j+2],rim=D*.11*exp(-(((Math.sqrt(q)-.82)/.27)**2))*in_-n;if(rim>0&&n>-.05){x+=nrm[j]*rim*r;y+=nrm[j+1]*rim*r;z+=nrm[j+2]*rim*r}
+          S[j]+=x;S[j+1]+=y;S[j+2]+=z}
+        /* holding on closes a whole fist around the stick */
+        const g=two?0:smooth(.3,1.25,f.t);if(g>0){if(f.t<1.3)work=max(work,.55*sin(PI*clamp((f.t-.3)/.95,0,1)));
+          for(let b=0;b<NB;b++){const d=abs(binX(b)-h[1]);if(d>1.55)continue;const v=g*smooth(1.55,.3,d)*(.9+.1*cos(TAU*d/.46));if(v>K[b])K[b]+=(v-K[b])*(1-exp(-dt*12))}}
+      }
+      /* two fingers: across the stick pinches it thin, along it squashes it short or pulls it long */
+      if(two){const u=flat(pinch.a),v=flat(pinch.b),dx=v[0]-u[0],dy=v[1]-u[1],d=hypot(dx,dy)||1,c=1-d/pinch.d,ex=(dx/d)**2,mid=(u[0]+v[0])/2,k=clamp(c*1.5,0,1)*(1-ex),m=clamp(c*1.5,-.55,1)*ex,r=1-exp(-dt*14);
+        work=max(work,min(1,abs(c-pinch.k)/dt/3));pinch.k=c;
+        for(let b=0;b<NB;b++){const q=abs(binX(b)-mid),v=k*smooth(1.5,.2,q);if(v>K[b])K[b]+=(v-K[b])*r;const n=m*smooth(1.9,1.1,q);if(abs(n)>abs(M[b])||n*M[b]<0)M[b]+=(n-M[b])*r}}
+      rub+=(work-rub)*(1-exp(-el/(work>rub?.04:.13)));if(rub<.015&&!work)rub=0;hum('dough',rub&&rub**.7*.4,.9+rub*.2);
+      if(!fing.size&&top<.004){K.fill(0);M.fill(0);S.fill(0);top=0}
+      shape();for(const a of['position','normal','color'])geo.attributes[a].needsUpdate=true;
+      return fing.size>0||top>0||rub>0||loose.length>0;
+    }};
+  return self;
+}
+
 /* ---------- stage ---------- */
-const make={pop:Pop,spin:Spin,click:Click,goo:Goo},toys={},down=new Set();
+const make={pop:Pop,spin:Spin,click:Click,goo:Goo,butter:Butter},toys={},down=new Set();
 const get=t=>{if(!toys[t]){toys[t]=make[t]();toys[t].group.visible=false;scene.add(toys[t].group);toys[t].step(.001,0)}return toys[t]};
 const dark=matchMedia('(prefers-color-scheme: dark)'),bgT=C('#fff'),expo={v:1,t:1};let intro=1,iv=0;
 const isNight=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':dark.matches};
 function theme(){
   const night=isNight(),d=!!toy?.dim;
-  document.body.classList.toggle('dim',(d||!!toy?.hot)&&!night);const hex=toy?toy.bg[night?1:0]:'#ffffff';bgT.set(hex);scene.environment=makeEnv(hex);expo.t=d?(night?.22:.1):night?.86:1;wake(500);
+  document.body.classList.toggle('dim',(d||!!toy?.hot)&&!night);const hex=toy?toy.bg[night?1:0]:'#ffffff';bgT.set(hex);scene.environment=makeEnv(toy?.bounce||hex);expo.t=d?(night?.22:.1):night?.86:1;wake(500);
 }
 dark.addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function show(t){
@@ -825,7 +943,7 @@ function frame(now){
   for(let i=0;i<2;i++){iv+=((1-intro)*330-iv*21)*dt/2;intro+=iv*dt/2}toy.group.scale.setScalar(intro);
   for(const a of['x','y'])sway[a]+=(sway['t'+a]-sway[a])*min(1,dt*7);
   const k=min(1,dt*9);tableM.color.lerp(bgT,k);expo.v+=(expo.t-expo.v)*min(1,dt*13);gl.toneMappingExposure=expo.v*(toy.ev||1);
-  const a=toy.ao,s=intro;wu.uAO.value.set(a[0]*s,a[1]*s,a[2]*s,a[3]);const gw=toy.glow||[0,0,1,0];wu.uShade.value.set(toy.shade||'#000');wu.uGlowC.value.set(toy.glowC||'#ff2f6d');wu.uGlow.value.set(gw[0],gw[1],gw[2],gw[3]*(bgT.r>.5?1:.35));
+  const a=toy.ao,s=intro;wu.uAO.value.set(a[0]*s,a[1]*s,a[2]*s,a[3]);const gw=toy.glow||[0,0,1,0];wu.uShade.value.set(toy.shade||'#000');wu.uTurn.value.set(...toy.turn||[1,0]);wu.uGlowC.value.set(toy.glowC||'#ff2f6d');wu.uGlow.value.set(gw[0],gw[1],gw[2],gw[3]*(bgT.r>.5?1:.35));
   busy=busy||abs(iv)>.004||abs(1-intro)>.001||abs(sway.tx-sway.x)+abs(sway.ty-sway.y)>.0006||abs(expo.t-expo.v)>.003;
   place();draw();if(ringEl)ring();
   raf=busy||now<awake||down.size?requestAnimationFrame(frame):0;
@@ -852,7 +970,7 @@ document.fonts?.ready.then(()=>size());
 const draw=()=>{if(toy.render)toy.render();else gl.render(scene,cam)};
 const jobs=Object.keys(bank).map(k=>()=>sound(k));
 for(const t of ORDER)if(t!==st.toy)jobs.push(()=>{get(t)},()=>{if(toy===toys[t])return;gl.setRenderTarget(toys[t].target||null);const p=gl.compileAsync(toys[t].group,cam,scene);gl.setRenderTarget(null);return p},
-  ()=>{const a=toy,y=toys[t];if(a===y)return;makeEnv(y.bg[isNight()?1:0]);a.group.visible=false;y.group.visible=true;toy=y;size();draw();toy=a;y.group.visible=false;a.group.visible=true;size();draw()});
+  ()=>{const a=toy,y=toys[t];if(a===y)return;makeEnv(y.bounce||y.bg[isNight()?1:0]);a.group.visible=false;y.group.visible=true;toy=y;size();draw();toy=a;y.group.visible=false;a.group.visible=true;size();draw()});
 (async()=>{for(const j of jobs){do await new Promise(r=>setTimeout(r,60));while(down.size||(raf&&performance.now()<awake+4000));try{await j()}catch(e){console.warn(e)}}})();
 }
 }
