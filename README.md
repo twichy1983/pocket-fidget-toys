@@ -1,6 +1,6 @@
 # Pocket fidget toys
 
-Five 3D fidget toys for your phone, in one web page.
+Six 3D fidget toys for your phone, in one web page.
 
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
@@ -9,6 +9,7 @@ Five 3D fidget toys for your phone, in one web page.
 - **Click:** a plate with a rocker switch, a dial, a thumb stick, four keys and a slider.
 - **Jelly:** a wet, squishy jelly to poke and stretch.
 - **Butter:** a slow-rise foam butter stick. Squeeze it, pinch it or stretch it, and it slowly puffs back up.
+- **Chocolate:** a bar to snap apart by pulling a square. Pick up the knife to chop it, the grater for shavings, the potato peeler for long curls, or the kitchen torch to melt it, then sweep up with the brush.
 
 Turn your sound on. Some phones vibrate too.
 
