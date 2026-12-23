@@ -1,0 +1,16 @@
+# Pocket fidget toys
+
+Four 3D fidget toys for your phone, in one web page.
+
+**Play it: https://twichy1983.github.io/pocket-fidget-toys/**
+
+- **Pop:** a rainbow pop-it. Flip it over and pop it again.
+- **Spin:** a metal fidget spinner. Spin it fast for long enough and it glows, then catches fire. Grab the extinguisher to put it out.
+- **Click:** a plate with a rocker switch, a dial, a thumb stick, four keys and a slider.
+- **Jelly:** a wet, squishy jelly to poke and stretch.
+
+Turn your sound on. Some phones vibrate too.
+
+## Run it yourself
+
+Everything is in `index.html`, with nothing to install or build. Open it in a browser. It needs the internet to load [three.js](https://threejs.org) and the Fredoka font.
