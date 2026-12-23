@@ -82,44 +82,46 @@ let ac,noise,bus,room;const fx={},sr=44100,rnd=()=>random()*2-1,bank=(()=>{
   const band=q=>{let a=0,b=0;return(x,f)=>{const g=2*sin(PI*min(f,sr/6.5)/sr);b+=g*a;a+=g*(x-b-q*a);return a}};
   const many=(n,f)=>Array.from({length:n},(_,i)=>f(i));
   const b={};
-  /* the jelly is made of wet parts. pop: one air bubble closing in goo, r mm wide; small ones are high and short, big ones low and long, and the pitch slides up.
-     slurp: noise let through in sticky little bursts, shaped by two mouth-like resonances that slide */
-  const size=(a,b)=>a*(b/a)**random();
-  const pop=(o,at,r,rise,v)=>{const d=1.7*(130/r+228*r**-1.5),f=2700/r,s=at*sr|0,n=min(o.length-s,6.5/d*sr|0);let p=0;for(let i=0;i<n;i++){const t=i/sr;p+=TAU*f*(1+rise*(1-exp(-.55*d*t)))/sr;o[s+i]+=sin(p)*exp(-d*t)*(1-exp(-t*2600))*v}};
-  const slurp=(o,at,d,v,env,f1,f2,rate,air=.05)=>{const a=band(.16),c=band(.2),h=band(.8),s=at*sr|0,n=min(o.length-s,d*sr|0);let next=0,g=0,k=1,l=0;
-    for(let i=0;i<n;i++){const t=i/sr,u=t/d;if(t>=next){g=.3+.7*random();k=exp(-1/(sr*(.003+.01*random())));next=t+(.4+1.2*random())/rate(u)}g*=k;l+=(g-l)*.013;
-      const x=rnd()*l*env(t,u);o[s+i]+=v*(a(x,f1(u))+.4*c(x,f2(u))+air*h(x,5200))}};
-  const goo=(d,peak,fill)=>{const b=new AudioBuffer({length:sr*d|0,sampleRate:sr}),o=b.getChannelData(0),L=o.length;fill(o);let top=0;for(const x of o)top=max(top,abs(x));for(let i=0;i<L;i++)o[i]*=peak/top*min(1,(L-i)/500);return b};
-  /* pressing in: a soft body, a closing squelch, a couple of deep gloops and a spray of small bubbles */
-  b.squish=()=>many(6,()=>goo(.5,.86,o=>{const c=.85+random()*.35;let p=0;
-    for(let i=0;i<o.length;i++){const t=i/sr;p+=TAU*(72+95*exp(-t/.05))/sr;o[i]=(sin(p)+.4*sin(2*p))*exp(-t/.07)*(1-exp(-t/.008))*.34}
-    slurp(o,0,.46,3.6,t=>(1-exp(-t/.012))*exp(-t/.13),u=>c*(430+950*exp(-u*4)),u=>c*(1300+1700*exp(-u*3)),u=>62-32*u);
-    for(let i=0;i<3;i++)pop(o,.018+i*.05+random()*.035,size(6,9.5),.5+random()*.8,.5-i*.1);
-    for(let i=0;i<46;i++){const t=.006+.4*random()**1.4;pop(o,t,size(.9,5.5),.2+random()*.9,(.14+.4*random()**2)*exp(-t/.24))}}));
-  /* letting go: suction opens up, comes loose with a plop, then drips */
-  b.schlop=()=>many(5,()=>goo(.6,.86,o=>{const c=.85+random()*.3,T=.07+random()*.035;
-    {let p=0;for(let i=0;i<o.length;i++){const t=i/sr-T;if(t>0){p+=TAU*(95+130*exp(-t/.03))/sr;o[i]=(sin(p)+.4*sin(2*p))*exp(-t/.05)*(1-exp(-t/.004))*.4}}}
-    slurp(o,0,T+.05,4.2,t=>smooth(0,T,t)*(t<T?1:exp(-(t-T)/.012)),u=>c*(300+1300*u*u),u=>c*(900+2300*u*u),u=>48+60*u,.08);
-    pop(o,T,size(6.5,9),1.3,.7);pop(o,T+.011,size(2.8,3.8),.9,.4);
-    slurp(o,T+.008,.36,2.8,t=>exp(-t/.09),u=>c*(1250-600*u),u=>c*(2700-700*u),()=>50);
-    for(let i=0;i<34;i++){const t=T+.01+.42*random()**1.5;pop(o,t,size(1,5.5),.25+random()*.9,(.14+.4*random()**2)*exp(-(t-T)/.2))}}));
-  /* small sticky grains while it is being pulled */
-  b.ooze=()=>many(8,()=>goo(.24,.8,o=>{const c=.75+random()*.6,q=random()<.5?1:-1;
-    slurp(o,0,.2,3,t=>(1-exp(-t/.01))*exp(-t/.05),u=>c*(760+320*q*(u-.5)*2),u=>c*(1900+700*q*(u-.5)*2),()=>70);
-    pop(o,.01+random()*.04,size(4.5,7.5),.6+random()*.8,.42);
-    for(let i=0;i<11;i++){const t=.004+.17*random()**1.3;pop(o,t,size(1.1,4),.2+random()*.8,(.14+.32*random()**2)*exp(-t/.13))}}));
-  /* the wobble afterwards: a low wub with the goo sloshing along in time */
-  b.boing=()=>many(4,k=>goo(1.05,.62,o=>{const f=128+k*9,w=6+random(),W=t=>sin(TAU*w*t+.6);let p=0;
-    for(let i=0;i<o.length;i++){const t=i/sr;p+=TAU*f*(1+.42*exp(-t*6)*W(t))/sr;o[i]=(sin(p)+.3*sin(2*p)+.1*sin(3*p))*exp(-t*6)*(1-exp(-t/.008))*.3}
-    slurp(o,0,1,3.2,t=>exp(-t*3.6)*(.18+.82*max(0,W(t))**2)*(1-exp(-t/.02)),u=>620+380*exp(-u*2)*W(u),u=>1750+650*exp(-u*2)*W(u),()=>46);
-    for(let n=0;n<5;n++)for(let i=0;i<13-2*n;i++){const t=max(.01,(n+.15)/w+rnd()*.045);pop(o,t,size(1.4,6.5),.3+random()*.8,(.1+.3*random()**2)*exp(-t*2.6))}}));
+  /* the jelly is wet slime: no notes at all, only texture. The numbers were tuned until the texture measured like real slime being squeezed */
+  const bell=()=>(random()+random()+random()+random()-2)*1.73;
+  /* one speck: a few thousandths of a second of noise around one pitch */
+  const speck=(o,at,f,q,len,v)=>{const s=at*sr|0,n=min(o.length-s,len*4.6*sr|0),w=TAU*f/sr,al=sin(w)/(2*q),z=1+al,b0=al/z,a1=-2*cos(w)/z,a2=(1-al)/z,g=v*(q*900/f)**.5,dk=exp(-1/(len*sr)),ak=exp(-1/(len*.14*sr));let x1=0,x2=0,y1=0,y2=0,e=1,a=1;
+    for(let i=0;i<n;i++){const x=rnd(),y=b0*(x-x2)-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;e*=dk;a*=ak;o[s+i]+=y*g*e*(1-a)}};
+  /* slime: a sticky film breaking in hundreds of tiny places a second. P: breaks a second, how uneven they are, how wide each one is in octaves, specks in each,
+     length in ms at 1 kHz and how it falls with pitch, sharpness, lurching speed and depth, then loudness of the eight octaves from 120 Hz up */
+  const slime=(o,at,d,v,P,env=()=>1,bend=()=>1)=>{const[r,sg,w,k,len,le,q,fm,gs]=P,g=P.slice(9);let t=0,gt=0,G=1;
+    while((t-=Math.log(1-random())/r)<d){while(t>=gt){G=exp(gs*bell()-gs*gs/2);gt+=-Math.log(1-random())/fm}
+      const E=env(t/d,t);if(E<.004)continue;const c=random()*7.6-.3,A=v*E*G*exp(sg*bell()-sg*sg/2),b=bend(t/d);
+      for(let i=0;i<k;i++){const x=clamp(c+w*bell(),-.4,7.2),j=clamp(x,0,6.999),h=g[j|0]+(g[(j|0)+1]-g[j|0])*(j%1),f=min(15e3,120*2**x*b);speck(o,at+t+random()*.0025,f,q,clamp(len*(1e3/f)**le,.5,30)/1e3,A*10**(h/20))}}};
+  const SQUISH=[701.77,0.71,0.25,2,2.87,0.52,5,50.54,0.09,14,-35,16,17,17,14,22,18],SPLAT=[251.86,0.29,0.1,2,5.88,0.11,3.53,128.33,0.29,6,19,13,21,15,23,10,12],
+    PEEL=[227.13,0.54,0.98,2,3.69,0.36,3.28,27.18,0.37,9,-35,5,11,26,24,29,24],SQUEEZE=[740.1,0.11,0.63,1,12.41,0.06,4.82,121.53,0.02,-24,-5,7,9,15,21,2,6];
+  /* the squelch itself: one narrow wet band around 1100 Hz that slides as the slime is squeezed */
+  const SQUELCH=[520,.5,.12,1,7,.2,6,45,.25,-60,-34,-4,24,8,-24,-60,-60];
+  /* evens out the loudness: the loudest 20 ms sets the level, and stray spikes are rounded off */
+  const goo=(d,level,fill)=>{const b=new AudioBuffer({length:sr*d|0,sampleRate:sr}),o=b.getChannelData(0),L=o.length;fill(o);let top=1e-9;for(let a=0;a<L;a+=441){let e=0;for(let i=a;i<min(L,a+882);i++)e+=o[i]*o[i];top=max(top,Math.sqrt(e/882))}
+    for(let i=0;i<L;i++)o[i]=Math.tanh(o[i]*level/top)*min(1,(L-i)/900);return b};
+  /* pressing in: a wet slap, then the slime squelching out from under the finger, then a few strands letting go */
+  b.squish=()=>many(5,()=>goo(.7,.36,o=>{const c=.88+random()*.26,p=.045+random()*.03;
+    slime(o,0,.24,1.15,SPLAT,(u,t)=>smooth(0,.007,t)*exp(-t/.07)*(.55+.45*cos(TAU*t/p)),u=>c*(1.15-.35*u));
+    slime(o,.025,.55,1,SQUISH,(u,t)=>smooth(0,.04,t)*exp(-t/.15),u=>c*(1.3-.55*u));
+    slime(o,.05,.3,.5,SQUEEZE,(u,t)=>sin(PI*u)**2,u=>c*(.62+.3*u));slime(o,.03,.36,.8,SQUELCH,(u,t)=>smooth(0,.05,t)*(1-u)**.8,u=>c*(1.6-.95*u**.7));
+    slime(o,.16,.5,.4,PEEL,(u,t)=>smooth(0,.05,t)*exp(-t/.17))}));
+  /* letting go: it sticks, peels off faster and faster, comes loose with a small slap, and drips */
+  b.schlop=()=>many(5,()=>goo(.74,.36,o=>{const c=.88+random()*.26,T=.2+random()*.07;
+    slime(o,0,T+.03,.95,SQUISH,(u,t)=>smooth(0,T,t)**1.3,u=>c*(.7+.7*u*u));slime(o,.02,T,.7,PEEL,u=>u*u,u=>.85+.4*u);slime(o,.01,T+.02,.85,SQUELCH,u=>smooth(0,.7,u),u=>c*(.72+.95*u**1.6));
+    slime(o,T,.18,1.1,SPLAT,(u,t)=>smooth(0,.005,t)*exp(-t/.045),u=>c*(1.2-.3*u));slime(o,T+.03,.42,.6,SQUISH,(u,t)=>exp(-t/.09),u=>c*(1.1-.4*u));slime(o,T+.05,.45,.35,PEEL,(u,t)=>exp(-t/.16))}));
+  /* a short sticky smear while it is being pulled */
+  b.ooze=()=>many(6,i=>goo(.36,.32,o=>{const c=.85+random()*.35,up=i%2?1:-1;slime(o,0,.32,1,SQUISH,(u,t)=>smooth(0,.03,t)*exp(-t/.09),u=>c*(1+.3*up*(u-.4)));slime(o,.01,.14,.6,SPLAT,(u,t)=>exp(-t/.04),()=>c);slime(o,.01,.24,.75,SQUELCH,u=>sin(PI*u**.7),u=>c*(up>0?.75+.75*u:1.5-.75*u));slime(o,.04,.3,.35,PEEL,(u,t)=>exp(-t/.1))}));
+  /* the wobble afterwards: slaps from side to side, each softer */
+  b.boing=()=>many(3,()=>goo(1.15,.3,o=>{const c=.85+random()*.25;for(let n=0;n<5;n++){const at=.01+n*.2+rnd()*.012,v=.64**n;
+    slime(o,at,.2,v,SPLAT,(u,t)=>smooth(0,.02,t)*exp(-t/.05),()=>c*(n%2?1.12:.9));slime(o,at+.02,.24,v*.75,SQUISH,(u,t)=>sin(PI*u)**1.5,u=>c*(n%2?.85+.4*u:1.25-.4*u));slime(o,at+.01,.21,v*.6,SQUELCH,u=>sin(PI*u),u=>c*(n%2?.75+.6*u:1.35-.6*u))}}));
   /* loops whose end is blended into their start */
   const loop=(d,init)=>{const n=sr*d|0,m=sr*.25|0,f=init(),b=new AudioBuffer({length:n,sampleRate:sr}),o=b.getChannelData(0),x=new Float32Array(n+m);for(let i=0;i<n+m;i++)x[i]=f(i/sr);for(let i=0;i<n;i++){const k=i<m?i/m:1;o[i]=x[i]*Math.sqrt(k)+(i<m?x[n+i]*Math.sqrt(1-k):0)}return b};
-  /* sticky, bubbling goo for as long as a finger drags it */
-  b.goo=()=>[loop(3.1,()=>{const o=new Float32Array(sr*3.4|0);let a=.5;
-    slurp(o,0,3.4,2.2,()=>{a+=.0004*(random()-a)+.012*rnd()*.1;return clamp(a,.15,1)},u=>800+330*sin(u*41)+150*sin(u*97+1),u=>2050+600*sin(u*53+2),u=>58+16*sin(u*71));
-    for(let t=0;t<3.3;t+=random()**2*.045)pop(o,t,size(1.1,6.5),.2+random()*.9,.07+.3*random()**3);
-    let top=0,i=0;for(const x of o)top=max(top,abs(x));return()=>o[i++]*.8/top})];
+  /* slime being kneaded for as long as a finger drags it */
+  b.goo=()=>[loop(2.8,()=>{const o=new Float32Array(sr*3.1|0),a=random()*9,W=t=>.5+.5*sin(t*13+a+2*sin(t*5.3));slime(o,0,3.08,1,SQUISH,(u,t)=>.18+.82*W(t)**2,(u)=>1+.22*sin(u*37+a));slime(o,0,3.08,.55,SQUEEZE,(u,t)=>.25+.75*(1-W(t)),u=>.85+.25*sin(u*23));
+    slime(o,0,3.08,.6,SQUELCH,(u,t)=>W(t+.12),u=>1.1+.42*sin(u*37+a));
+    for(let t=.1;t<2.9;t+=.3+random()*.4)slime(o,t,.16,.9,SPLAT,(u,t)=>smooth(0,.01,t)*exp(-t/.045),()=>.85+random()*.02);
+    let e=0,i=0;for(const x of o)e+=x*x;e=.17/Math.sqrt(e/o.length);return()=>Math.tanh(o[i++]*e)})];
   b.fire=()=>[loop(3.4,()=>{const lo=band(1.1),mid=band(.8),pop=band(.55);let a=0,g=0,c=0,f=2e3,e=0;return()=>{a+=.0006*(rnd()-a);g+=.0009*(rnd()-g);
     if(random()<15/sr){c=random()**3*1.5+.12;f=1300+random()*4200;e=exp(-1/(sr*(.0012+random()*.004)))}c*=e;
     return lo(rnd(),150)*(.5+a*16)*.55+mid(rnd(),620+g*9e3)*.13*(1+g*14)+pop(rnd(),f)*c}})];
@@ -162,7 +164,7 @@ function play(name,{vol=1,rate=1,pan=0,wet=.35,delay=0}={}){
   let i=random()*b.length|0;if(i===b.last)i=(i+1)%b.length;b.last=i;
   s.buffer=b[i];s.playbackRate.value=rate*(1+(random()-.5)*.05);g.gain.value=vol*(.92+random()*.16);w.gain.value=wet;
   let o=g;if(ac.createStereoPanner){o=ac.createStereoPanner();o.pan.value=clamp(pan,-.6,.6);g.connect(o)}
-  s.connect(g);o.connect(bus);o.connect(w);w.connect(room);s.start(ac.currentTime+delay);
+  s.connect(g);o.connect(bus);o.connect(w);w.connect(room);s.start(ac.currentTime+delay);return g;
 }
 /* a sound that keeps going until its level is set to 0 */
 const looped={};
@@ -742,18 +744,22 @@ function Goo(){
   const smile=part(new T.TubeGeometry(arc,36,.024,12),lip,mo);smile.castShadow=false;for(const i of[0,8])bit(lip,smile,[.024,.024,.024],...arc.points[i].toArray());const gasp=bit(lip,mo,[1,1,1]),mAt=seat(0,-.95,.06);
   const n1=V(),p1=V(),up=V(),ri=V(),bas=new T.Matrix4(),mx=new T.Matrix4();
   const sit=(o,ids,off)=>{n1.set(0,0,0);p1.set(0,0,0);for(const i of ids){n1.x+=nor[i*3];n1.y+=nor[i*3+1];n1.z+=nor[i*3+2];p1.x+=pos[i*3];p1.y+=pos[i*3+1];p1.z+=pos[i*3+2]}p1.divideScalar(ids.length);n1.normalize();ri.set(1,0,0).addScaledVector(n1,-n1.x).normalize();up.crossVectors(n1,ri);o.quaternion.setFromRotationMatrix(bas.makeBasis(ri,up,n1));o.position.copy(p1).addScaledVector(n1,off)};
-  const fing=new Map();let rubbed=0,ooz=0,heard=0,blink=-1,open=0,shut=0,lookX=0,lookY=0;
+  const fing=new Map();let voice=[],oozed=0,rubbed=0,ooz=0,heard=0,blink=-1,open=0,shut=0,lookX=0,lookY=0;
   setInterval(()=>{if(toy===self&&!document.hidden&&!calm.matches){blink=0;wake(300)}},3600);
+  /* it has one throat, so a new sound hushes the one before */
+  const say=(name,o,also)=>{if(!also){for(const g of voice)g.gain.setTargetAtTime(0,ac.currentTime,.035);voice=[]}const g=play(name,o);if(g)voice.push(g)};
   function grab(id,point,dir,x,y){
     const w=new Float32Array(N),u0=[0,0,0];let sw=0;for(let i=0;i<N;i++){const j=i*3,d=(pos[j]-point.x)**2+(pos[j+1]-point.y)**2+(pos[j+2]-point.z)**2;w[i]=exp(-d/.3)*(1-pinW[i]);if(w[i]<.004)w[i]=0;const q=w[i]**4;sw+=q;for(let a=0;a<3;a++)u0[a]+=U[j+a]*q}
-    fing.set(id,{w,u0:u0.map(a=>a/(sw||1)),p:point.clone(),dir:dir.clone(),n:cam.getWorldDirection(V()),d:V(),x,y,px:x,py:y,len:0,snd:0});
+    fing.set(id,{w,u0:u0.map(a=>a/(sw||1)),p:point.clone(),dir:dir.clone(),n:cam.getWorldDirection(V()),d:V(),x,y,px:x,py:y,len:0,snd:0,at:performance.now()});
   }
   const self={group,fit:[4.15,4],z:.9,pitch:1.13,bg:['#ffa3c0','#4d1029'],ao:[1.2,1.2,1.2,.55],span:3.7,glow:[.35,-.75,1.5,.28],shade:'#b0607a',
-    down(p){const r=aimRay(p.x,p.y),h=ray.intersectObject(jelly)[0];if(!h)return;grab(p.id,h.point,r.direction,p.x,p.y);play('squish',{vol:.85,rate:.92+random()*.18,pan:p.x/W-.5,wet:.12});buzz(10)},
+    down(p){const r=aimRay(p.x,p.y),h=ray.intersectObject(jelly)[0];if(!h)return;grab(p.id,h.point,r.direction,p.x,p.y);say('squish',{vol:.5,rate:.96+random()*.08,pan:(p.x/W-.5)*.6,wet:.1});buzz(10)},
     move(p){const f=fing.get(p.id);if(!f)return;const r=aimRay(p.x,p.y),k=f.p.clone().sub(r.origin).dot(f.n)/r.direction.dot(f.n);f.x=p.x;f.y=p.y;f.d.copy(r.origin).addScaledVector(r.direction,k).sub(f.p);
-      f.len=f.d.length();rubbed+=hypot(p.x-f.px,p.y-f.py)/W*4;f.px=p.x;f.py=p.y;const s=floor(f.len/.34);if(s>f.snd||s<f.snd-1){const out=s>f.snd;f.snd=out?s:s+1;play('ooze',{vol:out?.5:.36,rate:(out?.88:1)+min(s,6)*.045,pan:p.x/W-.5,wet:.1})}},
+      f.len=f.d.length();rubbed+=hypot(p.x-f.px,p.y-f.py)/W*4;f.px=p.x;f.py=p.y;const s=floor(f.len/.5),now=performance.now();if((s>f.snd||s<f.snd-1)&&now-oozed>260&&now-f.at>330){oozed=now;f.snd=s;say('ooze',{vol:.36,rate:.94+min(s,5)*.035,pan:(p.x/W-.5)*.6,wet:.1})}},
     up(p){const f=fing.get(p.id);if(!f)return;fing.delete(p.id);if(!fing.size){ooz=0;hum('goo',0)}const L=f.len/1.28,pc=round(L*100);
-      play('schlop',{vol:min(.9,.45+L*.5),rate:1.16-min(L,1.5)*.2,pan:p.x/W-.5,wet:.14});if(L>.2){play('boing',{vol:min(.8,.3+L*.4),rate:1.12-min(L,1.5)*.18,wet:.2,delay:.06});buzz(24)}else buzz(6);
+      /* a quick poke is only its own glorp; a held or stretched one gets sucked loose, then wobbles */
+      if(L>.2||performance.now()-f.at>380)say('schlop',{vol:min(.54,.38+L*.14),rate:1.05-min(L,1.5)*.08,pan:(p.x/W-.5)*.6,wet:.12});
+      if(L>.2){say('boing',{vol:min(.42,.18+L*.2),rate:1.04-min(L,1.5)*.08,wet:.14,delay:.42},true);buzz(24)}else buzz(6);
       if(pc>st.stretch){st.stretch=pc;save();stat()}},
     leave(){fing.clear();rubbed=ooz=0;hum('goo',0)},
     key(e){const a={' ':[0,0],Enter:[0,0],ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!a||fing.has('k'))return;e.preventDefault();
@@ -761,7 +767,7 @@ function Goo(){
     anchor:()=>[0,0,.85,1.45],
     step(dt,now){
       /* the goo gets louder and quicker the faster it is dragged; timed by the clock so it also stops on time when drawing is slow */
-      const el=clamp((now-heard)/1e3,.004,.4),sp=fing.size?min(1,rubbed/el/8):0;heard=now;rubbed=0;ooz+=(sp-ooz)*(1-exp(-el/(sp>ooz?.03:.11)));if(ooz<.015&&!sp)ooz=0;hum('goo',ooz&&ooz**.7*.62,.84+ooz*.4);
+      const el=clamp((now-heard)/1e3,.004,.4),sp=fing.size?min(1,rubbed/el/8):0;heard=now;rubbed=0;ooz+=(sp-ooz)*(1-exp(-el/(sp>ooz?.03:.11)));if(ooz<.015&&!sp)ooz=0;hum('goo',ooz&&ooz**.7*.36,.92+ooz*.16);
       const n=clamp(Math.ceil(dt*240),1,9),h=dt/n,dmp=calm.matches?14:2.8,E=N*3;let mv=0;
       const F=[...fing.values()].map(f=>{const L=f.d.length(),k=L>1e-4?2.5*Math.tanh(L/2.5)/L:0,push=.42*exp(-L*2.6);return{w:f.w,t:[f.u0[0]+f.d.x*k+f.dir.x*push,f.u0[1]+f.d.y*k+f.dir.y*push,f.u0[2]+f.d.z*k+f.dir.z*push]}});
       for(let s=0;s<n;s++){
