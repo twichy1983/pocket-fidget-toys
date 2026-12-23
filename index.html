@@ -34,7 +34,14 @@ nav button[aria-pressed=true]{color:var(--on)}
 nav svg{width:26px;height:26px;fill:currentColor}
 .keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ring{position:absolute;left:0;top:0;border:4px solid var(--ink);border-radius:50%;box-shadow:0 0 0 3px var(--paper);pointer-events:none;display:none}
-@media(max-width:350px){nav button{font-size:12px}}
+#cuts{display:none;position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),420px);height:48px;padding:4px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002;grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-toy=choco].knife #cuts{display:grid}
+#cuts button{border-radius:20px;display:grid;place-content:center;justify-items:center;font-size:13px;line-height:1.1;transition:background .15s,color .15s}
+#cuts button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+#cuts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+#cuts rect{stroke-width:1.6;opacity:.45}
+#cuts .flip svg{transform:scaleX(-1)}
+@media(max-width:350px){nav button,#cuts button{font-size:12px}body[data-toy=choco] h1{font-size:26px}}
 @media(orientation:landscape) and (max-height:500px){
 nav{left:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);width:76px;height:min(calc(100% - 28px),360px);grid-template:repeat(6,minmax(0,1fr))/1fr}
 nav i{width:64px;height:calc((100% - 12px)/6);transform:translateY(calc(var(--n,0)*100%))}header{padding-right:108px}}
@@ -61,6 +68,12 @@ nav i{width:64px;height:calc((100% - 12px)/6);transform:translateY(calc(var(--n,
 <div class="keys" id="k-butter" hidden><button aria-label="Butter squishy. Press space to squeeze it, or an arrow key to dent one part. It slowly rises again."></button></div>
 <div class="keys" id="k-choco" hidden><button id="a-bar" aria-label="Chocolate bar. Press space to snap off a piece, or to use the tool you picked up."></button><button id="a-knife" aria-pressed="false" aria-label="Knife"></button><button id="a-grater" aria-pressed="false" aria-label="Grater"></button><button id="a-torch" aria-pressed="false" aria-label="Kitchen torch"></button><button id="a-peeler" aria-pressed="false" aria-label="Potato peeler"></button><button id="a-brush" aria-pressed="false" aria-label="Brush"></button></div>
 <div id="ring"></div>
+<div id="cuts" role="group" aria-label="Knife position">
+  <button id="cut-free" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M1.500 15.500c3.500-9 7-9 10.500-3.500s7 5.500 10.500-3.500"/></svg>Free form</button>
+  <button id="cut-h" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M1.500 12h21"/></svg>Horizontal</button>
+  <button id="cut-v" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 1.500v21"/></svg>Vertical</button>
+  <button id="cut-d" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 3l18 18"/></svg>Diagonal</button>
+</div>
 <nav aria-label="Toys"><i></i>
   <button data-t="pop"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="4.500"/><circle cx="17" cy="7" r="4.500"/><circle cx="7" cy="17" r="4.500"/><path fill-rule="evenodd" d="M17 12.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5a2.500 2.500 0 0 1 0-5z"/></svg>Pop</button>
   <button data-t="spin"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="5"/><circle cx="5.500" cy="17" r="5"/><circle cx="18.500" cy="17" r="5"/><circle cx="12" cy="13" r="4.500"/></svg>Spin</button>
@@ -78,7 +91,7 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,cut:'free',flip:false,board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(store,300)};
@@ -238,7 +251,7 @@ function stat(){
     click:()=>st.clicks?`${num(st.clicks)} click${st.clicks===1?'':'s'}`:'Everything here moves',
     goo:()=>st.stretch?`Longest stretch ${num(st.stretch)}%`:'Poke it, or grab and pull',
     butter:()=>st.squish?`${num(st.squish)} squish${st.squish===1?'':'es'}`:'Hold to squeeze, then watch it rise',
-    choco:()=>chocoNow||(st.snaps?`${num(st.snaps)} snap${st.snaps===1?'':'s'}`:'Pull a square to snap it')
+    choco:()=>chocoNow||(st.snaps&&document.body.classList.contains('used')?`${num(st.snaps)} snap${st.snaps===1?'':'s'}`:'Pull to snap, hold to lift')
   }[st.toy]();
 }
 const snd=$('sound');snd.setAttribute('aria-pressed',st.sound);
@@ -358,7 +371,7 @@ function place(){
 function size(){
   W=innerWidth;H=innerHeight;gl.setPixelRatio(dpr);gl.setSize(W,H,false);
   if(!toy)return;
-  const n=document.querySelector('nav').getBoundingClientRect(),side=n.height>n.width,top=side?10:document.querySelector('header').getBoundingClientRect().bottom+6,bot=side?H-10:n.top-10,right=side?n.left:W,k=2*Math.tan(cam.fov*PI/360);
+  const n=document.querySelector('nav').getBoundingClientRect(),side=n.height>n.width,top=side?10:document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10:n.top-10,right=side?n.left:W,k=2*Math.tan(cam.fov*PI/360);
   dist=max(toy.fit[1]*H/(k*max(bot-top,120)),toy.fit[0]*H/(k*max(right-24,120)));
   cam.aspect=W/H;cam.setViewOffset(W,H,(W-right)/2,H/2-(top+bot)/2,W,H);place();toy.resize?.();wake(300);
 }
@@ -992,7 +1005,7 @@ function Choco(){
     const[x0,x1]=extent(poly,1,0),[y0,y1]=extent(poly,0,1),i0=clamp(floor(x0/DX+1e-4),0,GX-2),j0=clamp(floor(y0/DY+1e-4),0,GY-2),i1=clamp(Math.ceil(x1/DX-1e-4),i0+1,GX-1),j1=clamp(Math.ceil(y1/DY-1e-4),j0+1,GY-1),nx=i1-i0+1,ny=j1-j0+1,f={i0,j0,nx,ny,in:new Uint8Array(nx*ny)};
     for(const k of KEYS){const a=f[k]=new Float32Array(nx*ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)a[j*nx+i]=src[k][clamp(j+j0-src.j0,0,src.ny-1)*src.nx+clamp(i+i0-src.i0,0,src.nx-1)]}
     let A=0,cx=0,cy=0;const n=poly.length,out=poly.map((a,i)=>{const b=poly[(i+1)%n],w=a[0]*b[1]-b[0]*a[1],l=hypot(b[0]-a[0],b[1]-a[1])||1,x=(b[1]-a[1])/l,y=(a[0]-b[0])/l;A+=w;cx+=(a[0]+b[0])*w;cy+=(a[1]+b[1])*w;return[x,y,x*a[0]+y*a[1],l]});
-    const p={poly,edges,out,f,area:A/2,cx:cx/3/A,cy:cy/3/A,x:0,y:0,a:0,z:0,vx:0,vy:0,va:0,vz:0,rx:0,ry:0,awake:.2,held:false,worn:!!src.worn,hot:src.hot||0,tip:null,...o};f.worn=p.worn;
+    const p={poly,edges,out,f,area:A/2,cx:cx/3/A,cy:cy/3/A,x:0,y:0,a:0,z:0,vx:0,vy:0,va:0,vz:0,rx:0,ry:0,awake:.2,held:false,base:0,sup:[],top:.4,worn:!!src.worn,hot:src.hot||0,tip:null,...o};f.worn=p.worn;
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=(i+i0)*DX,y=(j+j0)*DY;f.in[j*nx+i]=out.every(e=>e[0]*x+e[1]*y<=e[2]+1e-4)?1:0}
     p.rim=[];for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)if(!f.in[j*nx+i]){const l=[];for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]])if(i+a>=0&&i+a<nx&&j+b>=0&&j+b<ny&&f.in[(j+b)*nx+i+a])l.push((j+b)*nx+i+a);if(l.length)p.rim.push([j*nx+i,l])}
     model(p);bits.push(p);return p;
@@ -1029,12 +1042,12 @@ function Choco(){
     for(let i=0;i<v.n;i++){const k=v.k[i],u=v.u[i],w=v.w[i],a=(1-u)*(1-w),b=u*(1-w),c=(1-u)*w,d=u*w,l=k+nx,m=l+1,n=k+1,h=v.h[i],z=(H[k]*a+H[n]*b+H[l]*c+H[m]*d)*h,q=smooth(.2,.5,Q[k]*a+Q[n]*b+Q[l]*c+Q[m]*d),j=i*3,o=i*4,kind=v.kind[i];
       let x=v.X[i]-p.cx,y=v.Y[i]-p.cy;A[o+1]=q;A[o+3]=B[k]*a+B[n]*b+B[l]*c+B[m]*d;
       if(!kind){const fr=F[k]*a+F[n]*b+F[l]*c+F[m]*d,e=1-fr;A[o]=fr;A[o+2]=R[k]*a+R[n]*b+R[l]*c+R[m]*d;N[j]=-(gx[k]*a+gx[n]*b+gx[l]*c+gx[m]*d)*e;N[j+1]=-(gy[k]*a+gy[n]*b+gy[l]*c+gy[m]*d)*e;N[j+2]=1}
-      else if(kind===1){const s=D[k]*a+D[n]*b+D[l]*c+D[m]*d,t=s*.15*(1-h)**1.5;x+=v.ex[i]*t;y+=v.ey[i]*t;A[o]=0;A[o+2]=v.ro[i]*(1-min(1,s*1.6));N[j]=v.ex[i];N[j+1]=v.ey[i];N[j+2]=s*(1.3-h)}
+      else if(kind===1){const s=D[k]*a+D[n]*b+D[l]*c+D[m]*d,t=p.z>.02||p.held?s*.035*sin(PI*(.15+h*.85)):s*.15*(1-h)**1.5;x+=v.ex[i]*t;y+=v.ey[i]*t;A[o]=0;A[o+2]=v.ro[i]*(1-min(1,s*1.6));N[j]=v.ex[i];N[j+1]=v.ey[i];N[j+2]=s*(1.3-h)}
       else N[j+2]=-1;
       P[j]=x;P[j+1]=y;P[j+2]=z}
-    ps.needsUpdate=ns.needsUpdate=av.needsUpdate=true;
+    ps.needsUpdate=ns.needsUpdate=av.needsUpdate=true;let t=0,e=0;for(let k=0;k<nx*ny;k++){e=max(e,f.H[k]);if(f.in[k])t=max(t,f.H[k])}p.top=t||e;
   }
-  const scrap=p=>{const i=bits.indexOf(p);if(i>=0)bits.splice(i,1);food.remove(p.mesh);p.geo.dispose()};
+  const scrap=p=>{const i=bits.indexOf(p);if(i>=0)bits.splice(i,1);food.remove(p.mesh);p.geo.dispose();stir()};
   /* outline of a piece on the board; a slice that fell over lies on its broken side */
   function foot(p){const c=cos(p.a),s=sin(p.a),t=p.tip;let l;
     if(t){const[a,b]=extent(p.poly,-t.n[1],t.n[0]),k=p.cx*-t.n[1]+p.cy*t.n[0],o=t.pv[0]*t.n[0]+t.pv[1]*t.n[1];l=[[0,a-k],[t.h,a-k],[t.h,b-k],[0,b-k]].map(([u,v])=>[t.n[0]*(o+u)-t.n[1]*v,t.n[1]*(o+u)+t.n[0]*v])}else l=p.poly.map(q=>[q[0]-p.cx,q[1]-p.cy]);
@@ -1043,7 +1056,7 @@ function Choco(){
   function pose(p){const m=p.mesh;m.quaternion.setFromAxisAngle(UZ,p.a);m.position.set(p.x,p.y,p.z-(p.sunk||0));const t=p.tip;
     if(t){q1.setFromAxisAngle(v1.set(-t.n[1],t.n[0],0),t.a);v2.set(t.pv[0],t.pv[1],0);v1.copy(v2).applyQuaternion(q1);v2.sub(v1).applyQuaternion(m.quaternion);m.position.add(v2);m.quaternion.multiply(q1)}
     if(p.rx||p.ry){q1.setFromAxisAngle(v1.set(p.rx,p.ry,0).normalize(),hypot(p.rx,p.ry));m.quaternion.premultiply(q1)}
-    const b=p.bend;if(b){q1.setFromAxisAngle(v1.set(b.t[0],b.t[1],0),b.a);v2.set(m.position.x-b.p[0],m.position.y-b.p[1],m.position.z).applyQuaternion(q1);m.position.set(b.p[0]+v2.x+b.d[0],b.p[1]+v2.y+b.d[1],v2.z);m.quaternion.premultiply(q1)}
+    const b=p.bend;if(b){q1.setFromAxisAngle(v1.set(b.t[0],b.t[1],0),b.a);v2.set(m.position.x-b.p[0],m.position.y-b.p[1],m.position.z-b.z).applyQuaternion(q1);m.position.set(b.p[0]+v2.x+b.d[0],b.p[1]+v2.y+b.d[1],v2.z+b.z);m.quaternion.premultiply(q1)}
   }
   /* cut a piece along a straight line given in the bar's own directions */
   function split(p,n,c,kind){
@@ -1058,7 +1071,9 @@ function Choco(){
   const mean=(p,k)=>{let s=0,n=0;for(let i=0;i<p.f.in.length;i++)if(p.f.in[i]){s+=p.f[k][i];n++}return n?s/n:p.f[k][0]};
   /* height of whatever is at this spot on the board */
   const within=(p,x,y,m=0)=>{const f=p.foot,n=f.length;let w=-9;for(let i=0;i<n;i++){const a=f[i],b=f[(i+1)%n],l=hypot(b[0]-a[0],b[1]-a[1])||1;w=max(w,((x-a[0])*(b[1]-a[1])-(y-a[1])*(b[0]-a[0]))/l);if(w>m)return 9}return w};
-  function ground(x,y){for(const p of bits){if(p.held||p.bend||(x-p.mx)**2+(y-p.my)**2>p.fr*p.fr||within(p,x,y)>0)continue;if(p.tip)return[p.tip.w-(p.sunk||0),p];const m=toMat(p,x,y),f=p.f;return[f.H[clamp(round(m[1]/DY)-f.j0,0,f.ny-1)*f.nx+clamp(round(m[0]/DX)-f.i0,0,f.nx-1)],p]}
+  const high=(p,x,y)=>{if(p.tip)return tall(p);const m=toMat(p,x,y),f=p.f;return f.H[clamp(round(m[1]/DY)-f.j0,0,f.ny-1)*f.nx+clamp(round(m[0]/DX)-f.i0,0,f.nx-1)]},tall=p=>p.tip?p.tip.a<1.5?p.tip.h:p.tip.w-(p.sunk||0):p.top;
+  let roof=.75;
+  function ground(x,y){let z=-9,o=null;for(const p of bits){if(p.held||p.ride||p.bend||p.z+tall(p)<=z||(x-p.mx)**2+(y-p.my)**2>p.fr*p.fr||within(p,x,y)>0)continue;const h=p.z+high(p,x,y);if(h>z){z=h;o=p}}if(o)return[z,o];
     if(abs(x)>FX||abs(y)>FY)return[-BZ,null];const k=cell(x,y);return[max(0,gooZ(Gh[k]))+pile[k],null]}
 
   /* ---- melted chocolate on the board ---- */
@@ -1077,6 +1092,10 @@ function Choco(){
     for(let j=0;j<PH;j++)for(let i=0;i<PW;i++){const k=j*PW+i,a=i?k-1:k,b=i<PW-1?k+1:k,c=j?k-PW:k,d=j<PH-1?k+PW:k;gn[k*3]=-(gp[b*3+2]-gp[a*3+2])/((b-a)*GS);gn[k*3+1]=-(gp[d*3+2]-gp[c*3+2])/((d-c)/PW*GS);gn[k*3+2]=1;gv[k*4+1]=smooth(.2,.5,Gq[k]);gv[k*4+2]=0;gv[k*4+3]=Gb[k]}
     for(const a of['position','normal','aV'])gg.attributes[a].needsUpdate=true;
   }
+  /* what melts off a stacked piece runs onto the one below, and from the lowest one onto the board */
+  function drip(p,x,y,vol,q){if(p.z>.1){let o=null;for(const b of bits)if(b!==p&&!b.tip&&!b.held&&!b.ride&&b.z<p.z-.1&&(!o||b.z>o.z)&&(x-b.mx)**2+(y-b.my)**2<b.fr*b.fr&&within(b,x,y)<=0)o=b;
+      if(o){const m=toMat(o,x,y),f=o.f,k=clamp(round(m[1]/DY)-f.j0,0,f.ny-1)*f.nx+clamp(round(m[0]/DX)-f.i0,0,f.nx-1),h=vol/(DX*DY);f.Q[k]=max(f.Q[k],(f.Q[k]*.04+q*h)/(.04+h));f.H[k]+=h;f.F[k]*=.8;f.D[k]=max(f.D[k],.3);o.hot=max(o.hot,f.Q[k],.05);o.worn=o.soft1=o.dirty=true;return}}
+    spill(x,y,vol,q)}
   const mob=new Float32Array(GX*GY);
   function melt(p,dt){
     const{f}=p,{H,F,R,Q,B,D,nx,ny}=f,I=f.in,n=dt>.017?2:1,q=.03*dt/n/(DX*DX),N=nx*ny;let hot=0,top=0;p.worn=p.soft1=true;
@@ -1087,9 +1106,9 @@ function Choco(){
         if(I[k]&&I[m]){const a=H[k]>=H[m]?k:m,b=a===k?m:k,w=smooth(.1,.34,max(Q[a],Q[b])),d=(H[a]-H[b]-lerp(2.6,.9,w)*DX)*.16*w;if(d>0){H[a]-=d;H[b]+=d;F[a]*=1-w*.12;F[b]*=1-w*.12;D[a]=max(D[a],w*.4);D[b]=max(D[b],w*.4)}}
         if(!(mob[k]||mob[m])&&!(I[k]&&I[m]))continue;
         if(I[k]&&I[m]){const a=H[k]>=H[m]?k:m,b=a===k?m:k,d=q*mob[a]*(H[a]-H[b]);if(d<=0)continue;H[a]-=d;H[b]+=d;const c=q*.8*(Q[k]-Q[m]);Q[k]-=c;Q[m]+=c}
-        else if(I[k]||I[m]){const a=I[k]?k:m,b=a===k?m:k,w=toDesk(p,(f.i0+b%nx)*DX,(f.j0+(b/nx|0))*DY),d=q*.62*mob[a]*max(0,H[a]-.02-max(0,Gh[cell(w[0],w[1])])*.6);if(d>0){H[a]-=d;spill(w[0],w[1],d*DX*DY,Q[a])}}}}
+        else if(I[k]||I[m]){const a=I[k]?k:m,b=a===k?m:k,w=toDesk(p,(f.i0+b%nx)*DX,(f.j0+(b/nx|0))*DY),d=q*.62*mob[a]*max(0,H[a]-.02-max(0,Gh[cell(w[0],w[1])])*.6);if(d>0){H[a]-=d;drip(p,w[0],w[1],d*DX*DY,Q[a])}}}}
     /* pieces whose own edge runs along the edge of the map lose chocolate there too */
-    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;if(!I[k]||!mob[k])continue;for(const[a,b]of[[i===0?-1:0,0],[i===nx-1?1:0,0],[0,j===0?-1:0],[0,j===ny-1?1:0]])if(a||b){const w=toDesk(p,(f.i0+i+a*1.2)*DX,(f.j0+j+b*1.2)*DY),d=q*n*.62*mob[k]*max(0,H[k]-.02-max(0,Gh[cell(w[0],w[1])])*.6);H[k]-=d;spill(w[0],w[1],d*DX*DY,Q[k])}}
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;if(!I[k]||!mob[k])continue;for(const[a,b]of[[i===0?-1:0,0],[i===nx-1?1:0,0],[0,j===0?-1:0],[0,j===ny-1?1:0]])if(a||b){const w=toDesk(p,(f.i0+i+a*1.2)*DX,(f.j0+j+b*1.2)*DY),d=q*n*.62*mob[k]*max(0,H[k]-.02-max(0,Gh[cell(w[0],w[1])])*.6);H[k]-=d;drip(p,w[0],w[1],d*DX*DY,Q[k])}}
     for(let k=0;k<N;k++)if(I[k])top=max(top,H[k]);
     p.hot=hot;p.dirty=true;if(top<.06){for(let k=0;k<N;k++)if(I[k]){const w=toDesk(p,(f.i0+k%nx)*DX,(f.j0+(k/nx|0))*DY);spill(w[0],w[1],H[k]*DX*DY,max(.5,Q[k]))}scrap(p)}
   }
@@ -1109,7 +1128,7 @@ function Choco(){
   function litter(dt){let busy=false;for(const h of[crumbs,shreds]){const flat=h===shreds;for(const c of h.list){if(!c.live)continue;busy=h.moved=true;
       c.vz-=24*dt;const d=exp(-dt*(c.swept?1.1:flat?3.2:.6));c.vx*=d;c.vy*=d;if(flat)c.vz=max(c.vz,-3.4);c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;c.q.premultiply(qa.setFromAxisAngle(c.ax,c.w*dt));
       const out=c.swept&&offBoard(c);if(out&&(c.fade+=dt*1.6)>=1){lose(h,c);continue}
-      if(c.vz<0&&c.z<.75){const[g,p]=ground(c.x,c.y),z=g+c.s*(flat?.16:.55);if(c.z<=z){if(c.vz<-1.5&&!flat){c.vz*=-.24;c.vx=c.vx*.5+rnd()*.25;c.vy=c.vy*.5+rnd()*.25;c.w*=.5;c.z=z}
+      if(c.vz<0&&c.z<roof){const[g,p]=ground(c.x,c.y),z=g+c.s*(flat?.16:.55);if(c.z<=z){if(c.vz<-1.5&&!flat){c.vz*=-.24;c.vx=c.vx*.5+rnd()*.25;c.vy=c.vy*.5+rnd()*.25;c.w*=.5;c.z=z}
           else if(out){c.z=z;c.vz=0;c.w=0;c.vx*=.9;c.vy*=.9}else if(c.swept&&hypot(c.vx,c.vy)>.45){/* skid along until it slows down */c.z=z;c.vz=random()<.15?.4+random()*.7:0;const k=exp(-dt*3);c.vx*=k;c.vy*=k;c.w*=.97}else{c.z=z;c.live=false;c.swept=false;c.on=p;if(flat){/* lie mostly flat, and pile up */qa.setFromAxisAngle(v1.set(rnd(),rnd(),0).normalize(),rnd()*.55);c.q.setFromAxisAngle(UZ,random()*TAU).premultiply(qa);if(!p&&g>=0){c.bed=cell(c.x,c.y);heapUp(c.bed,1)}}}}}
       put1(h,c)}
       if(h.moved){h.im.instanceMatrix.needsUpdate=true;h.moved=false}}return busy}
@@ -1198,8 +1217,10 @@ function Choco(){
   const HINT={knife:'Drag to chop',grater:'Rub to grate',torch:'Hold to melt',peeler:'Swipe to peel',brush:'Swipe to sweep'};
   let hand=null,use=null,grab=null,kin=0,fire=0,level=0,heatAt=[0,0],clock=0,idle=0;
   const mark=()=>{if(!used){used=true;document.body.classList.add('used')}};
+  /* which piece is under the finger, seen from the camera: the highest one wins */
+  function pick(p){let best=null,w=9,bs=-9,lv=.3;for(const q of bits){if(q.held||q.ride)continue;const t=tall(q),a=here(p,q.z+t),b=here(p,q.z+t*.4),da=within(q,a[0],a[1],.1),db=within(q,b[0],b[1],0),d=min(da,db);if(d<=.1&&q.z*10-d>bs){bs=q.z*10-d;w=d;best=q;lv=q.z>.02?da<=0?q.z+t-.1:q.z+t*.4:.3}}return[best,w,lv]}
   const here=(p,z=.35)=>{const h=at(p.x,p.y,BZ+z);return[h.x-ox,h.y-oy]};
-  function take(name){idle=0;if(name===hand){hand=null;play('ting',{vol:.3,rate:.85,wet:.2})}else{hand=name;play('ting',{vol:.42,rate:name==='torch'?.8:name==='peeler'?1.2:name==='brush'?.7:1,wet:.2})}buzz(10);use=null;hushAll();chocoNow=hand?HINT[hand]:'';stat();for(const n in kit)$('a-'+n).setAttribute('aria-pressed',n===hand);wake()}
+  function take(name){idle=0;if(name===hand){hand=null;play('ting',{vol:.3,rate:.85,wet:.2})}else{hand=name;play('ting',{vol:.42,rate:name==='torch'?.8:name==='peeler'?1.2:name==='brush'?.7:1,wet:.2})}buzz(10);use=null;hushAll();chocoNow=hand?HINT[hand]:'';stat();for(const n in kit)$('a-'+n).setAttribute('aria-pressed',n===hand);document.body.classList.toggle('knife',hand==='knife');wake()}
   const hushAll=()=>{for(const n of['grate','shave','torch','swish'])hum(n,0);level=0};
 
   function fresh(){while(bits.length)scrap(bits[0]);for(const h of[crumbs,shreds]){h.list.length=h.free.length=0;h.next=0;h.im.count=0}for(const c of curls){food.remove(c.mesh);c.g.dispose()}curls.length=0;mist.length=0;Gh.fill(0);Gq.fill(0);Gb.fill(0);pile.fill(0);gooHot=0;gooAny=false;grab=null;use=null;
@@ -1209,27 +1230,31 @@ function Choco(){
   /* snapping: pull a square and the bar bends, creaks, then breaks along the nearest groove */
   const groove=(p,m,ax,dir)=>{const st=ax?PY:PX,lo=floor(m[ax]/st)*st,hi=lo+st,[a,b]=extent(p.poly,ax?0:1,ax?1:0),ok=l=>l-a>.12&&b-l>.12,back=dir>0?lo:hi,ahead=dir>0?hi:lo;return ok(back)?back:ok(ahead)?ahead:null};
   function chordLen(p,n,c){const t=[-n[1],n[0]];let l=1e9,h=-1e9;p.poly.forEach((a,i)=>{const b=p.poly[(i+1)%p.poly.length],da=a[0]*n[0]+a[1]*n[1]-c,db=b[0]*n[0]+b[1]*n[1]-c;if(da*db<=0&&da!==db){const s=da/(da-db),v=lerp(a[0],b[0],s)*t[0]+lerp(a[1],b[1],s)*t[1];l=min(l,v);h=max(h,v)}});return[l,h]}
-  function lift(g){g.mode='hold';g.p.held=true;g.p.va=0;shake(g.p)}
-  function pull(x,y){const g=grab,p=g.p,dx=x-g.x0,dy=y-g.y0,d=hypot(dx,dy);g.x=x;g.y=y;
+  function lift(g,on=tower(g.p)){const p=g.p;g.mode='hold';p.held=true;p.va=0;g.riders=on;if(p.soft1)p.dirty=true;for(const r of on)r.ride=p;for(const r of[p,...on])shake(r);if(chocoNow&&!hand){chocoNow='';stat()}stir()}
+  /* put a bent bar back together */
+  function unbend(g){scrap(g.A);scrap(g.B);g.old.mesh.visible=true;bits.push(g.old);for(const r of[...g.onA,...g.onB]){r.bend=null;r.awake=max(r.awake,.3)}}
+  function pull(x,y){const g=grab,p=g.p,dx=x-g.x0,dy=y-g.y0,d=g.far=hypot(dx,dy);g.x=x;g.y=y;
     if(!g.mode&&d>.07){const c=cos(p.a),s=sin(p.a),l=[dx*c+dy*s,dy*c-dx*s],ax=abs(l[0])>abs(l[1])?0:1,line=p.tip?null:groove(p,g.m,ax,sign(l[ax]));
       if(line===null){lift(g);return}
-      const n=ax?[0,1]:[1,0],[a,b]=chordLen(p,n,line),up=g.m[ax]>line,parts=(g.old=p,bits.splice(bits.indexOf(p),1),p.mesh.visible=false,split(p,n,line,'snap')),B=parts[up?0:1],A=parts[up?1:0],w=toDesk(p,ax?(a+b)/-2:line,ax?line:(a+b)/2),k=up?1:-1;
+      const n=ax?[0,1]:[1,0],[a,b]=chordLen(p,n,line),up=g.m[ax]>line,tw=tower(p),parts=(g.old=p,bits.splice(bits.indexOf(p),1),p.mesh.visible=false,split(p,n,line,'snap')),B=parts[up?0:1],A=parts[up?1:0],w=toDesk(p,ax?(a+b)/-2:line,ax?line:(a+b)/2),k=up?1:-1;
       Object.assign(g,{mode:'bend',A,B,len:b-a,mid:w,n:[(n[0]*c-n[1]*s)*k,(n[0]*s+n[1]*c)*k],need:.3+.055*(b-a),tick:0,soft:0});
-      let q=0;for(let i=0;i<7;i++){const v=lerp(a,b,(i+.5)/7),m=ax?[-v,line]:[line,v],f=p.f;q+=f.Q[clamp(round(m[1]/DY)-f.j0,0,f.ny-1)*f.nx+clamp(round(m[0]/DX)-f.i0,0,f.nx-1)]/7}g.soft=q;A.bend={t:[-g.n[1],g.n[0]],a:0,p:w,d:[0,0]};B.bend={t:[-g.n[1],g.n[0]],a:0,p:w,d:[0,0]};shake(p)}
+      let q=0;for(let i=0;i<7;i++){const v=lerp(a,b,(i+.5)/7),m=ax?[-v,line]:[line,v],f=p.f;q+=f.Q[clamp(round(m[1]/DY)-f.j0,0,f.ny-1)*f.nx+clamp(round(m[0]/DX)-f.i0,0,f.nx-1)]/7}g.soft=q;for(const r of[A,B])r.bend={t:[-g.n[1],g.n[0]],a:0,p:w,z:p.z,d:[0,0]};g.onA=[];g.onB=[];for(const r of tw){const b=(r.mx-w[0])*g.n[0]+(r.my-w[1])*g.n[1]>0;r.bend=(b?B:A).bend;(b?g.onB:g.onA).push(r)}shake(p)}
     if(g.mode==='bend'){const q=min(1,d/g.need),B=g.B.bend;B.a=-.17*q**1.4;B.d=[g.n[0]*.045*q,g.n[1]*.045*q];g.A.bend.a=.035*q;const n=q>.82?3:q>.6?2:q>.3?1:0;if(n>g.tick){g.tick=n;if(g.soft<.3)play('tick',{vol:.16+n*.09,rate:.8+random()*.4,wet:.1});buzz(4)}if(q>=1)breakOff(g)}}
-  function breakOff(g){const{A,B,old,n,mid,len}=g;scrapOld(old);const size=clamp(len/3.4,.2,1);A.bend=B.bend=null;
+  function breakOff(g){const{A,B,old,n,mid,len}=g;scrapOld(old);const size=clamp(len/3.4,.2,1);A.bend=B.bend=null;for(const r of g.onA)r.awake=.5;for(const r of[...g.onA,...g.onB])r.bend=null;
     if(g.soft>.3)play('ooze',{vol:.4,wet:.1});else{play('crack',{vol:.66+.3*size,rate:1.16-.26*size,wet:.16,pan:(mid[0]/2.2)*.4});buzz(22);spray(mid[0],mid[1],-n[1],n[0],len,round(5+13*size),.9);for(let i=0;i<4;i++)puff(mid[0]-n[1]*rnd()*len*.4,mid[1]+n[0]*rnd()*len*.4,.35,n[0]*rnd()*.5,n[1]*rnd()*.5,.25,.5+random()*.3,.1,.34,.2,0)}
-    A.vx=-n[0]*.55;A.vy=-n[1]*.55;A.va=rnd()*.12;A.awake=.4;B.vx=n[0];g.p=B;g.m=g.m;st.snaps++;save();mark();if(!hand){chocoNow='';stat()}lift(g)}
+    A.vx=-n[0]*.55;A.vy=-n[1]*.55;A.va=rnd()*.12;A.awake=.4;B.vx=n[0];g.p=B;st.snaps++;save();mark();if(!hand){chocoNow='';stat()}lift(g,g.onB)}
   const scrapOld=p=>{food.remove(p.mesh);p.geo.dispose()};
   function letGo(){const g=grab;grab=null;if(!g)return;if(g.curl){g.curl.held=false;g.curl.live=true;return}
-    if(g.mode==='bend'){scrap(g.A);scrap(g.B);g.old.mesh.visible=true;bits.push(g.old);return}
-    if(g.mode==='hold'){const p=g.p;p.held=false;p.vz=0;p.vx=clamp(p.vx,-2,2);p.vy=clamp(p.vy,-2,2);p.awake=.5}else{play('tick',{vol:.3,rate:.55+random()*.1,wet:.15});buzz(4)}}
+    if(g.mode==='bend'){unbend(g);return}
+    if(g.mode==='hold'){const p=g.p;p.held=false;for(const r of g.riders){r.ride=null;r.vx=r.vy=r.vz=0;r.awake=.6;r.hush=true}p.vz=0;snug(p);const k=p.sup.length?.12:1;p.vx=clamp(p.vx,-2,2)*k;p.vy=clamp(p.vy,-2,2)*k;p.awake=.5;stir()}else{play('tick',{vol:.3,rate:.55+random()*.1,wet:.15});buzz(4)}}
 
   /* ---- knife ---- */
-  const kn={t:9,cut:true,f:PI,lx:9,ly:9,x:0,y:0,mx:0,my:0};
-  function crush(p){const n=clamp(round(p.area*90),2,7),h=mean(p,'H');for(let i=0;i<n;i++){const q=p.foot[random()*p.foot.length|0];toss(crumbs,lerp(p.mx,q[0],random()),lerp(p.my,q[1],random()),h*.6,rnd()*.9,rnd()*.9,.7+random()*1.2,.035+random()*.035)}shake(p);scrap(p)}
+  const kn={t:9,cut:true,f:PI,lx:9,ly:9,x:0,y:0,mx:0,my:0,hi:0},CUTS={free:'Drag to chop',h:'Cuts across',v:'Cuts up and down',d:'Tap again to flip'};
+  const locked=()=>st.cut==='h'?PI:st.cut==='v'?PI/2:st.cut==='d'?st.flip?PI/4:PI*.75:null;
+  function setCut(c){if(c==='d'&&st.cut==='d')st.flip=!st.flip;st.cut=CUTS[c]?c:'free';save();for(const n in CUTS)$('cut-'+n).setAttribute('aria-pressed',n===st.cut);$('cut-d').classList.toggle('flip',!!st.flip);HINT.knife=CUTS[st.cut];if(hand==='knife'){chocoNow=HINT.knife;stat()}}
+  function crush(p){const n=clamp(round(p.area*90),2,7),h=mean(p,'H');for(let i=0;i<n;i++){const q=p.foot[random()*p.foot.length|0];toss(crumbs,lerp(p.mx,q[0],random()),lerp(p.my,q[1],random()),p.z+h*.6,rnd()*.9,rnd()*.9,.7+random()*1.2,.035+random()*.035)}shake(p);scrap(p)}
   function chop(x,y,f){const t=[cos(f),sin(f)],n=[-t[1],t[0]];let hit=0,soft=0;
-    for(const p of bits.slice()){if(p.held||p.bend||p.z>.1)continue;const c=cos(p.a),s=sin(p.a);let N,cc;
+    for(const p of bits.slice()){if(p.held||p.ride||p.bend)continue;const c=cos(p.a),s=sin(p.a);let N,cc;
       if(p.tip){const k=p.tip,tm=[-k.n[1],k.n[0]],ta=[tm[0]*c-tm[1]*s,tm[0]*s+tm[1]*c],nt=n[0]*ta[0]+n[1]*ta[1];if(abs(nt)<.4)continue;const q=(n[0]*(x-p.mx)+n[1]*(y-p.my))/nt;if(abs((p.mx+ta[0]*q-x)*t[0]+(p.my+ta[1]*q-y)*t[1])>1.75)continue;const[a,b]=extent(p.poly,tm[0],tm[1]);N=tm;cc=(a+b)/2+q}
       else{N=[n[0]*c+n[1]*s,n[1]*c-n[0]*s];cc=N[0]*p.cx+N[1]*p.cy+n[0]*(x-p.x)+n[1]*(y-p.y)}
       const[a,b]=extent(p.poly,N[0],N[1]);if(cc-a<.012||b-cc<.012)continue;
@@ -1243,22 +1268,22 @@ function Choco(){
     if(hit){play(soft>.4?'ooze':'chop',{vol:clamp(.5+hit*.13,0,.95),rate:1.14-min(hit,3.4)*.07+rnd()*.03,wet:.14,pan:x/5});if(soft<=.4)spray(x,y,t[0],t[1],min(hit,3),round(6+hit*4),.8);buzz(16);mark()}else{play('tock',{vol:.5,rate:.95+random()*.1,wet:.14});buzz(8)}
   }
   /* is there space for a slice to fall over in this direction? */
-  function room(q,n,w,H){const x=q.x+n[0]*(w/2+H/2+.02),y=q.y+n[1]*(w/2+H/2+.02),h=H*.42,l=max(.05,chordAcross(q,n)*.46),f=[[-h,-l],[h,-l],[h,l],[-h,l]].map(([u,v])=>[x+n[0]*u-n[1]*v,y+n[1]*u+n[0]*v]);
+  function room(q,n,w,H){if(q.z>.02||tower(q).length)return false;const x=q.x+n[0]*(w/2+H/2+.02),y=q.y+n[1]*(w/2+H/2+.02),h=H*.42,l=max(.05,chordAcross(q,n)*.46),f=[[-h,-l],[h,-l],[h,l],[-h,l]].map(([u,v])=>[x+n[0]*u-n[1]*v,y+n[1]*u+n[0]*v]);
     if(f.some(a=>abs(a[0])>FX+.12||abs(a[1])>FY+.12))return false;return!bits.some(b=>{if(b===q||b.held)return false;const s=sat({foot:f},b);return s&&s[0]>.07})}
   const chordAcross=(q,n)=>{let l=1e9,h=-1e9;for(const a of q.foot){const d=a[1]*n[0]-a[0]*n[1];l=min(l,d);h=max(h,d)}return h-l};
   /* ---- grater and peeler lower the height map wherever they touch ---- */
   function near(x,y,r,fn){for(const p of bits.slice()){if(p.held||p.bend||p.tip||(x-p.mx)**2+(y-p.my)**2>(p.fr+r)**2)continue;const m=toMat(p,x,y),f=p.f,a=max(0,floor((m[0]-r)/DX)-f.i0),b=min(f.nx-1,Math.ceil((m[0]+r)/DX)-f.i0),c=max(0,floor((m[1]-r)/DY)-f.j0),d=min(f.ny-1,Math.ceil((m[1]+r)/DY)-f.j0);if(a>b||c>d)continue;fn(p,m,f,a,b,c,d)}}
-  function grind(x,y,d){let top=0,vol=0;for(const p of bits.slice()){if(!p.tip||p.held||p.tip.a<1.5||within(p,x,y,.3)>.3)continue;p.sunk=(p.sunk||0)+d*.11;vol+=d*.07;p.awake=max(p.awake,.05);p.moved=true;if(p.sunk>p.tip.w-.04){shake(p);scrap(p)}}const go=cb=>near(x,y,.95,(p,m,f,a,b,c,e)=>{const cs=cos(p.a),sn=sin(p.a);let hit=false;for(let j=c;j<=e;j++)for(let i=a;i<=b;i++){const u=(f.i0+i)*DX-m[0],v=(f.j0+j)*DY-m[1];if(abs(u*cs-v*sn)<.53&&abs(u*sn+v*cs)<.86&&cb(f,j*f.nx+i,(f.i0+i)*DX))hit=true}if(hit){p.worn=p.dirty=true}});
-    go((f,k)=>{if(f.in[k])top=max(top,f.H[k])});if(top<.05)return vol;const vol0=vol;vol=0;const L=max(.03,top-d*.062);
-    go((f,k,mx)=>{const t=max(.028,L-.0035*(1+vn(mx*19,3)));if(f.H[k]<=t)return false;if(f.in[k])vol+=f.H[k]-t;f.H[k]=t;f.F[k]=0;f.R[k]=.72;return true});
+  function grind(x,y,d){let top=0,vol=0;const hi=crest(x,y,.3);for(const p of bits.slice()){if(!p.tip||p.held||p.tip.a<1.5||within(p,x,y,.3)>.3||p.z+tall(p)<hi-.2)continue;p.sunk=(p.sunk||0)+d*.11;vol+=d*.07;p.awake=max(p.awake,.05);p.moved=true;if(p.sunk>p.tip.w-.04){shake(p);scrap(p)}}const go=cb=>near(x,y,.95,(p,m,f,a,b,c,e)=>{const cs=cos(p.a),sn=sin(p.a);let hit=false;for(let j=c;j<=e;j++)for(let i=a;i<=b;i++){const u=(f.i0+i)*DX-m[0],v=(f.j0+j)*DY-m[1];if(abs(u*cs-v*sn)<.53&&abs(u*sn+v*cs)<.86&&cb(f,j*f.nx+i,(f.i0+i)*DX,p.z))hit=true}if(hit){p.worn=p.dirty=true}});
+    go((f,k,mx,z)=>{if(f.in[k])top=max(top,z+f.H[k])});if(top<.05)return vol;const vol0=vol;vol=0;const L=max(.03,top-d*.062);
+    go((f,k,mx,z)=>{const t=max(.028,L-z-.0035*(1+vn(mx*19,3)));if(f.H[k]<=t)return false;if(f.in[k])vol+=f.H[k]-t;f.H[k]=t;f.F[k]=0;f.R[k]=.72;return true});
     for(const p of bits.slice())if(p.dirty&&!p.tip){let h=0;for(let k=0;k<p.f.in.length;k++)if(p.f.in[k])h=max(h,p.f.H[k]);if(h<.05)crush(p)}
     return vol0+vol*DX*DY}
   const pe={ride:0,on:false,c:null,gap:0,f:PI,want:PI};
   function shave(x0,y0,x1,y1){const d=hypot(x1-x0,y1-y0);if(d<.004)return 0;const u=[(x1-x0)/d,(y1-y0)/d],mx=(x0+x1)/2,my=(y0+y1)/2;let top=0,n=0,cut=0,vol=0;
     const go=cb=>near(mx,my,.3+d/2,(p,m,f,a,b,c,e)=>{const cs=cos(p.a),sn=sin(p.a);for(let j=c;j<=e;j++)for(let i=a;i<=b;i++){const X=(f.i0+i)*DX-m[0],Y=(f.j0+j)*DY-m[1],wx=X*cs-Y*sn,wy=X*sn+Y*cs,al=wx*u[0]+wy*u[1],pr=wy*u[0]-wx*u[1];if(abs(al)<d/2+.03&&abs(pr)<.27)cb(p,f,j*f.nx+i,pr)}});
-    go((p,f,k)=>{if(f.in[k]){top=max(top,f.H[k]);n++}});if(!n||top<.06){pe.on=false;return 0}
+    go((p,f,k)=>{if(f.in[k]){top=max(top,p.z+f.H[k]);n++}});if(!n||top<.06){pe.on=false;return 0}
     const want=top-.05;if(!pe.on){pe.on=true;pe.ride=want}else pe.ride+=clamp(want-pe.ride,-d*.55,d*.55);
-    go((p,f,k,pr)=>{const t=max(.03,pe.ride+vn(pr*26,8)*.003,f.H[k]-.11);if(f.H[k]>t){if(f.in[k]){cut++;vol+=f.H[k]-t}f.H[k]=t;f.F[k]=0;f.R[k]=.2;p.worn=p.dirty=true}});
+    go((p,f,k,pr)=>{const t=max(.03,pe.ride-p.z+vn(pr*26,8)*.003,f.H[k]-.11);if(f.H[k]>t){if(f.in[k]){cut++;vol+=f.H[k]-t}f.H[k]=t;f.F[k]=0;f.R[k]=.2;p.worn=p.dirty=true}});
     return n?cut/n:0}
   function dropCurl(){const c=pe.c;pe.c=null;if(!c)return;if(c.len<.16){food.remove(c.mesh);c.g.dispose();curls.splice(curls.indexOf(c),1);for(let i=0;i<3;i++)toss(shreds,c.x+rnd()*.2,c.y+rnd()*.1,c.z+.1,rnd(),rnd(),.6,.1+random()*.08);return}
     c.grow=false;c.live=true;const a=pe.f+PI/2;c.vx=cos(pe.f)*-.9+rnd()*.5;c.vy=sin(pe.f)*-.9+rnd()*.5;c.vz=1.1;c.vr=(random()<.5?-1:1)*(2+random()*3)}
@@ -1266,27 +1291,55 @@ function Choco(){
   const br={f:-PI/2,b:V()};
   function sweep(x,y,dx,dy,d,dt){const ux=dx/d,uy=dy/d,v=min(d/dt,15)*1.06;let n=0;
     const under=c=>{const X=c.x-x,Y=c.y-y,a=X*ux+Y*uy,p=Y*ux-X*uy;return a>-d-.16&&a<.2&&abs(p)<.5};
-    for(const h of[crumbs,shreds])for(const c of h.list){if(c.gone||c.z>.95||!under(c))continue;if(!c.live||!c.swept)n++;unpile(c);const s=v*(.72+random()*.5);c.vx=ux*s-uy*rnd()*(.25+v*.1);c.vy=uy*s+ux*rnd()*(.25+v*.1);if(c.vz<=0&&!c.live)c.vz=.5+random()*(.6+v*.22);c.live=c.swept=true;c.on=null;c.w=5+random()*12}
+    for(const h of[crumbs,shreds])for(const c of h.list){if(c.gone||c.z>roof+.2||!under(c))continue;if(!c.live||!c.swept)n++;unpile(c);const s=v*(.72+random()*.5);c.vx=ux*s-uy*rnd()*(.25+v*.1);c.vy=uy*s+ux*rnd()*(.25+v*.1);if(c.vz<=0&&!c.live)c.vz=.5+random()*(.6+v*.22);c.live=c.swept=true;c.on=null;c.w=5+random()*12}
     for(const c of curls){if(c.grow||c.held||!under(c))continue;if(!c.swept)n+=3;const s=v*.95,ly=uy*cos(c.a)-ux*sin(c.a);c.vx=ux*s+rnd()*.15;c.vy=uy*s+rnd()*.15;c.vr=-s*ly/max(.06,c.R);if(!c.live)c.vz=.7;c.live=c.swept=true;c.on=null}
     return n}
   /* ---- torch ---- */
-  function burn(x,y,dt){const add=(r2,q)=>dt*1.3*exp(-r2/.075)*max(0,1-q/1.7);near(x,y,.62,(p,m,f,a,b,c,d)=>{let h=0;for(let j=c;j<=d;j++)for(let i=a;i<=b;i++){const u=(f.i0+i)*DX-m[0],v=(f.j0+j)*DY-m[1],k=j*f.nx+i,q=add(u*u+v*v,f.Q[k]);if(q<dt*.01)continue;f.Q[k]+=q;h=max(h,f.Q[k])}p.hot=max(p.hot,h);if(h>1.38&&random()<dt*7)puff(x+rnd()*.15,y+rnd()*.15,.5,rnd()*.15,.25,.7,1.3,.12,.55,.34,.75);mark()});
-    if(gooAny)for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){const X=x+i*GS,Y=y+j*GS;if(abs(X)>FX||abs(Y)>FY)continue;const k=cell(X,Y);if(Gh[k]>.004){Gq[k]+=add((i*i+j*j)*GS*GS,Gq[k]);gooHot=max(gooHot,Gq[k])}}
-    for(const h of[crumbs,shreds])for(const c of h.list){if(c.gone||c.live||(c.x-x)**2+(c.y-y)**2>.13)continue;c.hot+=dt*2.4;c.sx*=1-dt*1.2;c.s*=1-dt*2;put1(h,c);if(c.hot>1){if(!c.on)spill(c.x,c.y,h===shreds?.00022:.00012,.8);lose(h,c)}}
-    for(let i=curls.length-1;i>=0;i--){const c=curls[i];if(c.grow||(c.x-x)**2+(c.y-y)**2>.2)continue;c.hot+=dt*.8;poseCurl(c);if(random()<dt*30)spill(c.x+rnd()*.15,c.y+rnd()*.15,.0011*c.len,.9);if(c.hot>.96){food.remove(c.mesh);c.g.dispose();curls.splice(i,1)}}
-    for(const p of bits.slice()){if(!p.tip||within(p,x,y,.2)>.2)continue;p.soft=(p.soft||0)+dt*.7;if(random()<dt*40){const q=p.foot[random()*4|0];spill(lerp(p.mx,q[0],random()),lerp(p.my,q[1],random()),p.area*p.tip.h*.045,.9)}p.f.Q.fill(min(1,p.soft*1.4));p.dirty=true;if(p.soft>1)scrap(p)}}
+  function burn(x,y,dt){const hi=crest(x,y,.12),far=h=>exp(-(max(0,hi-h)**2)/.12);let w0=1;const add=(r2,q)=>w0*dt*1.3*exp(-r2/.075)*max(0,1-q/1.7);near(x,y,.62,(p,m,f,a,b,c,d)=>{w0=far(p.z+p.top);if(w0<.04)return;const lids=bits.filter(q=>q.z>p.z+.12&&!q.held&&!q.ride&&(q.mx-x)**2+(q.my-y)**2<(q.fr+.6)**2);let h=0;for(let j=c;j<=d;j++)for(let i=a;i<=b;i++){const u=(f.i0+i)*DX-m[0],v=(f.j0+j)*DY-m[1],k=j*f.nx+i,q=add(u*u+v*v,f.Q[k]);if(q<dt*.01)continue;if(lids.length){const w=toDesk(p,(f.i0+i)*DX,(f.j0+j)*DY);if(lids.some(l=>within(l,w[0],w[1])<=0))continue}f.Q[k]+=q;h=max(h,f.Q[k])}p.hot=max(p.hot,h);if(h>1.38&&random()<dt*7)puff(x+rnd()*.15,y+rnd()*.15,.5,rnd()*.15,.25,.7,1.3,.12,.55,.34,.75);mark()});
+    w0=far(.42);if(gooAny&&w0>.04)for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){const X=x+i*GS,Y=y+j*GS;if(abs(X)>FX||abs(Y)>FY)continue;const k=cell(X,Y);if(Gh[k]>.004){Gq[k]+=add((i*i+j*j)*GS*GS,Gq[k]);gooHot=max(gooHot,Gq[k])}}
+    for(const h of[crumbs,shreds])for(const c of h.list){if(c.gone||c.live||c.z<hi-.6||(c.x-x)**2+(c.y-y)**2>.13)continue;c.hot+=dt*2.4;c.sx*=1-dt*1.2;c.s*=1-dt*2;put1(h,c);if(c.hot>1){if(!c.on)spill(c.x,c.y,h===shreds?.00022:.00012,.8);lose(h,c)}}
+    for(let i=curls.length-1;i>=0;i--){const c=curls[i];if(c.grow||c.z<hi-.6||(c.x-x)**2+(c.y-y)**2>.2)continue;c.hot+=dt*.8;poseCurl(c);if(random()<dt*30)spill(c.x+rnd()*.15,c.y+rnd()*.15,.0011*c.len,.9);if(c.hot>.96){food.remove(c.mesh);c.g.dispose();curls.splice(i,1)}}
+    for(const p of bits.slice()){if(!p.tip||within(p,x,y,.2)>.2||p.z+tall(p)<crest(x,y,.1)-.2)continue;p.soft=(p.soft||0)+dt*.7;if(random()<dt*40){const q=p.foot[random()*4|0];spill(lerp(p.mx,q[0],random()),lerp(p.my,q[1],random()),p.area*p.tip.h*.045,.9)}p.f.Q.fill(min(1,p.soft*1.4));p.dirty=true;if(p.soft>1)scrap(p)}}
 
   /* ---- bodies: pieces slide, bump and drop, but always rest flat ---- */
   function sat(a,b){let d=1e9,x=0,y=0;for(const[p,q,s]of[[a.foot,b.foot,1],[b.foot,a.foot,-1]])for(let i=0;i<p.length;i++){const u=p[i],v=p[(i+1)%p.length],l=hypot(v[0]-u[0],v[1]-u[1]);if(l<1e-5)continue;const nx=(v[1]-u[1])/l,ny=(u[0]-v[0])/l;let m=1e9;for(const w of q)m=min(m,(w[0]-u[0])*nx+(w[1]-u[1])*ny);if(m>=0)return null;if(-m<d){d=-m;x=nx*s;y=ny*s}}return[d,x,y]}
-  function bodies(dt){let busy=false;
-    for(const p of bits){if(p.bend){pose(p);busy=true;continue}
-      if(p.held){busy=true;const g=grab,h=toDesk(p,g.m[0],g.m[1]),k=1-exp(-dt*24),wx=(g.hx-h[0])*k,wy=(g.hy-h[1])*k;p.x+=wx;p.y+=wy;p.vx=lerp(p.vx,wx/dt,.25);p.vy=lerp(p.vy,wy/dt,.25);p.z+=(.44-p.z)*(1-exp(-dt*16));p.rx+=(clamp(p.vy*.05,-.3,.3)-p.rx)*.2;p.ry+=(clamp(-p.vx*.05,-.3,.3)-p.ry)*.2;foot(p);pose(p);continue}
+  /* ---- stacking: a piece rests on whatever is under it, as long as its middle is held up. Otherwise it leans and slides off ---- */
+  const above=()=>bits.some(p=>p.z>.02),stir=()=>{for(const p of bits)if(p.z>.02&&!p.held&&!p.ride)p.awake=max(p.awake,.3)};
+  /* everything standing on a piece, directly or further up */
+  function tower(p){const l=[];if(!above())return l;for(const q of bits.slice().sort((a,b)=>a.z-b.z))if(q!==p&&q.z>p.z+.02&&q.sup.some(s=>s===p||l.includes(s)))l.push(q);return l}
+  const crest=(x,y,r)=>{let h=0;for(const p of bits)if(!p.held&&!p.ride&&(x-p.mx)**2+(y-p.my)**2<(p.fr+r)**2&&within(p,x,y,r)<=r)h=max(h,p.z+tall(p));return h};
+  function overlap(a,b){let q=b.foot;const f=a.foot;for(let i=0;i<f.length&&q.length;i++){const u=f[i],v=f[(i+1)%f.length],ex=v[0]-u[0],ey=v[1]-u[1],r=[];for(let t=0;t<q.length;t++){const c=q[t],d=q[(t+1)%q.length],s=(c[0]-u[0])*ey-(c[1]-u[1])*ex,w=(d[0]-u[0])*ey-(d[1]-u[1])*ex;if(s<=0)r.push(c);if(s<0&&w>0||s>0&&w<0){const k=s/(s-w);r.push([lerp(c[0],d[0],k),lerp(c[1],d[1],k)])}}q=r}return q.length>2?q:null}
+  const rise=(q,o)=>{if(q.tip||!q.worn)return tall(q);let x=0,y=0,h=0;for(const a of o){x+=a[0]/o.length;y+=a[1]/o.length}o.forEach((a,i)=>{const b=o[(i+1)%o.length];for(let t=0;t<.95;t+=.18){h=max(h,high(q,lerp(x,a[0],t),lerp(y,a[1],t)),high(q,lerp(x,(a[0]+b[0])/2,t),lerp(y,(a[1]+b[1])/2,t)))}});return h};
+  const hull=l=>{l=l.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=s=>{const r=[];for(const p of s){while(r.length>1){const a=r[r.length-2],b=r[r.length-1];if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])<=1e-7)r.pop();else break}r.push(p)}r.pop();return r};return[...half(l),...half(l.reverse())]};
+  function support(p){let l=[],level=0;for(const q of bits){if(q===p||q.held||q.ride||q.bend||q.z+.02>p.z||(q.mx-p.mx)**2+(q.my-p.my)**2>(q.fr+p.fr)**2)continue;const s=sat(p,q);if(!s||s[0]<.09)continue;const o=overlap(q,p);if(!o)continue;const h=q.z+rise(q,o);if(h>p.z+.05||h<.03)continue;l.push([h,q,o]);level=max(level,h)}
+    l=l.filter(a=>a[0]>level-.045);p.sup=l.map(a=>a[1]);p.base=level;let lean=null;
+    if(l.length){const c=p.tip?[p.mx,p.my]:[p.x,p.y],h=hull(l.flatMap(a=>a[2]));if(h.length>2&&within({foot:h},c[0],c[1],99)>.015){let b=9;for(let i=0;i<h.length;i++){const u=h[i],v=h[(i+1)%h.length],ex=v[0]-u[0],ey=v[1]-u[1],t=clamp(((c[0]-u[0])*ex+(c[1]-u[1])*ey)/(ex*ex+ey*ey||1),0,1),dx=c[0]-u[0]-ex*t,dy=c[1]-u[1]-ey*t,d=hypot(dx,dy);if(d<b){b=d;lean=[dx/(d||1),dy/(d||1),d]}}
+        /* no board on that side: settle back onto the stack instead */
+        if(!p.slip)p.slip=p.foot.some(a=>abs(a[0]+lean[0]*.4)>FX+.02||abs(a[1]+lean[1]*.4)>FY+.02)?-1:1}}
+    if(!lean)p.slip=0;return lean}
+  /* ease a dropped piece into line with the squares underneath */
+  function snug(p){support(p);p.mag=null;if(p.tip||!p.sup.length)return;const q=p.sup.reduce((a,b)=>hypot(b.x-p.x,b.y-p.y)<hypot(a.x-p.x,a.y-p.y)&&!within(b,p.x,p.y,0)?b:within(a,p.x,p.y,0)>0&&within(b,p.x,p.y,0)<=0?b:a);if(q.tip)return;let da=wrap(q.a-p.a);da-=round(da/(PI/2))*PI/2;if(abs(da)>.32)return;
+    const sq=(r,x,y)=>{const c=[(floor(x/PX)+.5)*PX,(floor(y/PY)+.5)*PY];return within({foot:r.poly},c[0],c[1],99)<-.12?c:null},c=sq(p,p.cx,p.cy);if(!c)return;const w=toDesk({...p,a:p.a+da},c[0],c[1]),m=toMat(q,w[0],w[1]),e=sq(q,m[0],m[1]);if(!e)return;const t=toDesk(q,e[0],e[1]),dx=t[0]-w[0],dy=t[1]-w[1];if(hypot(dx,dy)<.24)p.mag=[p.x+dx,p.y+dy,p.a+da]}
+  /* move a piece and whatever stands on it */
+  function nudge(p,dx,dy,n=0){p.x+=dx;p.y+=dy;foot(p);p.moved=true;if(n<20&&(dx||dy))for(const r of bits)if(r.z>p.z+.02&&!r.held&&!r.ride&&r.sup.includes(p))nudge(r,dx/r.sup.length,dy/r.sup.length,n+1)}
+  const storeys=p=>1+p.sup.reduce((m,q)=>max(m,q===p?0:storeys(q)),0);
+  /* a held piece goes over whatever is in its way: find the highest surface it would be above, seen from the finger */
+  function hover(g,p){const mine=new Set([p,...g.riders]),h=toDesk(p,g.m[0],g.m[1]),top=tall(p),lv=[...new Set(bits.filter(q=>!mine.has(q)).map(q=>round((q.z+tall(q))*50)/50))].filter(z=>z>.26).sort((a,b)=>b-a);
+    for(const z of lv){const a=here({x:g.sx,y:g.sy},z+.2+top),dx=a[0]-h[0],dy=a[1]-h[1],f=p.foot.map(v=>[v[0]+dx,v[1]+dy]);if(bits.some(q=>{if(mine.has(q)||abs(q.z+tall(q)-z)>.02||(q.mx-p.mx-dx)**2+(q.my-p.my-dy)**2>(q.fr+p.fr)**2)return false;const s=sat({foot:f},q);return s&&s[0]>.05}))return[dx,dy,z+.2]}
+    const a=here({x:g.sx,y:g.sy},.44+top);return[a[0]-h[0],a[1]-h[1],.44]}
+  function bodies(dt){let busy=false,peak=0;for(const p of bits)peak=max(peak,p.z+tall(p));roof=.75+max(0,peak-.42);
+    for(const p of bits){if(p.bend){pose(p);busy=true;continue}if(p.ride)continue;
+      if(p.held){busy=true;const g=grab,h=hover(g,p),k=1-exp(-dt*24),wx=h[0]*k,wy=h[1]*k,wz=(h[2]-p.z)*(1-exp(-dt*19));p.x+=wx;p.y+=wy;p.z+=wz;for(const r of g.riders){r.x+=wx;r.y+=wy;r.z+=wz;foot(r);pose(r)}if(g.late&&((g.late-=dt)<=0||hypot(h[0]-wx,h[1]-wy)<.05&&h[2]-p.z<.05)){foot(p);letGo();continue}p.vx=lerp(p.vx,wx/dt,.25);p.vy=lerp(p.vy,wy/dt,.25);const sw=g.riders.length?0:.05;p.rx+=(clamp(p.vy*sw,-.3,.3)-p.rx)*.2;p.ry+=(clamp(-p.vx*sw,-.3,.3)-p.ry)*.2;foot(p);pose(p);continue}
       const t=p.tip;if(t&&t.a<PI/2){t.go-=dt;if(t.go<0){t.v=(t.v||1.5)+dt*60*sin(max(.2,t.a));t.a+=t.v*dt;if(t.a>=PI/2){t.a=PI/2;if(t.v>3&&random()<.6)play('land',{vol:.1+p.area*.3,rate:1.3+random()*.3,wet:.1})}}p.awake=max(p.awake,.2)}
-      if(p.z>0||p.vz>0){p.vz-=26*dt;p.z+=p.vz*dt;p.rx*=.85;p.ry*=.85;if(p.z<=0){p.z=0;const v=-p.vz;p.vz=0;p.rx=p.ry=0;if(v>.8){play('land',{vol:clamp(.16+p.area*.14,0,.6),rate:1.25-min(p.area,2)*.22+rnd()*.05,wet:.12});buzz(6)}}p.awake=max(p.awake,.35)}
-      if(p.awake>0){busy=true;p.awake-=dt;const d=exp(-dt*8);p.vx*=d;p.vy*=d;p.va*=d;p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;if(hypot(p.vx,p.vy)>.03)p.awake=max(p.awake,.1);foot(p);p.moved=true}}
-    for(let r=0;r<3;r++)for(let i=0;i<bits.length;i++)for(let j=i+1;j<bits.length;j++){const a=bits[i],b=bits[j];if(a.awake<=0&&b.awake<=0||a.held||b.held||a.bend||b.bend||a.z>.25||b.z>.25||(a.mx-b.mx)**2+(a.my-b.my)**2>(a.fr+b.fr)**2)continue;const s=sat(a,b);if(!s||s[0]<.004)continue;
-      const k=min(s[0]-.003,.06)*.7,w=b.area/(a.area+b.area);a.x-=s[1]*k*w;a.y-=s[2]*k*w;b.x+=s[1]*k*(1-w);b.y+=s[2]*k*(1-w);a.awake=max(a.awake,.12);b.awake=max(b.awake,.12);a.moved=b.moved=true;foot(a);foot(b)}
-    for(const p of bits)if(p.moved&&!p.held&&!p.bend){p.moved=false;let l=9,r=-9,b=9,t=-9;for(const q of p.foot){l=min(l,q[0]);r=max(r,q[0]);b=min(b,q[1]);t=max(t,q[1])}const dx=(l<-FX?-FX-l:r>FX?FX-r:0),dy=(b<-FY?-FY-b:t>FY?FY-t:0);if(dx||dy){p.x+=dx*.8;p.y+=dy*.8;p.awake=max(p.awake,.1);foot(p)}pose(p)}
+      let lean=null;if(p.awake>0||p.z>p.base||p.vz)lean=support(p);
+      if(p.mag){const g=p.mag,k=1-exp(-dt*24);p.x+=(g[0]-p.x)*k;p.y+=(g[1]-p.y)*k;p.a+=(g[2]-p.a)*k;p.va=0;p.awake=max(p.awake,.2);if(p.z<=p.base+1e-4&&hypot(g[0]-p.x,g[1]-p.y)<.002)p.mag=null}
+      if(p.z>p.base+1e-4||p.vz>0){p.vz-=26*dt;p.z+=p.vz*dt;p.rx*=.85;p.ry*=.85;if(p.z<=p.base){p.z=p.base;const v=-p.vz;p.vz=0;p.rx=p.ry=0;if(p.soft1)p.dirty=true;const on=p.base>.02&&p.sup.length;if(v>.8&&!p.hush){if(on){play('land',{vol:clamp(.22+p.area*.14,0,.55),rate:1.62-min(p.area,2)*.2+rnd()*.05,wet:.1});play('tick',{vol:.2,rate:.6+random()*.12,wet:.1})}else play('land',{vol:clamp(.16+p.area*.14,0,.6),rate:1.25-min(p.area,2)*.22+rnd()*.05,wet:.12});buzz(6)}if(on&&!lean&&!hand&&v>.8&&(p.area>.3||p.tip)){const n=max(storeys(p),...tower(p).map(storeys));if(n>1){chocoNow=`Stack: ${n} high`;stat()}}p.hush=false}p.awake=max(p.awake,.35)}
+      else if(p.z<p.base){p.z=min(p.base,p.z+dt*1.5);p.awake=max(p.awake,.1)}
+      if(lean&&p.z<=p.base+1e-4){const s=p.slip,t=s>0?min(.34,.1+lean[2]):0;p.vx+=lean[0]*s*dt*21;p.vy+=lean[1]*s*dt*21;p.ry+=(lean[0]*t-p.ry)*.25;p.rx+=(-lean[1]*t-p.rx)*.25;p.awake=max(p.awake,.25)}else if(p.rx||p.ry){p.rx*=.8;p.ry*=.8;if(abs(p.rx)+abs(p.ry)<.002)p.rx=p.ry=0;p.awake=max(p.awake,.05)}
+      if(p.awake>0){busy=true;p.awake-=dt;const d=exp(-dt*8);p.vx*=d;p.vy*=d;p.va*=d;p.a+=p.va*dt;if(hypot(p.vx,p.vy)>.03)p.awake=max(p.awake,.1);nudge(p,p.vx*dt,p.vy*dt)}}
+    for(let r=0;r<3;r++)for(let i=0;i<bits.length;i++)for(let j=i+1;j<bits.length;j++){const a=bits[i],b=bits[j];if(a.awake<=0&&b.awake<=0||a.held||b.held||a.ride||b.ride||a.bend||b.bend||(a.mx-b.mx)**2+(a.my-b.my)**2>(a.fr+b.fr)**2)continue;const ha=tall(a),hb=tall(b);if(min(a.z+ha,b.z+hb)-max(a.z,b.z)<min(.07,ha*.5,hb*.5))continue;const s=sat(a,b);if(!s||s[0]<.004)continue;
+      const k=min(s[0]-.003,.06)*.7,w=b.area/(a.area+b.area);nudge(a,-s[1]*k*w,-s[2]*k*w);nudge(b,s[1]*k*(1-w),s[2]*k*(1-w));a.awake=max(a.awake,.12);b.awake=max(b.awake,.12);a.mag=b.mag=null}
+    for(const p of bits)if(p.moved&&!p.held&&!p.ride&&!p.bend){p.moved=false;let l=9,r=-9,b=9,t=-9;for(const q of p.foot){l=min(l,q[0]);r=max(r,q[0]);b=min(b,q[1]);t=max(t,q[1])}const dx=(l<-FX?-FX-l:r>FX?FX-r:0),dy=(b<-FY?-FY-b:t>FY?FY-t:0);if(dx||dy){nudge(p,dx*.8,dy*.8);p.moved=false;p.awake=max(p.awake,.1)}pose(p)}
     return busy}
 
   /* ---- where each tool should be right now ---- */
@@ -1296,7 +1349,7 @@ function Choco(){
   function tools(dt){let busy=false;
     for(const n in kit){const t=kit[n],on=hand===n,sx=tx0+slotX(t.i),sy=ty0;let fast=11;
       if(on&&use&&use.in){fast=30;
-        if(n==='knife'){const a=kn.t,z=a<.07?.62*(1-(a/.07)**2):a<.105?0:.5*smooth(.105,.23,a);t.tx=kn.x;t.ty=kn.y;t.tz=BZ+z;t.ts=1;turnTo(t.tq,kn.f-PI/2,-.05-.16*min(1,z*2),-1.32);if(a<.25)fast=70}
+        if(n==='knife'){const a=kn.t,z=a<.07?(.62+kn.hi)*(1-(a/.07)**2):a<.105?0:(.5+kn.hi)*smooth(.105,.23,a);t.tx=kn.x;t.ty=kn.y;t.tz=BZ+z;t.ts=1;turnTo(t.tq,kn.f-PI/2,-.05-.16*min(1,z*2),-1.32);if(a<.25)fast=70}
         else if(n==='grater'){t.tx=use.x;t.ty=use.y;t.tz=BZ+use.h+.03;t.ts=1;turnTo(t.tq,clamp(-use.vx*.04,-.2,.2),.04)}
         else if(n==='peeler'){t.tx=use.x;t.ty=use.y;t.tz=BZ+use.h+.02;t.ts=1;turnTo(t.tq,pe.f+PI/2,-.42)}
         else if(n==='brush'){t.tx=use.x;t.ty=use.y;t.tz=BZ+use.h*.8+.035;t.ts=1;turnTo(t.tq,br.f+PI/2,-.62)}
@@ -1306,13 +1359,17 @@ function Choco(){
       const k=1-exp(-dt*fast),e=abs(t.tx-t.x)+abs(t.ty-t.y)+abs(t.tz-t.z)+abs(t.ts-t.s)+(1-abs(t.q.dot(t.tq)))*4;if(e>.002)busy=true;t.x+=(t.tx-t.x)*k;t.y+=(t.ty-t.y)*k;t.z+=(t.tz-t.z)*k;t.s+=(t.ts-t.s)*k;t.q.slerp(t.tq,k);t.g.position.set(t.x,t.y,t.z);t.g.quaternion.copy(t.q);t.g.scale.setScalar(t.s);
       const m=slots[t.i].material.color,g=on?1:0;t.lit=(t.lit||0)+(g-(t.lit||0))*k;m.set('#b9a8f6').lerp(tint.set('#fff6d8'),t.lit)}
     return busy}
-  const hNear=(x,y,r)=>{let h=.02;near(x,y,r,(p,m,f,a,b,c,d)=>{for(let j=c;j<=d;j+=2)for(let i=a;i<=b;i+=2)if(f.in[j*f.nx+i])h=max(h,f.H[j*f.nx+i])});return h};
-  function work(dt){const u=use;let want=0,name=hand;if(u&&u.in){const dx=u.x-u.px,dy=u.y-u.py,d=hypot(dx,dy);u.px=u.x;u.py=u.y;u.vx=lerp(u.vx,dx/dt,.3);u.vy=lerp(u.vy,dy/dt,.3);const sp=min(1,d/dt/7);
+  const hNear=(x,y,r)=>{let h=.02;near(x,y,r,(p,m,f,a,b,c,d)=>{for(let j=c;j<=d;j+=2)for(let i=a;i<=b;i+=2)if(f.in[j*f.nx+i])h=max(h,p.z+f.H[j*f.nx+i])});for(const p of bits)if(p.tip&&!p.held&&!p.ride&&(x-p.mx)**2+(y-p.my)**2<(p.fr+r)**2&&within(p,x,y,r*.4)<=r*.4)h=max(h,p.z+tall(p));return h};
+  function work(dt){const u=use;let want=0,name=hand;if(u&&u.in){
+      /* step up onto a stack or down from it without that counting as a stroke */
+      {const s={x:u.sx,y:u.sy},l=pick(s)[2]-u.lv;if(abs(l)>.004){const a=here(s,u.lv);u.lv+=l*(1-exp(-dt*16));const b=here(s,u.lv),X=b[0]-a[0],Y=b[1]-a[1];u.x+=X;u.y+=Y;u.px+=X;u.py+=Y;if(kn.lx<8){kn.lx+=X;kn.ly+=Y}}}
+      const dx=u.x-u.px,dy=u.y-u.py,d=hypot(dx,dy);u.px=u.x;u.py=u.y;u.vx=lerp(u.vx,dx/dt,.3);u.vy=lerp(u.vy,dy/dt,.3);const sp=min(1,d/dt/7);
       if(name==='knife'){kn.mx=lerp(kn.mx,dx,.25);kn.my=lerp(kn.my,dy,.25);
-        if(hypot(kn.mx,kn.my)>.012){let w=atan2(kn.my,kn.mx)+PI/2;const lo=.85;while(w<lo)w+=PI;while(w>=lo+PI)w-=PI;kn.f+=wrap(w-kn.f)*(1-exp(-dt*9))}
-        kn.t+=dt;if(kn.t>.2&&(hypot(u.x-kn.lx,u.y-kn.ly)>.15)){kn.t=0;kn.cut=false;kn.lx=u.x;kn.ly=u.y;kn.x=u.x;kn.y=u.y}
+        const fix=locked();if(fix!==null)kn.f+=wrap(fix-kn.f)*(1-exp(-dt*30));else if(hypot(kn.mx,kn.my)>.012){let w=atan2(kn.my,kn.mx)+PI/2;const lo=.85;while(w<lo)w+=PI;while(w>=lo+PI)w-=PI;kn.f+=wrap(w-kn.f)*(1-exp(-dt*9))}
+        const ex=u.x-kn.lx,ey=u.y-kn.ly,tc=cos(kn.f),ts=sin(kn.f),side=ey*tc-ex*ts,again=fix!==null&&abs(side)<=.15,far=fix===null?hypot(ex,ey)>.15:!again||abs(ex*tc+ey*ts)>1.1;kn.t+=dt;if(kn.t>.2&&far){kn.t=0;u.hit=true;kn.hi=max(0,crest(u.x,u.y,.9)-.42);kn.cut=false;kn.lx=kn.x=u.x+(again?ts*side:0);kn.ly=kn.y=u.y-(again?tc*side:0)}
         if(kn.t>.13&&kn.cut){kn.x+=(u.x-kn.x)*(1-exp(-dt*20));kn.y+=(u.y-kn.y)*(1-exp(-dt*20))}
-        if(!kn.cut&&kn.t>=.07){kn.cut=true;chop(kn.x,kn.y,kn.f+rnd()*.035)}}
+        if(!kn.cut&&kn.t>=.07){kn.cut=true;chop(kn.x,kn.y,fix===null?kn.f+rnd()*.035:fix)}
+        if(u.done&&kn.cut&&kn.t>.12)use=null}
       else if(name==='grater'){u.h+=(hNear(u.x,u.y,.6)-u.h)*(1-exp(-dt*14));if(d>.004){const v=grind(u.x,u.y,d);if(v>0){mark();want=.3+.7*sp;kin+=v*560+d*1.5;while(kin>1){kin--;const s=random()<.5?-1:1,a=rnd()*.8;toss(shreds,u.x+s*(.42+random()*.2),u.y+a,u.h+.02+random()*.12,s*(.3+random()*1.5),rnd()*.9,.5+random()*1.2,.1+.17*random()**1.5)}if(random()<.06)puff(u.x+rnd()*.5,u.y+rnd()*.7,.4,rnd()*.4,rnd()*.4,.2,.6,.1,.4,.1,0)}}}
       else if(name==='peeler'){u.h+=(hNear(u.x,u.y,.28)-u.h)*(1-exp(-dt*18));if(d>.004){kn.mx=lerp(kn.mx,dx,.35);kn.my=lerp(kn.my,dy,.35);if(hypot(kn.mx,kn.my)>.008)pe.f+=wrap(atan2(kn.my,kn.mx)-pe.f)*(1-exp(-dt*16));
           const c=shave(u.x-dx,u.y-dy,u.x,u.y);if(c>.12){mark();want=.35+.65*sp;pe.gap=0;if(!pe.c)pe.c=curl();const q=pe.c;q.len+=d*.92;while(q.w.length<q.len/.04)q.w.push(clamp(.42+.62*c,.42,1));if(random()<dt*16)toss(crumbs,u.x+rnd()*.25,u.y+rnd()*.1,u.h+.1,rnd()*.8,rnd()*.8,.9,.012+random()*.014);if(q.len>5.2)dropCurl()}else if(pe.c&&(pe.gap+=d)>.14)dropCurl()}
@@ -1324,42 +1381,44 @@ function Choco(){
       else{u.h+=(hNear(heatAt[0],heatAt[1],.2)-u.h)*(1-exp(-dt*10));heatAt[0]+=(u.x-.02-heatAt[0])*(1-exp(-dt*26));heatAt[1]+=(u.y+.5-heatAt[1])*(1-exp(-dt*26));if(kit.torch.s>.7&&fire>.5)burn(heatAt[0],heatAt[1],dt);want=.42+.5*sp}}
     else if(pe.c)dropCurl();
     const lit=u&&u.in&&name==='torch'&&kit.torch.s>.72?1:0;if(lit&&!u.lit){u.lit=true;play('spark',{vol:.6,wet:.15});buzz(12)}fire+=(lit-fire)*(1-exp(-dt*(lit?14:22)));if(fire<.01&&!lit)fire=0;
-    flame.visible=fire>.01;if(flame.visible){const k=kit.torch;fu.uT.value=clock%100;fu.uG.value=fire*(calm.matches?.95:.88+.12*random());v1.copy(k.tipL).multiplyScalar(k.s).applyQuaternion(k.q).add(k.g.position);fu.uA.value.set(v1.x+ox,v1.y+oy,v1.z);fu.uB.value.set(heatAt[0]+ox,heatAt[1]+oy,BZ+(u?u.h:.2))}cu.uFlame.value.set(heatAt[0]+ox,heatAt[1]+oy,BZ+.42,fire);
+    flame.visible=fire>.01;if(flame.visible){const k=kit.torch;fu.uT.value=clock%100;fu.uG.value=fire*(calm.matches?.95:.88+.12*random());v1.copy(k.tipL).multiplyScalar(k.s).applyQuaternion(k.q).add(k.g.position);fu.uA.value.set(v1.x+ox,v1.y+oy,v1.z);fu.uB.value.set(heatAt[0]+ox,heatAt[1]+oy,BZ+(u?u.h:.2))}cu.uFlame.value.set(heatAt[0]+ox,heatAt[1]+oy,BZ+max(.42,u?u.h+.02:0),fire);
     /* bristles drag behind the ferrule and spring back */
     {const o=hand==='brush'&&u&&u.in,l=o?hypot(u.vx,u.vy):0,k=l>.01?min(.34,l*.045)/l:0;v1.set(o?-u.vx*k:0,o?-u.vy*k:0,l*k*.3).applyQuaternion(q1.copy(kit.brush.q).invert());br.b.lerp(v1,1-exp(-dt*22));bend.value.copy(br.b);if(br.b.lengthSq()>1e-5)idle=min(idle,3.5)}
     level+=(want-level)*(1-exp(-dt*(want>level?24:13)));if(level<.015&&!want)level=0;
     hum('grate',name==='grater'?level*.4:0,.86+level*.26);hum('shave',name==='peeler'?level*.5:0,.85+level*.3);hum('swish',name==='brush'?level*.5:0,.8+level*.32);hum('torch',name==='torch'?level*fire*.62:0,.85+level*.35);
     return level>0||fire>0}
 
-  const self={group,get fit(){return W/H>1.15?[9.3,5.9]:[4.42,7.95]},z:.12,pitch:.4,bg:['#a996f0','#211a42'],bounce:'#e2c19c',ao:[2.1,2.6,.28,.42],span:4.6,at:[0,0],shade:'#5c49a0',
+  const self={group,get fit(){return W/H>1.15?[9.3,5.9]:[4.42,7.3]},get pad(){return W/H>1.15?0:46},z:.12,pitch:.4,bg:['#a996f0','#211a42'],bounce:'#e2c19c',ao:[2.1,2.6,.28,.42],span:4.6,at:[0,0],shade:'#5c49a0',
     down(p){if(swap)return;const h=at(p.x,p.y,.12),lx=h.x-ox-tx0,ly=h.y-oy-ty0;
       if(abs(ly)<1.3&&abs(lx)<2.2){const i=clamp(floor(lx/SW+2.5),0,4),n=Object.keys(kit).find(k=>kit[k].i===i);take(n);if(hand)start(p);return}
       if(hand){start(p);return}
       if(grab)return;const[x,y]=here(p);let c=null,b=.26;for(const q of curls){const d=hypot(q.x-x,q.y-y);if(!q.grow&&d<b){b=d;c=q}}
-      let best=null,w=.1;for(const q of bits){if(q.held)continue;const d=within(q,x,y,.1);if(d<w){w=d;best=q}}
+      const[best,w]=pick(p);
       if(c&&!(best&&best.tip&&w<-.02)){grab={id:p.id,curl:c,x,y};c.held=true;c.live=false;return}
-      if(best){grab={id:p.id,p:best,m:toMat(best,x,y),x0:x,y0:y,x,y,hx:x,hy:y};buzz(5)}},
-    move(p){if(use?.id===p.id){const[x,y]=here(p,.3);use.x=x;use.y=y;if(!use.far&&hypot(x-use.x0,y-use.y0)>.3)use.far=true;if(!use.in&&abs(x)<FX+.15&&abs(y)<FY+.2)enter();return}
-      const g=grab;if(g?.id!==p.id)return;const[x,y]=here(p,g.mode==='hold'||g.curl?.8:.35);g.hx=x;g.hy=y;if(g.curl){g.curl.x=clamp(x,-FX+.1,FX-.1);g.curl.y=clamp(y,-FY+.1,FY-.1);g.curl.z=.55;poseCurl(g.curl);return}if(g.mode!=='hold')pull(x,y)},
-    up(p){if(use?.id===p.id){use=null;return}if(grab?.id===p.id)letGo()},
+      if(best){const h=best.z+tall(best),a=here(p,h);grab={id:p.id,p:best,m:toMat(best,a[0],a[1]),x0:a[0],y0:a[1],x:a[0],y:a[1],sx:p.x,sy:p.y,hz:h,still:0,qx:p.x,qy:p.y,far:0,riders:[]};buzz(5)}},
+    move(p){if(use?.id===p.id){const[x,y]=here(p,use.lv);use.sx=p.x;use.sy=p.y;use.x=x;use.y=y;if(!use.far&&hypot(x-use.x0,y-use.y0)>.3)use.far=true;if(!use.in&&abs(x)<FX+.15&&abs(y)<FY+.2)enter();return}
+      const g=grab;if(g?.id!==p.id)return;g.sx=p.x;g.sy=p.y;if(hypot(p.x-g.qx,p.y-g.qy)>3){g.qx=p.x;g.qy=p.y;g.still=0}const[x,y]=here(p,g.curl?.8:g.hz);if(g.curl){g.curl.x=clamp(x,-FX+.1,FX-.1);g.curl.y=clamp(y,-FY+.1,FY-.1);g.curl.z=.55;poseCurl(g.curl);return}if(g.mode!=='hold')pull(x,y)},
+    up(p){if(use?.id===p.id){if(hand==='knife'&&use.in&&!(use.hit&&kn.cut)){use.done=true;use.id=-1}else use=null;return}if(grab?.id===p.id){const g=grab;if(g.mode==='hold'){const h=hover(g,g.p);if(hypot(h[0],h[1])>.12||h[2]-g.p.z>.12){g.late=.3;g.id=-1;return}}letGo()}},
     leave(){use=null;letGo();hushAll();fire=0;flame.visible=false},
     again(){if(swap)return;letGo();use=null;swap=.001;play('sweep',{vol:.4,wet:.1});wake()},
     /* keyboard: act on the bar with whatever is in the hand */
     key(e,el){if(el?.id!=='a-bar'||(e.key!==' '&&e.key!=='Enter')||grab||use)return;e.preventDefault();const run=(pts,ms)=>{const q=([x,y])=>{const s=pin(x+ox,y+oy,BZ+.35);return{id:'k',x:s[0],y:s[1]}};this.down(q(pts[0]));pts.slice(1).forEach((a,i)=>setTimeout(()=>{this.move(q(a));wake()},ms*(i+1)));setTimeout(()=>{this.up(q(pts[pts.length-1]));wake()},ms*pts.length);wake()};
       const p=bits.reduce((a,b)=>b.area>a.area?b:a,bits[0]);if(!p)return;const line=(a,b,n)=>Array.from({length:n+1},(_,i)=>[lerp(a[0],b[0],i/n),lerp(a[1],b[1],i/n)]);
-      if(hand==='brush')run([-1.6,-.8,0,.8,1.6].flatMap((x,i)=>i%2?line([x,-2.9],[x,2.9],7):line([x,2.9],[x,-2.9],7)),40);else if(hand==='torch')run([[p.x,p.y-.4],...Array(20).fill([p.x+rnd()*.3,p.y-.4+rnd()*.3])],80);else if(hand)run([...line([p.x,p.y+p.fr*.5],[p.x+.1,p.y-p.fr*.5],14),...(hand==='grater'?line([p.x,p.y-p.fr*.5],[p.x,p.y+p.fr*.5],14):[])],45);
+      if(hand==='brush')run([-1.6,-.8,0,.8,1.6].flatMap((x,i)=>i%2?line([x,-2.9],[x,2.9],7):line([x,2.9],[x,-2.9],7)),40);else if(hand==='torch')run([[p.x,p.y-.4],...Array(20).fill([p.x+rnd()*.3,p.y-.4+rnd()*.3])],80);else if(hand==='knife'&&st.cut==='v')run(line([p.x-p.fr*.5,p.y],[p.x+p.fr*.5,p.y],14),45);else if(hand)run([...line([p.x,p.y+p.fr*.5],[p.x+.1,p.y-p.fr*.5],14),...(hand==='grater'?line([p.x,p.y-p.fr*.5],[p.x,p.y+p.fr*.5],14):[])],45);
       else{const l=p.foot.reduce((a,b)=>b[1]<a[1]?b:a),y=lerp(l[1],p.y,.18);run(line([p.x+.2,y],[p.x+.2,y-1.1],10),35)}},
     anchor:el=>{const n=el?.id?.slice(2);return kit[n]?[ox+tx0+slotX(kit[n].i),oy+ty0,.1,.55]:[ox,oy,BZ+.3,2]},
-    resize(){const wide=W/H>1.15;ox=wide?-1.78:0;oy=wide?0:1.42;tx0=wide?4.65:0;ty0=wide?0:-4.02;desk.position.set(ox,oy,0);tray.position.set(tx0,ty0,0);self.at=[ox,oy];self.span=wide?5.2:4.6;if(toy===self)fitShadow(self.span,0,0);if(!self.set){self.set=true;for(let i=0;i<80;i++)tools(.05)}},
+    resize(){const wide=W/H>1.15;ox=wide?-1.78:0;oy=wide?0:1.52;tx0=wide?4.65:0;ty0=wide?0:-3.92;desk.position.set(ox,oy,0);tray.position.set(tx0,ty0,0);{const c=$('cuts').style;if(wide){const a=pin(ox+tx0,oy+ty0-1.3,0);c.left=a[0]+'px';c.top=min(a[1]+10,H-60)+'px';c.width='272px'}else{c.left=c.width='';c.top=document.querySelector('header').getBoundingClientRect().bottom+'px'}}self.at=[ox,oy];self.span=wide?5.2:4.6;if(toy===self)fitShadow(self.span,0,0);if(!self.set){self.set=true;for(let i=0;i<80;i++)tools(.05)}},
     step(dt){clock+=dt;idle=use||grab?0:idle+dt;
-      if(swap){swap+=dt*2.6;if(swap<1)slide=-7*swap*swap;else{if(!self.mid2){self.mid2=true;fresh();buzz(8)}const u=min(1,swap-1);slide=7*(1-u)**3;if(u>=1){swap=0;slide=0;self.mid2=false;play('land',{vol:.6,rate:.7,wet:.2});buzz(14)}}plate.position.x=slide}
-      if(grab?.p&&grab.mode==='hold'){grab.p.held=true}
+      if(swap){swap+=dt*2.6;if(swap<1)slide=-7*swap*swap;else{if(!self.mid2){self.mid2=true;fresh();if(!hand)chocoNow='';stat();buzz(8)}const u=min(1,swap-1);slide=7*(1-u)**3;if(u>=1){swap=0;slide=0;self.mid2=false;play('land',{vol:.6,rate:.7,wet:.2});buzz(14)}}plate.position.x=slide}
+      /* press and hold: pick the whole piece up instead of snapping it */
+      if(grab?.p&&grab.mode!=='hold'){const g=grab;g.still+=dt;if(g.still>.42&&g.far<.13){if(g.mode){unbend(g);g.p=g.old}lift(g);mark();play('tick',{vol:.24,rate:.62,wet:.1});buzz(14)}}
       const w=work(dt),t=tools(dt),b=bodies(dt);let hot=false;for(const p of bits.slice()){if(p.hot>.015&&!p.tip&&!p.bend){hot=true;melt(p,dt)}else if(p.hot&&p.hot<=.015){p.hot=0;p.f.Q.fill(0);p.dirty=true}}
-      if(gooHot>.02||hot)flow(dt);else if(gooAny!==goo.visible)goo.visible=gooAny;for(const p of bits)if(p.dirty)paint(p);
+      if(gooHot>.02||hot)flow(dt);else if(gooAny!==goo.visible)goo.visible=gooAny;if(bits.some(p=>p.dirty)&&above())stir();for(const p of bits)if(p.dirty)paint(p);
       const l=litter(dt),c=tumble(dt),m=drift(dt);return!!(w||t||b||hot||gooHot>.02||l||c||m||swap||use||grab||hand&&!calm.matches&&idle<4)}};
-  function start(p){const[x,y]=here(p,.3);use={id:p.id,x,y,x0:x,y0:y,px:x,py:y,vx:0,vy:0,h:.4,in:false};if(abs(x)<FX+.15&&abs(y)<FY+.2)enter()}
-  function enter(){const u=use;u.in=true;u.px=u.x;u.py=u.y;u.h=hNear(u.x,u.y,.4);kn.mx=kn.my=0;if(hand==='knife'){kn.t=9;kn.cut=true;kn.lx=9;kn.f=PI;kn.x=u.x;kn.y=u.y}if(hand==='torch')heatAt=[u.x,u.y+.5];if(hand==='brush')br.f=-PI/2;if(hand==='peeler'){pe.on=false;pe.f=-PI/2;pe.gap=0}}
+  function start(p){const lv=pick(p)[2],[x,y]=here(p,lv);use={id:p.id,x,y,lv,sx:p.x,sy:p.y,x0:x,y0:y,px:x,py:y,vx:0,vy:0,h:.4,in:false};if(abs(x)<FX+.15&&abs(y)<FY+.2)enter()}
+  function enter(){const u=use;u.in=true;u.px=u.x;u.py=u.y;u.h=hNear(u.x,u.y,.4);kn.mx=kn.my=0;if(hand==='knife'){kn.t=9;kn.cut=true;kn.lx=9;kn.f=locked()??PI;kn.hi=0;kn.x=u.x;kn.y=u.y}if(hand==='torch')heatAt=[u.x,u.y+.5];if(hand==='brush')br.f=-PI/2;if(hand==='peeler'){pe.on=false;pe.f=-PI/2;pe.gap=0}}
   for(const n in kit)$('a-'+n).onclick=()=>take(n);
+  for(const n in CUTS)$('cut-'+n).onclick=()=>{setCut(n);play('tick',{vol:.3,rate:.8,wet:.1});buzz(6)};setCut(st.cut==='d'?(st.flip=!st.flip,'d'):st.cut);
   fresh();return self;
 }
 
