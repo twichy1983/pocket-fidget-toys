@@ -1,6 +1,6 @@
 # Pocket fidget toys
 
-Eight 3D fidget toys for your phone, in one web page.
+Ten 3D fidget toys for your phone, in one web page.
 
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
@@ -12,8 +12,10 @@ Eight 3D fidget toys for your phone, in one web page.
 - **Chocolate:** a bar to snap apart by pulling a square. Hold still on a piece to lift it, and stack pieces into a tower. Pick up the knife to chop it (free form, horizontal, vertical or diagonal), the grater for shavings, the potato peeler for long curls, or the kitchen torch to melt it, then sweep up with the brush.
 - **Globe:** a snow globe full of glitter. Pick from 15 scenes: a winter cottage, the four seasons, SAHS, Timber Ridge, a Christmas tree, a haunted house, a castle, a city, the sea, a moon rocket, a birthday cake and candy land. The glass can be tinted. Drag it to shake it, or lift it by the base to turn it over. On phones that allow it, shaking the phone works too.
 - **Glitter:** the whole screen is loose glitter, edge to edge. Push it around with your fingers or flick it into the air. Tilt the phone and it slides down and piles up on the low side; shake the phone to spread it out again. Mini tools move it too: a leaf blower, a rake, a push broom, a shovel and a bulldozer. The glitter and the background underneath can each be any color.
+- **Keys:** a computer keyboard where all 68 keys sound different: snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more. Tap Sound to put one sound on every key instead. On a computer, type on your real keyboard and the same keys move on the toy.
+- **Piano:** a small piano with a sustain pedal and three octaves. Tap or slide across the keys. On a computer, the row from A to ' plays the white keys, the row above plays the black keys, Space is the pedal, and Z and X change the octave.
 
-The spinner, switches, jelly, butter and chocolate can be recolored or painted too, and switched between matte and gloss. Your choices are remembered on your device.
+The spinner, switches, jelly, butter, chocolate, keyboard and piano can be recolored or painted too, and switched between matte and gloss. Your choices are remembered on your device.
 
 Turn your sound on. Some phones vibrate too.
 
