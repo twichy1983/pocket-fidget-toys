@@ -2096,7 +2096,7 @@ function Globe(){
   function letters(x,lines,cx,cy,w,lh,fg){x.fillStyle=fg;x.textAlign='center';x.textBaseline='alphabetic';lines.forEach((t,i)=>{const f=s=>x.font=`900 ${s}px "Arial Black",Arial,Helvetica,Roboto,sans-serif`;let s=lh*1.24;f(s);const k=w/x.measureText(t).width;if(k<.8)f(s*=k/.8);
       x.save();x.translate(cx,cy+(i-(lines.length-1)/2)*lh+s*.36);x.scale(min(1,w/x.measureText(t).width),1);x.fillText(t,0,0);x.restore()})}
   const print=(x)=>{const t=new T.CanvasTexture(x);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t},sheet=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
-  function sign(lines,w,h,bg,fg,...ms){const c=sheet(1024,round(1024*h/w)),x=c.getContext('2d'),n=lines.length;x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);letters(x,lines,c.width/2,c.height/2,c.width*.92,c.height/n*(n>1?.9:.86),fg);
+  function signboard(lines,w,h,bg,fg,...ms){const c=sheet(1024,round(1024*h/w)),x=c.getContext('2d'),n=lines.length;x.fillStyle=bg;x.fillRect(0,0,c.width,c.height);letters(x,lines,c.width/2,c.height/2,c.width*.92,c.height/n*(n>1?.9:.86),fg);
     const g=new T.PlaneGeometry(w,h,Math.ceil(w/.1),Math.ceil(h/.1)).rotateX(PI/2);for(const m of ms)g.applyMatrix4(m);signs.push([g,print(c)])}
   const flat=z=>(x,y)=>z-.10*smooth(.75,1.15,hypot(x,y));
   /* grass, with a path of its own colour where asked */
@@ -2202,7 +2202,7 @@ function Globe(){
       for(const s of[-1,1]){sb(.6,.46,.45,brick,M(s*.61,0,0),m);bx(.62,.48,.035,st,M(s*.61,0,.44),m);bx(.606,.466,.03,st,M(s*.61,0,.2),m);bx(.606,.466,.035,'#b9b0a0',M(s*.61,0,0),m);for(let i=0;i<4;i++)for(const z of[.12,.33])pane(s*(.4+i*.142),z,.092,.115,-.236,(i*3+(z>.2)+(s>0?1:0))%4?'#ffe3a0':0,st,m)}
       sb(.95,.4,.6,o=>br(.25+(hs(round(o[0]*50),round(o[2]*100))-.5)*.5),M(0,.36,0),m);bx(.97,.42,.03,st,M(0,.36,.595),m);
       sb(.66,.56,.72,brick,M(0,-.03,0),m);bx(.7,.6,.045,st,M(0,-.03,.71),m);
-      sign(['SAHS'],.6,.21,'#1f3a78','#ffffff',M(0,-.3225,.585),m);for(const[a,b,c,d]of[[.624,.016,0,.472],[.624,.016,0,.69]])bx(a,.02,b,'#f0b949',M(c,-.316,d),m);for(const s of[-1,1])bx(.014,.02,.234,'#f0b949',M(s*.306,-.316,.472),m);
+      signboard(['SAHS'],.6,.21,'#1f3a78','#ffffff',M(0,-.3225,.585),m);for(const[a,b,c,d]of[[.624,.016,0,.472],[.624,.016,0,.69]])bx(a,.02,b,'#f0b949',M(c,-.316,d),m);for(const s of[-1,1])bx(.014,.02,.234,'#f0b949',M(s*.306,-.316,.472),m);
       /* doors under a porch with four columns */
       bx(.4,.012,.27,'#26303f',M(0,-.312,0),m);for(let i=0;i<4;i++){glow(new T.PlaneGeometry(.078,.17),'#ffdf9a',M(-.141+i*.094,-.32,.105,0,PI/2),m);glow(new T.PlaneGeometry(.078,.045),'#ffdf9a',M(-.141+i*.094,-.32,.225,0,PI/2),m)}
       for(let i=0;i<3;i++)bx(.62-i*.04,.2-i*.05,.022,'#cfc8ba',M(0,-.4+i*.022,i*.022-.01),m);for(let i=0;i<4;i++){cyl(.022,.019,.3,'#fffaf0',M(-.24+i*.16,-.42,.05),m);bx(.056,.056,.018,'#fffaf0',M(-.24+i*.16,-.42,.045),m)}sb(.62,.18,.045,'#fffaf0',M(0,-.4,.345),m);put(slab(outline(T.Shape,[[-.31,0],[.31,0],[0,.075]]),.17,.008,2,2),'#fffaf0',M(0,-.315,.388,0,PI/2),m);
@@ -2220,7 +2220,7 @@ function Globe(){
       /* the big gable in the middle */
       sb(.7,.5,.42,log,M(0,-.03,0),m);bx(.71,.51,.085,stone,M(0,-.03,0),m);gable(.5,.76,.36,log,rf,M(0,-.03,.42,PI/2),m);
       for(const s of[-1,1]){sb(.075,.075,.42,stone,M(s*.33,-.34,0),m);put(new T.BoxGeometry(.5,.05,.045),'#6f401e',M(s*.185,-.345,.615,0,0,s*.76),m)}bx(.74,.06,.045,'#6f401e',M(0,-.345,.262),m);
-      sign(['TIMBER','RIDGE'],.56,.25,'#1f5a3a','#fff4de',M(0,-.392,.445),m);bx(.588,.02,.278,'#f0b949',M(0,-.38,.306),m);
+      signboard(['TIMBER','RIDGE'],.56,.25,'#1f5a3a','#fff4de',M(0,-.392,.445),m);bx(.588,.02,.278,'#f0b949',M(0,-.38,.306),m);
       bx(.34,.012,.235,'#4a2c17',M(0,-.288,0),m);for(let i=0;i<3;i++)glow(new T.PlaneGeometry(.092,.2),'#ffdf9a',M(-.106+i*.106,-.2955,.115,0,PI/2),m);for(let i=0;i<2;i++)bx(.5-i*.06,.14-i*.05,.022,'#cfc8ba',M(0,-.36+i*.02,i*.022-.01),m);
       sb(.1,.1,.62,stone,M(.78,.08,0),m);
       for(const[x,y,h,t]of[[-.98,.3,.78,1],[.98,.24,.8,2],[-.72,.62,.95,4],[.74,.6,.9,3],[-.2,.72,.7,5],[1.0,-.14,.48,6]])pine(x,y,h,t,gz,true);
