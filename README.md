@@ -10,8 +10,10 @@ Eight 3D fidget toys for your phone, in one web page.
 - **Jelly:** a wet, squishy jelly to poke and stretch.
 - **Butter:** a slow-rise foam butter stick. Squeeze it, pinch it or stretch it, and it slowly puffs back up.
 - **Chocolate:** a bar to snap apart by pulling a square. Hold still on a piece to lift it, and stack pieces into a tower. Pick up the knife to chop it (free form, horizontal, vertical or diagonal), the grater for shavings, the potato peeler for long curls, or the kitchen torch to melt it, then sweep up with the brush.
-- **Globe:** a snow globe full of glitter. Drag it to shake it, or lift it by the base to turn it over. On phones that allow it, shaking the phone works too.
-- **Glitter:** the whole screen is loose glitter, edge to edge. Push it around with your fingers or flick it into the air. Tilt the phone and it slides down and piles up on the low side; shake the phone to spread it out again. Mini tools move it too: a leaf blower, a rake, a push broom, a shovel and a bulldozer. The color underneath can be changed.
+- **Globe:** a snow globe full of glitter. Pick from 15 scenes: a winter cottage, the four seasons, SAHS, Timber Ridge, a Christmas tree, a haunted house, a castle, a city, the sea, a moon rocket, a birthday cake and candy land. The glass can be tinted. Drag it to shake it, or lift it by the base to turn it over. On phones that allow it, shaking the phone works too.
+- **Glitter:** the whole screen is loose glitter, edge to edge. Push it around with your fingers or flick it into the air. Tilt the phone and it slides down and piles up on the low side; shake the phone to spread it out again. Mini tools move it too: a leaf blower, a rake, a push broom, a shovel and a bulldozer. The glitter and the background underneath can each be any color.
+
+The spinner, switches, jelly, butter and chocolate can be recolored or painted too, and switched between matte and gloss. Your choices are remembered on your device.
 
 Turn your sound on. Some phones vibrate too.
 
