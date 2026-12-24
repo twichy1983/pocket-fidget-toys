@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pocket fidget toys</title>
-<meta name="claude:search" content="A one-screen fidget toy app for a phone, with ten realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land) and tinted glass, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color over a background of any color, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, and a piano in three sizes, with 13, 44 or all 88 keys, a sustain pedal and a strip for sliding along it. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
+<meta name="claude:search" content="A one-screen fidget toy app for a phone, with ten realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face that stretches to every edge of the screen and swaps with the app's very first flat cartoon jelly, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land) and tinted glass, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color over a background of any color, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, and a piano in three sizes, with 13, 44 or all 88 keys, a sustain pedal and a strip for sliding along it. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#2a2530);--on:light-dark(#fff,#1d1a26);
@@ -15,7 +15,8 @@ html,body{height:100%;overscroll-behavior:none}
 body{margin:0;overflow:hidden;position:relative;color:var(--ink);background:var(--pop);font:500 16px/1.3 Fredoka,ui-rounded,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 body[data-toy=spin]{background:var(--spin)}body[data-toy=click]{background:var(--click)}body[data-toy=goo]{background:var(--goo)}body[data-toy=butter]{background:var(--butter)}body[data-toy=choco]{background:var(--choco)}body[data-toy=globe]{background:var(--globe)}body[data-toy=glitter]{background:var(--glitter)}body[data-toy=keys]{background:var(--keys)}body[data-toy=piano]{background:var(--piano)}
 body.dim{--ink:#fff6e8;--on:#1d1a26;--paper:#2a2530}
-#view,#mag{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#view,#mag,#old{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#old{background:light-dark(#35cdb8,#053f3a);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body.flat[data-toy=goo]{background:light-dark(#35cdb8,#053f3a)}body.flat[data-toy=goo] #old{opacity:1;visibility:visible}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 4px max(18px,env(safe-area-inset-left,0px));pointer-events:none}
@@ -66,7 +67,7 @@ body.wide[data-toy=choco] #tools{left:var(--side,50%);top:auto;bottom:var(--low,
 #mix input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#mix:focus-within{outline:3px solid var(--ink);outline-offset:-3px}
 #inks svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
 #rub[aria-pressed=true]{background:var(--ink);color:var(--on)}#undo:disabled{opacity:.3;cursor:default}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,336px);height:48px;padding:4px;border-radius:24px}#tools.two #tabs{grid-template-columns:repeat(2,1fr);width:240px}#tabs [hidden]{display:none}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,336px);height:48px;padding:4px;border-radius:24px}#tools.two #tabs{grid-template-columns:repeat(2,1fr);width:240px}#tools.one #tabs{grid-template-columns:1fr;width:170px}#tabs [hidden]{display:none}
 #colors.plain #modes{grid-template-columns:repeat(2,1fr)}#colors.plain #inks{grid-template-columns:repeat(6,minmax(0,1fr))}
 #pianos>div{display:grid;grid-template-columns:repeat(3,1fr)}#pianos button{height:44px;border-radius:20px}#pianos [data-p]{height:54px;line-height:1.15}#pianos small{display:block;font-size:12px;font-weight:400;opacity:.75}#octaves{margin-top:4px}#pianos button[aria-pressed=true]{background:var(--ink);color:var(--on)}
 #strip{display:none;position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--nav) + 10px + var(--bar,58px));transform:translateX(-50%);width:min(calc(100% - 28px),560px);height:42px;padding:6px;border-radius:14px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;touch-action:none;cursor:grab}#strip:active{cursor:grabbing}#strip canvas{display:block;width:100%;height:100%;border-radius:8px}#strip i{position:absolute;left:6px;top:3px;bottom:3px;border:3px solid #ff8a1f;border-radius:10px;box-shadow:0 0 0 1.500px var(--paper),inset 0 0 0 1px #0003;pointer-events:none}body.long[data-toy=piano] #strip{display:block}
@@ -100,13 +101,14 @@ nav i{width:calc((100% - 12px)/2);height:calc((100% - 12px)/5);transform:transla
 body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + max(14px,env(safe-area-inset-right,0px)));bottom:auto;top:14px;justify-items:end;z-index:1}body:is([data-toy=keys],[data-toy=piano]) #tabs{order:-1;width:300px}body:is([data-toy=keys],[data-toy=piano]) #tray{width:300px}#sounds{max-height:calc(100vh - 100px)}
 #strip{left:max(14px,env(safe-area-inset-left,0px));right:calc(152px + max(14px,env(safe-area-inset-right,0px)));bottom:8px;width:auto;height:38px;transform:none}}
 /* on a small phone held sideways that bar would cover the line under the title, so it gets shorter */
+@media(orientation:landscape) and (max-height:500px) and (max-width:899px){body[data-toy=goo] #tools:not(.one) #tabs{width:240px}body[data-toy=goo] #tools:not(.one) #tabs button{font-size:13px;gap:4px}body[data-toy=goo] #tools:not(.one) #tabs :is(span,svg,i){width:19px;height:19px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:739px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:228px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:13px;gap:4px}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:19px;height:19px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:665px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:130px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:0;gap:0}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:24px;height:24px}}
-@media(prefers-reduced-motion:reduce){nav i,#sound,#again,nav button,#shapes button,#globes button,#inks>*,header,nav,#motion,#kit,#still svg,#hands button{transition:none}}
+@media(prefers-reduced-motion:reduce){#old,nav i,#sound,#again,nav button,#shapes button,#globes button,#inks>*,header,nav,#motion,#kit,#still svg,#hands button{transition:none}}
 </style>
 </head>
 <body data-toy="pop">
-<canvas id="view" aria-hidden="true"></canvas>
+<canvas id="view" aria-hidden="true"></canvas><canvas id="old" aria-hidden="true"></canvas>
 <header>
   <div><h1 id="name">Pop it</h1><p id="stat">Setting out the toys</p></div>
   <button id="again">New bar</button>
@@ -122,7 +124,7 @@ body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + ma
   <button aria-label="Red key" data-key="0"></button><button aria-label="Green key" data-key="1"></button><button aria-label="Yellow key" data-key="2"></button><button aria-label="Blue key" data-key="3"></button>
   <div id="a-fader" tabindex="0" role="slider" aria-label="Notched slider" aria-valuemin="0" aria-valuemax="12" aria-valuenow="4"></div>
 </div>
-<div class="keys" id="k-goo" hidden><button aria-label="Jelly. Press space to poke it, or an arrow key to pull it."></button></div>
+<div class="keys" id="k-goo" hidden><button aria-label="Jelly. Press space to poke it, or an arrow key to pull it. The Old jelly button swaps it for the very first jelly, and back."></button></div>
 <div class="keys" id="k-butter" hidden><button aria-label="Butter squishy. Press space to squeeze it, or an arrow key to dent one part. It slowly rises again."></button></div>
 <div class="keys" id="k-choco" hidden><button id="a-bar" aria-label="Chocolate bar. Press space to snap off a piece, or to use the tool you picked up."></button><button id="a-knife" aria-pressed="false" aria-label="Knife"></button><button id="a-grater" aria-pressed="false" aria-label="Grater"></button><button id="a-torch" aria-pressed="false" aria-label="Kitchen torch"></button><button id="a-peeler" aria-pressed="false" aria-label="Potato peeler"></button><button id="a-brush" aria-pressed="false" aria-label="Brush"></button></div>
 <div class="keys" id="k-globe" hidden><button aria-label="Snow globe full of glitter. Press space to shake it, or an up or down arrow to turn it over."></button></div>
@@ -174,7 +176,7 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(store,300)};
@@ -588,13 +590,13 @@ const shapeOf=(()=>{
 })();
 
 const NAMES={pop:'Pop it',spin:'Spinner',click:'Switches',goo:'Jelly',butter:'Butter',choco:'Chocolate',globe:'Snow globe',glitter:'Glitter',keys:'Keyboard',piano:'Piano'},ORDER=Object.keys(NAMES),num=x=>x.toLocaleString();
-let rpmNow=0,fireNow='',chocoNow='',popNow='',globeNow='',glitterNow='',keysNow='',pianoNow='',toolNow='';const fine=matchMedia('(pointer:fine)');
+let rpmNow=0,fireNow='',chocoNow='',popNow='',globeNow='',glitterNow='',keysNow='',pianoNow='',gooNow='',toolNow='';const fine=matchMedia('(pointer:fine)');
 function stat(){
   $('stat').textContent=fireNow||toolNow||{
     pop:()=>popNow||(st.pops?`${num(st.pops)} pop${st.pops===1?'':'s'}`:'Tap or slide across the bubbles'),
     spin:()=>fireNow||(rpmNow||st.best?`${num(rpmNow)} rpm, best ${num(st.best)}`:'Flick it, then flick again to go faster'),
     click:()=>st.clicks?`${num(st.clicks)} click${st.clicks===1?'':'s'}`:'Everything here moves',
-    goo:()=>st.stretch?`Longest stretch ${num(st.stretch)}%`:'Poke it, or grab and pull',
+    goo:()=>{const s=st.jelly==='first'?st.stretch1:st.stretch;return gooNow||(s?`Longest stretch ${num(s)}%`:'Poke it, or grab and pull')},
     butter:()=>st.squish?`${num(st.squish)} squish${st.squish===1?'':'es'}`:'Hold to squeeze, then watch it rise',
     choco:()=>chocoNow||(st.snaps&&document.body.classList.contains('used')?`${num(st.snaps)} snap${st.snaps===1?'':'s'}`:'Pull to snap, hold to lift'),
     globe:()=>globeNow||(st.shakes?`${num(st.shakes)} shake${st.shakes===1?'':'s'}`:'Shake it, or lift the base to flip it'),
@@ -724,10 +726,10 @@ function size(){
   W=innerWidth;H=innerHeight;gl.setPixelRatio(dpr);gl.setSize(W,H,false);
   if(!toy)return;frameUp();toy.resize?.();wake(300);
 }
-let roomW=1,roomSide=false;
+let roomW=1,roomH=1,roomX=0,roomY=0,roomSide=false;
 function frameUp(){
   const n=document.querySelector('nav').getBoundingClientRect(),side=n.height>n.width,top=side?10+(toy.brow||0):document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10-(toy.low||0):n.top-10-(toy.foot||0),right=side?n.left:W,left=side?toy.edge||0:0,k=2*Math.tan(cam.fov*PI/360);
-  roomW=right-left;roomSide=side;dist=max(toy.fit[1]*H/(k*max(bot-top,120)),toy.fit[0]*H/(k*max(right-left-24,120)));
+  roomW=right-left;roomH=bot-top;roomX=(left+right)/2;roomY=(top+bot)/2;roomSide=side;dist=max(toy.fit[1]*H/(k*max(bot-top,120)),toy.fit[0]*H/(k*max(right-left-24,120)));
   cam.aspect=W/H;cam.setViewOffset(W,H,(W-right-left)/2,H/2-(top+bot)/2,W,H);place();
 }
 const aimRay=(x,y)=>{ndc.set(x/W*2-1,1-y/H*2);ray.setFromCamera(ndc,cam);return ray.ray};
@@ -740,10 +742,10 @@ const tapped=()=>{snap(1200,.3);buzz(8)};
 $('inks').innerHTML=INKS.map((c,i)=>`<button data-c="${c}" aria-label="${NAMED[i]}"><i style="background:${c}"></i></button>`).join('')+`<label id="mix"><i></i><input type="color" value="${st.mix||'#7de0ff'}" aria-label="Pick any color"></label><button id="rub" aria-label="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.500l7 7-9.500 9.500H7L3 16a1.500 1.500 0 0 1 0-2z"/><path d="M9 8.500l7 7M11.500 20H21"/></svg></button><button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500L4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 0 1 0 11H9"/></svg></button>`;
 for(const id of['t-shape','t-color','t-finish','c-rain','c-one','c-draw','shapes','globes','sounds','pianos','inks'])$(id).onclick=e=>toy?.ui?.[id]?.(e);
 {const i=$('mix').querySelector('input');i.oninput=e=>toy?.ui?.mix?.(e);i.onclick=e=>toy?.ui?.mixed?.(e)}
-function menuBar(open,{shape='',orig='Original',one='One color',paint=true,finish=true}){
+function menuBar(open,{shape='',orig='Original',one='One color',paint=true,finish=true,flip=false},alone=false){
   $('tray').hidden=!open;document.body.classList.toggle('tray',!!open);$('shapes').hidden=open!=='shape'||shape!=='Shape';$('globes').hidden=open!=='shape'||shape!=='Globe';$('sounds').hidden=open!=='shape'||shape!=='Sound';$('pianos').hidden=open!=='shape'||shape!=='Size';$('colors').hidden=open!=='color';
-  $('t-shape').hidden=!shape;if(shape)$('t-shape').lastChild.data=shape;$('t-shape').removeAttribute('aria-label');$('t-shape').querySelector('span').removeAttribute('style');$('t-shape').setAttribute('aria-controls',shape==='Globe'?'globes':shape==='Sound'?'sounds':shape==='Size'?'pianos':'shapes');$('t-shape').setAttribute('aria-expanded',open==='shape');$('t-color').setAttribute('aria-expanded',open==='color');
-  $('t-finish').hidden=!finish;$('c-rain').textContent=orig;$('c-one').textContent=one;$('c-draw').hidden=$('rub').hidden=$('undo').hidden=!paint;$('tools').classList.toggle('two',!shape||!finish);$('colors').classList.toggle('plain',!paint)}
+  $('t-shape').hidden=!shape;if(shape)$('t-shape').lastChild.data=shape;$('t-shape').removeAttribute('aria-label');$('t-shape').querySelector('span').removeAttribute('style');$('t-shape').setAttribute('aria-controls',shape==='Globe'?'globes':shape==='Sound'?'sounds':shape==='Size'?'pianos':'shapes');$('t-shape').setAttribute('aria-expanded',open==='shape');if(flip)for(const a of['aria-controls','aria-expanded'])$('t-shape').removeAttribute(a);$('t-color').setAttribute('aria-expanded',open==='color');
+  $('t-color').hidden=alone;$('t-finish').hidden=!finish||alone;$('tools').classList.toggle('one',alone);$('c-rain').textContent=orig;$('c-one').textContent=one;$('c-draw').hidden=$('rub').hidden=$('undo').hidden=!paint;$('tools').classList.toggle('two',!alone&&(!shape||!finish));$('colors').classList.toggle('plain',!paint)}
 /* which colour is picked */
 function menuInks(mode,rub,now,tint,undo){let known=false;for(const b of $('inks').querySelectorAll('[data-c]')){const on=b.dataset.c===now;known=known||on;b.setAttribute('aria-pressed',on)}
   $('mix').classList.toggle('on',!!now&&!known);$('mix').querySelector('i').style.background=now&&!known?now:'';
@@ -786,7 +788,7 @@ function outfit(id,self,o){
     for(const n of[1,.5])try{const c=document.createElement('canvas');c.width=PW*n;c.height=PH*n;c.getContext('2d').drawImage(paint.canvas,0,0,PW*n,PH*n);localStorage.setItem(slot,c.toDataURL());return}catch{}}
   addEventListener('pagehide',flush);
   function fill(c,live){const l=acts[acts.length-1];if(live&&l?.live)l.fill=c;else act({fill:c,live});redo();keep();menu()}
-  function menu(){if(toy&&toy!==self)return;menuBar(open,o);o.picture?.();$('t-color').querySelector('i').style.background=tint||o.show;menuInks(mode,rub,mode==='paint'?rub?'':brush():tint,tint,acts.length);menuFinish(glossy());
+  function menu(){if(toy&&toy!==self)return;menuBar(open,o,!!o.alone?.());o.picture?.();$('t-color').querySelector('i').style.background=tint||o.show;menuInks(mode,rub,mode==='paint'?rub?'':brush():tint,tint,acts.length);menuFinish(glossy());
     toolNow=drawing()?rub?'Rub the paint off':o.hint||'Draw on it with your finger':open==='shape'?o.title():'';stat()}
   self.menu=menu;self.shut=()=>{if(open){open='';menu();wake()}};
   const pick=(c,live)=>{if(mode==='paint'){st.brush=c;rub=false;save();menu()}else{st.solid=c;fill(c,live)}},go=t=>{open=open===t?'':t;if(open)o.opened?.();tapped();menu();wake()};
@@ -1333,6 +1335,73 @@ function smoothNormals(pos,nor,idx){nor.fill(0);for(let i=0;i<idx.length;i+=3){c
   for(let i=0;i<nor.length;i+=3){const l=hypot(nor[i],nor[i+1],nor[i+2])||1;nor[i]/=l;nor[i+1]/=l;nor[i+2]/=l}}
 
 /* ================= jelly ================= */
+/* ---------- the very first jelly: flat, drawn on a sheet of its own over the 3D view. Its shape, springs, face and sounds are the ones it was born with ---------- */
+function First(){
+  const sheet=$('old'),pen=sheet.getContext('2d'),N=32,hold=new Map();let R=0,ox=0,oy=0,mid={x:0,y:0,vx:0,vy:0},rim=[],blink=-1e9;
+  /* it sits in the middle of the free space, as large as it always was */
+  function lay(){
+    const q=min(devicePixelRatio||1,3),r=min(roomW,roomH,560)*.31;if(sheet.width!==round(W*q)||sheet.height!==round(H*q)){sheet.width=round(W*q);sheet.height=round(H*q)}pen.setTransform(q,0,0,q,0,0);ox=roomX;oy=roomY;
+    if(abs(r-R)<.01)return;const k=R?r/R:0;R=r;if(k){for(const n of[mid,...rim])for(const a of['x','y','vx','vy'])n[a]*=k;for(const f of hold.values())for(const a of['x','y','x0','y0'])f[a]*=k}
+    else rim=Array.from({length:N},(_,i)=>{const a=i/N*TAU;return{a,x:cos(a)*R,y:sin(a)*R*.92,vx:0,vy:0}});
+  }
+  const far=f=>hypot(f.x-f.x0,f.y-f.y0)/R;
+  return{lay,
+    wink(){blink=performance.now()},
+    down(e){
+      const p={x:e.x-ox,y:e.y-oy};if(hypot(p.x-mid.x,p.y-mid.y)>R*1.45)return;
+      hold.set(e.id,{x0:p.x,y0:p.y,x:p.x,y:p.y,w:rim.map(n=>exp(-((n.x-p.x)**2+(n.y-p.y)**2)/(R*R*.32)))});
+      /* a poke squashes the body around the finger */
+      for(const n of rim){const dx=n.x-p.x,dy=n.y-p.y,l=hypot(dx,dy)||1;n.vx+=dx/l*R*2.2;n.vy+=dy/l*R*2.2}
+      tone(210,120,.13,.4);buzz(10);
+    },
+    move(e){const f=hold.get(e.id);if(f){f.x=e.x-ox;f.y=e.y-oy}},
+    up(e){
+      const f=hold.get(e.id);if(!f)return;hold.delete(e.id);const d=far(f),pc=round(d*100);
+      tone(130+d*120,300+d*260,.16+min(d,1.5)*.1,.4);buzz(d>.5?24:10);
+      if(pc>st.stretch1){st.stretch1=pc;save()}stat();
+    },
+    leave(){hold.clear()},
+    step(dt,now){
+      const damp=calm.matches?22:5.5;let e=0;
+      for(let s=0;s<4;s++){
+        const h=dt/4;let tx=0,ty=0;
+        for(const f of hold.values()){tx+=(f.x-f.x0)*.38;ty+=(f.y-f.y0)*.38}
+        mid.vx+=((tx-mid.x)*190-mid.vx*damp*1.3)*h;mid.vy+=((ty-mid.y)*190-mid.vy*damp*1.3)*h;mid.x+=mid.vx*h;mid.y+=mid.vy*h;
+        const F=rim.map((n,i)=>{
+          let gx=mid.x+cos(n.a)*R,gy=mid.y+sin(n.a)*R*.92;
+          for(const f of hold.values()){gx+=(f.x-f.x0)*f.w[i]*.72;gy+=(f.y-f.y0)*f.w[i]*.72}
+          const a=rim[(i+1)%N],b=rim[(i+N-1)%N];
+          return[(gx-n.x)*230+(a.x+b.x-2*n.x)*420-n.vx*damp,(gy-n.y)*230+(a.y+b.y-2*n.y)*420-n.vy*damp];
+        });
+        rim.forEach((n,i)=>{n.vx+=F[i][0]*h;n.vy+=F[i][1]*h;n.x+=n.vx*h;n.y+=n.vy*h});
+      }
+      for(const n of rim)e=max(e,abs(n.vx),abs(n.vy));
+      return e>.6||hold.size>0||now-blink<200;
+    },
+    draw(){
+      const now=performance.now(),g=pen,c=mid;g.clearRect(0,0,W,H);g.save();g.translate(ox,oy);
+      g.fillStyle='#0003';g.beginPath();g.ellipse(c.x*.7,R*1.12,R*.85,R*.12,0,0,TAU);g.fill();
+      const path=(k,x,y)=>{g.beginPath();
+        for(let i=0;i<=N;i++){const a=rim[i%N],b=rim[(i+1)%N],ax=c.x+(a.x-c.x)*k+x,ay=c.y+(a.y-c.y)*k+y,bx=c.x+(b.x-c.x)*k+x,by=c.y+(b.y-c.y)*k+y;i?g.quadraticCurveTo(ax,ay,(ax+bx)/2,(ay+by)/2):g.moveTo((ax+bx)/2,(ay+by)/2)}
+        g.closePath()};
+      path(1,0,0);g.fillStyle='#d92b6b';g.fill();
+      path(.9,-R*.03,-R*.05);g.fillStyle='#ff5c95';g.fill();
+      g.strokeStyle='#ffd0e0';g.lineWidth=R*.07;g.lineCap='round';g.beginPath();
+      for(let i=19;i<=22;i++){const n=rim[i],x=c.x+(n.x-c.x)*.76,y=c.y+(n.y-c.y)*.76;i>19?g.lineTo(x,y):g.moveTo(x,y)}
+      g.stroke();
+      /* the face looks at the finger, and gasps when it is stretched */
+      let lx=0,ly=0,pull=0;for(const f of hold.values()){lx=f.x-c.x;ly=f.y-c.y;pull=max(pull,far(f))}
+      const l=hypot(lx,ly)||1,q=min(1,l/R)*R*.055,shut=!hold.size&&!calm.matches&&now-blink<130;lx=lx/l*q;ly=ly/l*q;
+      for(const s of[-1,1]){const x=c.x+s*R*.3,y=c.y-R*.08;
+        g.fillStyle='#fff';g.beginPath();g.ellipse(x,y,R*.15,shut?R*.02:R*.18,0,0,TAU);g.fill();
+        if(!shut){g.fillStyle='#1d1a26';g.beginPath();g.arc(x+lx,y+ly,R*.085,0,TAU);g.fill()}}
+      g.fillStyle=g.strokeStyle='#7a0f38';g.lineWidth=R*.055;g.beginPath();
+      if(pull>.25){g.ellipse(c.x,c.y+R*.32,R*.1,R*(.06+min(pull,1.2)*.13),0,0,TAU);g.fill()}
+      else{g.arc(c.x,c.y+R*.18,R*.16,.35,PI-.35);g.stroke()}
+      g.restore();
+    }};
+}
+
 function Goo(){
   const group=new T.Group();
   /* sphere mesh with shared vertices and neighbour lists */
@@ -1348,7 +1417,7 @@ function Goo(){
   const V0=volume();
   const normals=()=>smoothNormals(pos,nor,idx);
   normals();
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(nor,3).setUsage(T.DynamicDrawUsage));g.setIndex(new T.BufferAttribute(idx,1));g.boundingSphere=new T.Sphere(V(0,0,1),8);g.boundingBox=new T.Box3(V(-8,-8,-1),V(8,8,8));
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3).setUsage(T.DynamicDrawUsage));g.setAttribute('normal',new T.BufferAttribute(nor,3).setUsage(T.DynamicDrawUsage));g.setIndex(new T.BufferAttribute(idx,1));g.boundingSphere=new T.Sphere(V(0,0,1),60);g.boundingBox=new T.Box3(V(-60,-60,-1),V(60,60,60));
   const jelly=part(g,mat({color:'#ff9cc4',roughness:.07,transmission:1,thickness:1.5,ior:1.38,attenuationColor:C('#ff3a86'),attenuationDistance:1,clearcoat:1,clearcoatRoughness:.03}),group);jelly.receiveShadow=false;
   /* trapped bubbles */
   const bub=Array.from({length:22},(_,i)=>{const a=i*2.4,r=.25+.75*((i*.618)%1),z=.35+1.05*((i*.381)%1),q=[cos(a)*r*.95,sin(a)*r*.95,z*(1-.35*r)];let b=0,bd=9;for(let j=0;j<N;j++){const d=hypot(rest[j*3]-q[0]*1.25,rest[j*3+1]-q[1]*1.25,rest[j*3+2]-q[2]*1.15);if(d<bd){bd=d;b=j*3}}return{q,b,s:.022+.05*((i*.27)%1)**2}});
@@ -1362,32 +1431,36 @@ function Goo(){
   const smile=part(new T.TubeGeometry(arc,36,.024,12),lip,mo);smile.castShadow=false;for(const i of[0,8])bit(lip,smile,[.024,.024,.024],...arc.points[i].toArray());const gasp=bit(lip,mo,[1,1,1]),mAt=seat(0,-.95,.06);
   const n1=V(),p1=V(),up=V(),ri=V(),bas=new T.Matrix4(),mx=new T.Matrix4();
   const sit=(o,ids,off)=>{n1.set(0,0,0);p1.set(0,0,0);for(const i of ids){n1.x+=nor[i*3];n1.y+=nor[i*3+1];n1.z+=nor[i*3+2];p1.x+=pos[i*3];p1.y+=pos[i*3+1];p1.z+=pos[i*3+2]}p1.divideScalar(ids.length);n1.normalize();ri.set(1,0,0).addScaledVector(n1,-n1.x).normalize();up.crossVectors(n1,ri);o.quaternion.setFromRotationMatrix(bas.makeBasis(ri,up,n1));o.position.copy(p1).addScaledVector(n1,off)};
-  const fing=new Map();let voice=[],oozed=0,rubbed=0,ooz=0,heard=0,blink=-1,open=0,shut=0,lookX=0,lookY=0;
-  setInterval(()=>{if(toy===self&&!document.hidden&&!calm.matches){blink=0;wake(300)}},3600);
+  const fing=new Map(),old=First();let first=st.jelly==='first',voice=[],oozed=0,rubbed=0,ooz=0,heard=0,blink=-1,open=0,shut=0,lookX=0,lookY=0,poke=0;
+  setInterval(()=>{if(toy===self&&!document.hidden&&!calm.matches){first?old.wink():blink=0;wake(300)}},3600);
   /* it has one throat, so a new sound hushes the one before */
   const say=(name,o,also)=>{if(!also){for(const g of voice)g.gain.setTargetAtTime(0,ac.currentTime,.035);voice=[]}const g=play(name,o);if(g)voice.push(g)};
   function grab(id,point,dir,x,y){
     const w=new Float32Array(N),u0=[0,0,0];let sw=0;for(let i=0;i<N;i++){const j=i*3,d=(pos[j]-point.x)**2+(pos[j+1]-point.y)**2+(pos[j+2]-point.z)**2;w[i]=exp(-d/.3)*(1-pinW[i]);if(w[i]<.004)w[i]=0;const q=w[i]**4;sw+=q;for(let a=0;a<3;a++)u0[a]+=U[j+a]*q}
     fing.set(id,{w,u0:u0.map(a=>a/(sw||1)),p:point.clone(),dir:dir.clone(),n:cam.getWorldDirection(V()),d:V(),x,y,px:x,py:y,len:0,snd:0,at:performance.now()});
   }
-  const self={group,fit:[4.15,4],z:.9,pitch:1.13,bg:['#ffa3c0','#4d1029'],ao:[1.2,1.2,1.2,.55],span:3.7,glow:[.35,-.75,1.5,.28],shade:'#b0607a',
-    down(p){const r=aimRay(p.x,p.y),h=ray.intersectObject(jelly)[0];if(!h)return;grab(p.id,h.point,r.direction,p.x,p.y);say('squish',{vol:.5,rate:.96+random()*.08,pan:(p.x/W-.5)*.6,wet:.1});buzz(10)},
-    move(p){const f=fing.get(p.id);if(!f)return;const r=aimRay(p.x,p.y),k=f.p.clone().sub(r.origin).dot(f.n)/r.direction.dot(f.n);f.x=p.x;f.y=p.y;f.d.copy(r.origin).addScaledVector(r.direction,k).sub(f.p);
+  const self={group,fit:[4.15,4],z:.9,pitch:1.13,bg:['#ffa3c0','#4d1029'],ao:[1.2,1.2,1.2,.55],span:3.7,mid:[0,0],glow:[.35,-.75,1.5,.28],shade:'#b0607a',
+    down(p){if(gooNow){gooNow='';stat()}if(first){old.down(p);return}const r=aimRay(p.x,p.y),h=ray.intersectObject(jelly)[0];if(!h)return;grab(p.id,h.point,r.direction,p.x,p.y);say('squish',{vol:.5,rate:.96+random()*.08,pan:(p.x/W-.5)*.6,wet:.1});buzz(10)},
+    move(p){if(first){old.move(p);return}const f=fing.get(p.id);if(!f)return;const r=aimRay(p.x,p.y),z=min(f.p.z,.42),low=(z-r.origin.z)/r.direction.z;let k=f.p.clone().sub(r.origin).dot(f.n)/r.direction.dot(f.n);if(low>0)k=min(k,low);f.x=p.x;f.y=p.y;f.d.copy(r.origin).addScaledVector(r.direction,k).sub(f.p);
       f.len=f.d.length();rubbed+=hypot(p.x-f.px,p.y-f.py)/W*4;f.px=p.x;f.py=p.y;const s=floor(f.len/.5),now=performance.now();if((s>f.snd||s<f.snd-1)&&now-oozed>260&&now-f.at>330){oozed=now;f.snd=s;say('ooze',{vol:.36,rate:.94+min(s,5)*.035,pan:(p.x/W-.5)*.6,wet:.1})}},
-    up(p){const f=fing.get(p.id);if(!f)return;fing.delete(p.id);if(!fing.size){ooz=0;hum('goo',0)}const L=f.len/1.28,pc=round(L*100);
+    up(p){if(first){old.up(p);return}const f=fing.get(p.id);if(!f)return;fing.delete(p.id);if(!fing.size){ooz=0;hum('goo',0)}const L=f.len/1.28,pc=round(L*100);
       /* a quick poke is only its own glorp; a held or stretched one gets sucked loose, then wobbles */
       if(L>.2||performance.now()-f.at>380)say('schlop',{vol:min(.54,.38+L*.14),rate:1.05-min(L,1.5)*.08,pan:(p.x/W-.5)*.6,wet:.12});
       if(L>.2){say('boing',{vol:min(.42,.18+L*.2),rate:1.04-min(L,1.5)*.08,wet:.14,delay:.42},true);buzz(24)}else buzz(6);
       if(pc>st.stretch){st.stretch=pc;save();stat()}},
-    leave(){fing.clear();rubbed=ooz=0;hum('goo',0)},
-    key(e){const a={' ':[0,0],Enter:[0,0],ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!a||fing.has('k'))return;e.preventDefault();
-      const[x,y]=pin(0,-.7,1.3),q={id:'k',x,y};this.down(q);if(a[0]||a[1])this.move({id:'k',x:x+a[0]*W*.2,y:y-a[1]*W*.2});setTimeout(()=>{this.up(q);wake()},220);wake()},
+    leave(){old.leave();gooNow='';fing.clear();rubbed=ooz=0;hum('goo',0)},
+    key(e){const a={' ':[0,0],Enter:[0,0],ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!a||fing.has('k')||poke)return;poke=1;e.preventDefault();
+      const[x,y]=pin(0,-.7,1.3),q={id:'k',x,y};this.down(q);if(a[0]||a[1])this.move({id:'k',x:x+a[0]*W*.2,y:y-a[1]*W*.2});setTimeout(()=>{poke=0;this.up(q);wake()},220);wake()},
     anchor:()=>[0,0,.85,1.45],
+    resize(){old.lay()},
+    /* the flat one is drawn on its own sheet, and the 3D view rests under it */
+    render(){if(first&&document.body.dataset.toy==='goo')old.draw();else gl.render(scene,cam)},
     step(dt,now){
+      if(first)return old.step(dt,now);
       /* the goo gets louder and quicker the faster it is dragged; timed by the clock so it also stops on time when drawing is slow */
       const el=clamp((now-heard)/1e3,.004,.4),sp=fing.size?min(1,rubbed/el/8):0;heard=now;rubbed=0;ooz+=(sp-ooz)*(1-exp(-el/(sp>ooz?.03:.11)));if(ooz<.015&&!sp)ooz=0;hum('goo',ooz&&ooz**.7*.36,.92+ooz*.16);
       const n=clamp(Math.ceil(dt*240),1,9),h=dt/n,dmp=calm.matches?14:2.8,E=N*3;let mv=0;
-      const F=[...fing.values()].map(f=>{const L=f.d.length(),k=L>1e-4?2.5*Math.tanh(L/2.5)/L:0,push=.42*exp(-L*2.6);return{w:f.w,t:[f.u0[0]+f.d.x*k+f.dir.x*push,f.u0[1]+f.d.y*k+f.dir.y*push,f.u0[2]+f.d.z*k+f.dir.z*push]}});
+      const F=[...fing.values()].map(f=>{const L=f.d.length(),k=1+.3*smooth(.4,1.6,L)/max(L,.4)+.05*smooth(2,6,L),push=.42*exp(-L*2.6);return{w:f.w,t:[f.u0[0]+f.d.x*k+f.dir.x*push,f.u0[1]+f.d.y*k+f.dir.y*push,f.u0[2]+f.d.z*k+f.dir.z*push]}});
       for(let s=0;s<n;s++){
         const pr=900*(1-volume()/V0);
         for(let i=0;i<N;i++){const a=start[i],b=start[i+1],m=1/(b-a),j=i*3;let x=0,y=0,z=0,vx=0,vy=0,vz=0;for(let k=a;k<b;k++){const q=adj[k]*3;x+=U[q];y+=U[q+1];z+=U[q+2];vx+=Q[q];vy+=Q[q+1];vz+=Q[q+2]}LU[j]=x*m-U[j];LU[j+1]=y*m-U[j+1];LU[j+2]=z*m-U[j+2];LQ[j]=vx*m-Q[j];LQ[j+1]=vy*m-Q[j+1];LQ[j+2]=vz*m-Q[j+2]}
@@ -1399,7 +1472,8 @@ function Goo(){
         for(let j=2;j<E;j+=3)if(pos[j]<.004){pos[j]=.004;U[j]=.004-rest[j];if(Q[j]<0)Q[j]=0}
       }
       for(let j=0;j<E;j+=7)mv=max(mv,abs(Q[j]));
-      if(!(mv<200)){U.fill(0);Q.fill(0);pos.set(rest)}
+      if(!(mv<1500)){U.fill(0);Q.fill(0);pos.set(rest)}
+      {let x0=0,x1=0,y0=0,y1=0;for(let j=0;j<E;j+=9){const x=pos[j]+pos[j+2]*.43,y=pos[j+1]-pos[j+2]*.6;x0=min(x0,x);x1=max(x1,x);y0=min(y0,y);y1=max(y1,y)}const r=hypot(x1-x0,y1-y0)/2+.7,k=max(3.7,r),far=smooth(3.4,4.4,r),x=(x0+x1)/2*far,y=(y0+y1)/2*far;if(abs(k-self.span)+abs(x-self.mid[0])+abs(y-self.mid[1])>.01){self.span=k;self.mid=[x,y];if(toy===self)fitShadow(k,x,y)}}
       normals();g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=true;
       bub.forEach((b,i)=>{const q=b.q;mx.makeScale(b.s,b.s,b.s).setPosition(q[0]+U[b.b]*.75,q[1]+U[b.b+1]*.75,max(.1,q[2]+U[b.b+2]*.75));bm.setMatrixAt(i,mx)});bm.instanceMatrix.needsUpdate=true;
       /* eyes follow the finger; the mouth opens as it stretches */
@@ -1417,9 +1491,14 @@ function Goo(){
   skinned(jm,ink,SP,'goo','totalEmissiveRadiance+=pt.rgb*pt.a*.3;',s=>{s.fragmentShader=s.fragmentShader.replace('#include <transmission_fragment>',T.ShaderChunk.transmission_fragment.replace('material.transmission = transmission;','material.transmission = transmission*(1.-.86*pt.a);'))});
   /* the table shows through and would turn yellow into orange: take its pink back out */
   const clear=t=>{const b=C('#ff9db5'),q=[t.r/lerp(1,b.r,.75),t.g/lerp(1,b.g,.75),t.b/lerp(1,b.b,.75)],m=max(...q,.02)/max(t.r,t.g,t.b,.02);return C().setRGB(...q.map(v=>.05+.95*v/m))};
-  return outfit('goo',self,{ink,span:SP,brush:.17,show:'#ee2038',def:'gloss',where(p){aimRay(p.x,p.y);const u=ray.intersectObject(jelly)[0]?.uv;return u?[u.x,u.y]:null},
+  const names=()=>opts.shape=first?'New jelly':'Old jelly',opts={ink,span:SP,brush:.17,show:'#ee2038',def:'gloss',where(p){aimRay(p.x,p.y);const u=ray.intersectObject(jelly)[0]?.uv;return u?[u.x,u.y]:null},
     color(c){const t=c&&C(c),mixT=(to,k)=>t.clone().lerp(C(to),k);jm.color.copy(c?mixT('#fff',.3):C(GOO.color));jm.transmission=c?.7:GOO.transmission;jm.emissive.copy(c?mixT('#000',.8):C('#000'));jm.attenuationColor.copy(c?clear(t):C(GOO.attenuationColor));bm.material.emissive.copy(c?mixT('#fff',.8):C('#ffe3ee'));lip.color.copy(c?mixT('#000',.72):C('#7d0a30'));self.glowC=c?t.clone():undefined;self.shade=c?'#'+C('#b0607a').lerp(t,.45).getHexString():'#b0607a'},
-    finish:polisher([[jm,{roughness:[.5,.07],clearcoat:[.25,1],clearcoatRoughness:[.55,.03]}]])});
+    finish:polisher([[jm,{roughness:[.5,.07],clearcoat:[.25,1],clearcoatRoughness:[.55,.03]}]]),
+    flip:true,alone:()=>first,settle(){old.lay()},picture(){const t=$('t-shape');t.dataset.s='';t.querySelector('span').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="M4 8.500h15M15 4.500l4 4-4 4M20 15.500H5M9 11.500l-4 4 4 4"/></svg>'}};
+  names();document.body.classList.toggle('flat',first);if(first)setTimeout(()=>gl.compileAsync(group,cam,scene).catch(()=>{}),2500);outfit('goo',self,opts);
+  /* the first tab swaps the two jellies */
+  self.ui['t-shape']=()=>{self.leave();self.shut();first=!first;st.jelly=first?'first':'';names();document.body.classList.toggle('flat',first);save();gooNow=first?'The very first jelly':'The new jelly';tapped();if(!first){U.fill(0);Q.fill(0);intro=calm.matches?1:.86;iv=0}self.menu();size()};
+  return self;
 }
 
 /* ================= butter ================= */
