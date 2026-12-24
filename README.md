@@ -1,6 +1,6 @@
 # Pocket fidget toys
 
-Seven 3D fidget toys for your phone, in one web page.
+Eight 3D fidget toys for your phone, in one web page.
 
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
@@ -11,6 +11,7 @@ Seven 3D fidget toys for your phone, in one web page.
 - **Butter:** a slow-rise foam butter stick. Squeeze it, pinch it or stretch it, and it slowly puffs back up.
 - **Chocolate:** a bar to snap apart by pulling a square. Hold still on a piece to lift it, and stack pieces into a tower. Pick up the knife to chop it (free form, horizontal, vertical or diagonal), the grater for shavings, the potato peeler for long curls, or the kitchen torch to melt it, then sweep up with the brush.
 - **Globe:** a snow globe full of glitter. Drag it to shake it, or lift it by the base to turn it over. On phones that allow it, shaking the phone works too.
+- **Glitter:** the whole screen is loose glitter, edge to edge. Push it around with your fingers, flick it into the air, or tilt and shake the phone to make it slide.
 
 Turn your sound on. Some phones vibrate too.
 
