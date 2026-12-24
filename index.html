@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pocket fidget toys</title>
-<meta name="claude:search" content="A one-screen fidget toy app for a phone, with ten realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land) and tinted glass, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color over a background of any color, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, and a small piano with a sustain pedal and three octaves. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
+<meta name="claude:search" content="A one-screen fidget toy app for a phone, with ten realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land) and tinted glass, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color over a background of any color, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, and a piano in three sizes, with 13, 44 or all 88 keys, a sustain pedal and a strip for sliding along it. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#2a2530);--on:light-dark(#fff,#1d1a26);
@@ -68,6 +68,8 @@ body.wide[data-toy=choco] #tools{left:var(--side,50%);top:auto;bottom:var(--low,
 #rub[aria-pressed=true]{background:var(--ink);color:var(--on)}#undo:disabled{opacity:.3;cursor:default}
 #tabs{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,336px);height:48px;padding:4px;border-radius:24px}#tools.two #tabs{grid-template-columns:repeat(2,1fr);width:240px}#tabs [hidden]{display:none}
 #colors.plain #modes{grid-template-columns:repeat(2,1fr)}#colors.plain #inks{grid-template-columns:repeat(6,minmax(0,1fr))}
+#pianos>div{display:grid;grid-template-columns:repeat(3,1fr)}#pianos button{height:44px;border-radius:20px}#pianos [data-p]{height:54px;line-height:1.15}#pianos small{display:block;font-size:12px;font-weight:400;opacity:.75}#octaves{margin-top:4px}#pianos button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+#strip{display:none;position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--nav) + 10px + var(--bar,58px));transform:translateX(-50%);width:min(calc(100% - 28px),560px);height:42px;padding:6px;border-radius:14px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;touch-action:none;cursor:grab}#strip:active{cursor:grabbing}#strip canvas{display:block;width:100%;height:100%;border-radius:8px}#strip i{position:absolute;left:6px;top:3px;bottom:3px;border:3px solid #ff8a1f;border-radius:10px;box-shadow:0 0 0 1.500px var(--paper),inset 0 0 0 1px #0003;pointer-events:none}body.long[data-toy=piano] #strip{display:block}
 #tabs b{font-weight:500}#tabs button{border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px}#tabs span,#tabs svg,#tabs i{display:block;width:24px;height:24px;fill:currentColor;border-radius:50%}
 #t-finish i{background:currentColor;position:relative;overflow:hidden}#t-finish i:after{content:"";position:absolute;left:4px;top:4px;width:9px;height:7px;border-radius:50%;background:var(--paper);transform:rotate(-38deg) scale(0);transition:transform .25s}
 #t-finish[aria-pressed=true] i:after{transform:rotate(-38deg)}
@@ -95,7 +97,11 @@ body[data-toy=globe].ask #motion{bottom:calc(14px + var(--bar,58px))}#globes but
 nav{left:auto;right:max(14px,env(safe-area-inset-right,0px));bottom:auto;top:50%;transform:translateY(-50%);width:124px;height:min(calc(100% - 28px),300px);grid-template:repeat(5,minmax(0,1fr))/repeat(2,minmax(0,1fr));grid-auto-flow:column}
 nav i{width:calc((100% - 12px)/2);height:calc((100% - 12px)/5);transform:translate(calc(var(--b,0)*100%),calc(var(--a,0)*100%))}header{padding-right:calc(142px + max(14px,env(safe-area-inset-right,0px)))}
 /* the keyboard and the piano need the width, so their bar sits beside the title and its list opens over them */
-body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + max(14px,env(safe-area-inset-right,0px)));bottom:auto;top:14px;justify-items:end;z-index:1}body:is([data-toy=keys],[data-toy=piano]) #tabs{order:-1;width:300px}body:is([data-toy=keys],[data-toy=piano]) #tray{width:300px}#sounds{max-height:calc(100vh - 100px)}}
+body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + max(14px,env(safe-area-inset-right,0px)));bottom:auto;top:14px;justify-items:end;z-index:1}body:is([data-toy=keys],[data-toy=piano]) #tabs{order:-1;width:300px}body:is([data-toy=keys],[data-toy=piano]) #tray{width:300px}#sounds{max-height:calc(100vh - 100px)}
+#strip{left:max(14px,env(safe-area-inset-left,0px));right:calc(152px + max(14px,env(safe-area-inset-right,0px)));bottom:8px;width:auto;height:38px;transform:none}}
+/* on a small phone held sideways that bar would cover the line under the title, so it gets shorter */
+@media(orientation:landscape) and (max-height:500px) and (max-width:739px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:228px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:13px;gap:4px}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:19px;height:19px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:665px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:130px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:0;gap:0}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){nav i,#sound,#again,nav button,#shapes button,#globes button,#inks>*,header,nav,#motion,#kit,#still svg,#hands button{transition:none}}
 </style>
 </head>
@@ -122,7 +128,7 @@ body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + ma
 <div class="keys" id="k-globe" hidden><button aria-label="Snow globe full of glitter. Press space to shake it, or an up or down arrow to turn it over."></button></div>
 <div class="keys" id="k-glitter" hidden><button aria-label="A screen full of glitter. Press an arrow key to push it with the tool you picked, or space to shake it."></button></div>
 <div class="keys" id="k-keys" hidden><button aria-label="Computer keyboard. Type on your own keyboard to play it: every key makes a different sound. To move on, press Escape and then Tab."></button></div>
-<div class="keys" id="k-piano" hidden><button aria-label="Piano. On your own keyboard, the row from A to the apostrophe plays the white keys and the row above plays the black ones. Space is the pedal, and Z and X change the octave."></button></div>
+<div class="keys" id="k-piano" hidden><button aria-label="Piano. On your own keyboard, the row from A to the apostrophe plays the white keys and the row above plays the black ones. Space is the pedal, and Z and X change the octave. The Size button chooses a partial, half or full piano."></button></div>
 <div id="ring"></div>
 <button id="motion">Shake it with your phone</button>
 <div id="kit">
@@ -136,11 +142,13 @@ body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + ma
   <button id="cut-v" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 1.500v21"/></svg>Vertical</button>
   <button id="cut-d" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 3l18 18"/></svg>Diagonal</button>
 </div>
+<div id="strip" aria-hidden="true"><canvas></canvas><i></i></div>
 <div id="tools">
   <div id="tray" hidden>
     <div id="shapes" role="group" aria-label="Shape" hidden></div>
     <div id="globes" role="group" aria-label="Globe" hidden></div>
     <div id="sounds" role="group" aria-label="Sound of the keys" hidden></div>
+    <div id="pianos" hidden><div role="group" aria-label="Piano size"><button data-p="partial">Partial <small></small></button><button data-p="half">Half <small>44 keys</small></button><button data-p="full">Full <small>88 keys</small></button></div><div id="octaves" role="group" aria-label="Octave"><button data-o="0">Low</button><button data-o="1">Middle</button><button data-o="2">High</button></div></div>
     <div id="colors" hidden><div id="modes" role="group" aria-label="How to color"><button id="c-rain">Rainbow</button><button id="c-one">One color</button><button id="c-draw">Paint</button></div><div id="inks" role="group" aria-label="Color"></div></div>
   </div>
   <div id="tabs"><button id="t-shape" aria-expanded="false" aria-controls="shapes"><span></span>Shape</button><button id="t-color" aria-expanded="false" aria-controls="colors"><i></i>Color</button><button id="t-finish" aria-pressed="false" aria-label="Gloss finish"><i></i><b></b></button></div>
@@ -166,14 +174,14 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(store,300)};
 addEventListener('pagehide',store);
 
 /* ---------- sound: pop, spin and click are live synth tones; the jelly, butter, chocolate, snow globe, glitter, fire and extinguisher play buffers made once, with a few variations ---------- */
-let ac,noise,bus,room;const VOICE={},VOICES={};let pianoNote;const fx={},sr=44100,rnd=()=>random()*2-1,bank=(()=>{
+let ac,noise,bus,room;const VOICE={},VOICES={};let pianoSteps;const fx={},sr=44100,rnd=()=>random()*2-1,bank=(()=>{
   const make=(d,init)=>{const b=new AudioBuffer({length:sr*d|0,sampleRate:sr}),o=b.getChannelData(0),f=init();for(let i=0;i<o.length;i++)o[i]=f(i/sr)*min(1,(o.length-i)/200);return b};
   const band=q=>{let a=0,b=0;return(x,f)=>{const g=2*sin(PI*min(f,sr/6.5)/sr);b+=g*a;a+=g*(x-b-q*a);return a}};
   const many=(n,f)=>Array.from({length:n},(_,i)=>f(i));
@@ -391,19 +399,24 @@ let ac,noise,bus,room;const VOICE={},VOICES={};let pianoNote;const fx={},sr=4410
   V(C5,'page','Page turn','#fff0cf',()=>fair(.36,o=>{const m=band(.7),h=band(.7);for(let i=0;i<.32*sr;i++){const u=i/(.32*sr);o[i]+=(m(rnd(),700+1500*u)+h(rnd(),3300+1800*u)*.6)*.16*sin(PI*u)**2}grit(o,0,.32,.8,'page',curve([-14,-11,-10,-8,-5,-7,-8,-6,-1,-6,-8,-4,-7,0,-2,-6,-12,-22],.019),240,1.1,1)}),()=>fair(.12,o=>{const m=band(.8);for(let i=0;i<.09*sr;i++){const t=i/sr;o[i]+=m(rnd(),900)*.3*min(1,t/.004)*exp(-t/.02)}grit(o,0,.08,.4,'page',curve([-3,-6,-14,-24],.02),200,1,1)}),{takes:4});
 
   /* ================= the piano ================= */
-  /* one struck string. Levels of its overtones, how fast each dies away and how far they are stretched were measured on real pianos at C3, G4, C5 and C6; notes in between lie in between */
-  const PM=[48,67,72,84],PL=[[-7,0,-6,-4,-13,-10,-14,-16,-18,-20,-22,-24,-26,-28,-30,-32,-34,-36,-38,-40],[0,-9,-14,-20,-26,-25,-28,-36,-31,-42,-40,-48,-52,-56,-60],[0,-17,-21,-19,-24,-31,-37,-35,-50,-58,-66],[0,-10,-25,-42,-46,-59]],PD=[[7,1.3],[8.5,8],[20,10],[46,24]];
-  pianoNote=m=>{
+  /* one struck string. Levels of its overtones, how fast each dies away and how far they are stretched were measured on real pianos at B0, C2, C3, G4, C5, C6, C7 and C8; notes in between lie in between */
+  const PM=[23,36,48,67,72,84,96,108],PL=[[-32,-18,-7,-11,-7,0,-16,-19,-14,-9,-6,-2,-14,-12,-18,-20,-26,-16,-20,-14,-22,-15,-20,-30,-36,-39,-29,-27,-26,-34,-39,-40,-40,-44,-52,-51,-48,-53,-58,-52],[-21,-11,-8,-3,-2,0,-1,-15,-15,-14,-9,-13,-7,-19,-13,-20,-29,-30,-31,-23,-20,-23,-25,-27,-28,-32,-26,-30,-35,-25,-29,-40,-39,-50,-48,-51],
+    [-7,0,-6,-4,-13,-10,-14,-16,-18,-20,-22,-24,-26,-28,-30,-32,-34,-36,-38,-40],[0,-9,-14,-20,-26,-25,-28,-36,-31,-42,-40,-48,-52,-56,-60],[0,-17,-21,-19,-24,-31,-37,-35,-50,-58,-66],[0,-10,-25,-42,-46,-59],[0,-34,-54,-64],[0,-33,-53]],PD=[[2,.16],[4,.3],[7,1.3],[8.5,8],[20,10],[46,24],[56,30],[110,60]];
+  /* it is made a few overtones at a time, so it can be got ready between two frames */
+  pianoSteps=function*(m){
     if(m<2){const b=new AudioBuffer({length:sr*.5|0,sampleRate:sr}),o=b.getChannelData(0),l=band(1),k=band(.9);for(let i=0;i<o.length;i++){const t=i/sr;o[i]=(l(rnd(),m?90:75)*1.5*exp(-t/.05)+k(rnd(),m?420:260)*.35*exp(-t/(m?.03:.09)))*min(1,t/.004)*(m?.5:.75)*min(1,(o.length-i)/2000)}return b}
-    let q=0;while(q<2&&m>PM[q+1])q++;const u=clamp((m-PM[q])/(PM[q+1]-PM[q]),-.2,1.6),far=(l,n)=>l[n]??l[l.length-1]-8*(n-l.length+1),f0=440*2**((m-69)/12),B=1.5e-4*exp(.073*(m-48)),d=clamp(5-(m-48)*.062,2,5),n=sr*d|0;
-    const b=new AudioBuffer({length:n,numberOfChannels:2,sampleRate:sr}),X=b.getChannelData(0),Y=b.getChannelData(1),d0=lerp(PD[q][0],PD[q+1][0],u),d1=lerp(PD[q][1],PD[q+1][1],u);let seed=m*7.13;const R=()=>(seed=(seed*16807+11)%2147483647)/2147483647;for(let i=0;i<4;i++)R();
-    for(let k=1;k<=22;k++){const f=f0*k*Math.sqrt((1+B*k*k)/(1+B));if(f>13e3)break;const db=lerp(far(PL[q],k-1),far(PL[q+1],k-1),u)+(R()-.5)*3;if(db<-62)break;const A=10**(db/20),rate=max(4,d0+d1*(k-1))*(.85+R()*.3)/8.686,pan=(R()-.5)*.7,rise=1/(sr*(.0018+1.3/f));
+    /* low strings hold nothing above 10 kHz, so half the samples will do */
+    const low=m<48,rs=low?sr/2:sr,deep=max(0,48-m);let q=0;while(q<PM.length-2&&m>PM[q+1])q++;const u=clamp((m-PM[q])/(PM[q+1]-PM[q]),-.2,1.6),far=(l,n)=>l[n]??l[l.length-1]-8*(n-l.length+1),f0=440*2**((m-69-deep*.006+max(0,m-84)*.009)/12),B=1.5e-4*exp(low?.045*max(0,38-m):.073*(m-48)),d=low?5+deep*.06:clamp(5-(m-48)*.062,1.3,5),n=rs*d|0;
+    const b=new AudioBuffer({length:n,numberOfChannels:2,sampleRate:rs}),X=b.getChannelData(0),Y=b.getChannelData(1),d0=lerp(PD[q][0],PD[q+1][0],u),d1=lerp(PD[q][1],PD[q+1][1],u);let seed=m*7.13;const R=()=>(seed=(seed*16807+11)%2147483647)/2147483647;for(let i=0;i<4;i++)R();
+    for(let k=1;k<=(low?40:22);k++){const f=f0*k*Math.sqrt((1+B*k*k)/(1+B));if(f>(low?9.6e3:13e3))break;const db=lerp(far(PL[q],k-1),far(PL[q+1],k-1),u)+(R()-.5)*3;if(db<-62){if(low)continue;break}const A=10**(db/20),rate=max(low?max(1.6,4-deep*.1):4,d0+d1*(k-1))*(.85+R()*.3)/8.686,pan=(R()-.5)*.7,rise=1/(rs*(.0018+1.3/f));
       /* two strings a hair apart: together at first, then slowly beating, the second one dying away more slowly */
-      for(const[v,det,r]of k<9?[[.78,0,1],[.25,(R()-.3)*.0011,.32]]:[[1,0,1]]){const w=TAU*f*(1+det)/sr,g=exp(-rate*r/sr),c=2*cos(w)*g,gg=g*g,p=R()*.9;let y1=sin(p)*1,y2=sin(p-w)/g,e=0;const L=A*v*(1+pan),Q=A*v*(1-pan),end=min(n,sr*62/8.686/(rate*r)|0);
-        for(let i=0;i<end;i++){const y=c*y1-gg*y2;y2=y1;y1=y;e+=(1-e)*rise;const z=y*e;X[i]+=z*L;Y[i]+=z*Q}}}
-    /* the hammer: felt on wire, and the knock of the key on its bed */
-    const l=band(.9),h=band(.8),ln=.05*sr|0,hv=.05+.0016*max(0,m-55);for(let i=0;i<ln*3;i++){const t=i/sr,x=(l(rnd(),190)*1.6*exp(-t/.026)+h(rnd(),min(5200,f0*3.4))*.55*exp(-t/.005))*hv*min(1,t/.0008);X[i]+=x;Y[i]+=x*.9}
-    let top=0;for(let i=0;i<sr*.25;i+=1)top=max(top,abs(X[i]),abs(Y[i]));const G=.62/top;for(let i=0;i<n;i++){const z=G*min(1,(n-i)/(sr*.35));X[i]*=z;Y[i]*=z}return b};
+      for(const[v,det,r]of k<9?[[.78,0,1],[.25,(R()-.3)*.0011,.32]]:[[1,0,1]]){const w=TAU*f*(1+det)/rs,g=exp(-rate*r/rs),c=2*cos(w)*g,gg=g*g,p=R()*.9;let y1=sin(p)*1,y2=sin(p-w)/g,e=0;const L=A*v*(1+pan),Q=A*v*(1-pan),end=min(n,rs*62/8.686/(rate*r)|0);
+        for(let i=0;i<end;i++){const y=c*y1-gg*y2;y2=y1;y1=y;e+=(1-e)*rise;const z=y*e;X[i]+=z*L;Y[i]+=z*Q}}
+      if(k%3===0)yield}
+    /* the hammer: felt on wire, and the knock of the key on its bed. On the shortest strings the knock is as loud as the note */
+    const l=band(.9),h=band(.8),two=low?2:1,ln=.05*rs|0,hv=.05+.0016*max(0,m-55);for(let i=0;i<ln*3;i++){const t=i/rs,x=(l(rnd(),190*two)*1.6*exp(-t/.026)+h(rnd(),min(5200,f0*3.4)*two)*.55*exp(-t/.005))*hv*min(1,t/.0008);X[i]+=x;Y[i]+=x*.9}
+    if(m>90){const kn=1.5*exp(.15*(m-96))*smooth(90,97,m),o=new Float32Array(.3*sr|0),j=1+(m-97)*.004;for(const[f,g,t]of[[118,.3,.04],[262,.32,.03],[498,.46,.024],[930,.75,.019],[1420,.42,.013],[1980,.34,.009]])ringing(o,.0006,f*j,t,g);const w=band(1);for(let i=0;i<o.length;i++){const t=i/sr,x=kn*(o[i]+w(rnd(),1100)*.5*exp(-t/.012)*min(1,t/.0006));X[i]+=x;Y[i]+=x}}
+    let top=0;for(let i=0;i<rs*.25;i+=1)top=max(top,abs(X[i]),abs(Y[i]));const G=.62/top;for(let i=0;i<n;i++){const z=G*min(1,(n-i)/(rs*.35));X[i]*=z;Y[i]*=z}return b};
   return b;
 })();
 const sound=k=>fx[k]||=bank[k]();
@@ -441,12 +454,12 @@ function say(id,{up=false,vol=1,rate=1,pan=0}={}){
   if(!st.sound||!ac)return;const k=id+(up?'+':''),l=takes[k]?.length?takes[k]:takeOf(id,up);if(!l)return;const v=VOICE[id];
   emit(pickOf(l),{vol:vol*v.l[up?1:0]*(.92+random()*.16),rate:rate*(1+(random()-.5)*(v.tune?.004:.05)),pan,wet:v.wet??.16})}
 /* the piano: one recording-like buffer for every third note, and the notes between are that one played a little faster or slower */
-const strings={},stringOf=m=>strings[m]||=pianoNote(m);
+const strings={},begun={},readyOne=m=>{if(strings[m])return true;const r=(begun[m]||=pianoSteps(m)).next();if(!r.done)return false;delete begun[m];strings[m]=r.value;return true},stringOf=m=>{while(!readyOne(m));return strings[m]};
 function strike(m,pan){if(!st.sound||!ac)return null;const s=round(m/3)*3,n=emit(stringOf(s),{vol:.62*(.94+random()*.12),rate:2**((m-s)/12),pan,wet:.3});return n}
 /* felt on the string: high notes take a little longer to stop */
-function hush(n,m,t=.045+max(0,m-60)*.0011){if(!n||!ac)return;const c=ac.currentTime;n.g.gain.cancelScheduledValues(c);n.g.gain.setTargetAtTime(0,c,t);try{n.s.stop(c+t*8)}catch{}}
+function hush(n,m,t=.045+max(0,m-60)*.0011+max(0,48-m)*.0016){if(!n||!ac)return;const c=ac.currentTime;n.g.gain.cancelScheduledValues(c);n.g.gain.setTargetAtTime(0,c,t);try{n.s.stop(c+t*8)}catch{}}
 /* the pedal lifting every felt off the strings, or setting them back */
-function thud(dn){if(!st.sound||!ac)return;const l=takes.pedal||=[pianoNote(0),pianoNote(1)];emit(l[dn?0:1],{vol:.5,rate:1,pan:0,wet:.5})}
+function thud(dn){if(!st.sound||!ac)return;const l=takes.pedal||=[stringOf(0),stringOf(1)];emit(l[dn?0:1],{vol:.5,rate:1,pan:0,wet:.5})}
 /* a sound that keeps going until its level is set to 0 */
 const looped={};
 function hum(name,v,rate){
@@ -587,7 +600,7 @@ function stat(){
     globe:()=>globeNow||(st.shakes?`${num(st.shakes)} shake${st.shakes===1?'':'s'}`:'Shake it, or lift the base to flip it'),
     glitter:()=>glitterNow||(st.push>=1?`${num(st.push<10?round(st.push*10)/10:round(st.push))} m of glitter pushed`:'Push it, or tilt your phone'),
     keys:()=>keysNow||(fine.matches?'Type, or tap the keys':'Tap the keys, each sounds different'),
-    piano:()=>pianoNow||(fine.matches?'Play with A to L, or tap':'Tap or slide across the keys')
+    piano:()=>pianoNow||(document.body.classList.contains('long')?'Slide the strip for more keys':fine.matches?'Play with A to L, or tap':'Tap or slide across the keys')
   }[st.toy]();
 }
 const snd=$('sound');snd.setAttribute('aria-pressed',st.sound);
@@ -711,9 +724,10 @@ function size(){
   W=innerWidth;H=innerHeight;gl.setPixelRatio(dpr);gl.setSize(W,H,false);
   if(!toy)return;frameUp();toy.resize?.();wake(300);
 }
+let roomW=1,roomSide=false;
 function frameUp(){
-  const n=document.querySelector('nav').getBoundingClientRect(),side=n.height>n.width,top=side?10+(toy.brow||0):document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10:n.top-10-(toy.foot||0),right=side?n.left:W,left=side?toy.edge||0:0,k=2*Math.tan(cam.fov*PI/360);
-  dist=max(toy.fit[1]*H/(k*max(bot-top,120)),toy.fit[0]*H/(k*max(right-left-24,120)));
+  const n=document.querySelector('nav').getBoundingClientRect(),side=n.height>n.width,top=side?10+(toy.brow||0):document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10-(toy.low||0):n.top-10-(toy.foot||0),right=side?n.left:W,left=side?toy.edge||0:0,k=2*Math.tan(cam.fov*PI/360);
+  roomW=right-left;roomSide=side;dist=max(toy.fit[1]*H/(k*max(bot-top,120)),toy.fit[0]*H/(k*max(right-left-24,120)));
   cam.aspect=W/H;cam.setViewOffset(W,H,(W-right-left)/2,H/2-(top+bot)/2,W,H);place();
 }
 const aimRay=(x,y)=>{ndc.set(x/W*2-1,1-y/H*2);ray.setFromCamera(ndc,cam);return ray.ray};
@@ -724,11 +738,11 @@ const pin=(x,y,z)=>{const v=V(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H
 const INKS=['#e8154f','#ff6a0a','#ffc60a','#12a94c','#12b8b0','#0a6fe6','#6a34d8','#ff5fa8','#8a5230','#f7f4ee','#26222e'],NAMED=['Red','Orange','Yellow','Green','Teal','Blue','Purple','Pink','Brown','White','Black'];
 const tapped=()=>{snap(1200,.3);buzz(8)};
 $('inks').innerHTML=INKS.map((c,i)=>`<button data-c="${c}" aria-label="${NAMED[i]}"><i style="background:${c}"></i></button>`).join('')+`<label id="mix"><i></i><input type="color" value="${st.mix||'#7de0ff'}" aria-label="Pick any color"></label><button id="rub" aria-label="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.500l7 7-9.500 9.500H7L3 16a1.500 1.500 0 0 1 0-2z"/><path d="M9 8.500l7 7M11.500 20H21"/></svg></button><button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500L4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 0 1 0 11H9"/></svg></button>`;
-for(const id of['t-shape','t-color','t-finish','c-rain','c-one','c-draw','shapes','globes','sounds','inks'])$(id).onclick=e=>toy?.ui?.[id]?.(e);
+for(const id of['t-shape','t-color','t-finish','c-rain','c-one','c-draw','shapes','globes','sounds','pianos','inks'])$(id).onclick=e=>toy?.ui?.[id]?.(e);
 {const i=$('mix').querySelector('input');i.oninput=e=>toy?.ui?.mix?.(e);i.onclick=e=>toy?.ui?.mixed?.(e)}
 function menuBar(open,{shape='',orig='Original',one='One color',paint=true,finish=true}){
-  $('tray').hidden=!open;document.body.classList.toggle('tray',!!open);$('shapes').hidden=open!=='shape'||shape!=='Shape';$('globes').hidden=open!=='shape'||shape!=='Globe';$('sounds').hidden=open!=='shape'||shape!=='Sound';$('colors').hidden=open!=='color';
-  $('t-shape').hidden=!shape;if(shape)$('t-shape').lastChild.data=shape;$('t-shape').removeAttribute('aria-label');$('t-shape').querySelector('span').style.background='';$('t-shape').setAttribute('aria-controls',shape==='Globe'?'globes':shape==='Sound'?'sounds':'shapes');$('t-shape').setAttribute('aria-expanded',open==='shape');$('t-color').setAttribute('aria-expanded',open==='color');
+  $('tray').hidden=!open;document.body.classList.toggle('tray',!!open);$('shapes').hidden=open!=='shape'||shape!=='Shape';$('globes').hidden=open!=='shape'||shape!=='Globe';$('sounds').hidden=open!=='shape'||shape!=='Sound';$('pianos').hidden=open!=='shape'||shape!=='Size';$('colors').hidden=open!=='color';
+  $('t-shape').hidden=!shape;if(shape)$('t-shape').lastChild.data=shape;$('t-shape').removeAttribute('aria-label');$('t-shape').querySelector('span').removeAttribute('style');$('t-shape').setAttribute('aria-controls',shape==='Globe'?'globes':shape==='Sound'?'sounds':shape==='Size'?'pianos':'shapes');$('t-shape').setAttribute('aria-expanded',open==='shape');$('t-color').setAttribute('aria-expanded',open==='color');
   $('t-finish').hidden=!finish;$('c-rain').textContent=orig;$('c-one').textContent=one;$('c-draw').hidden=$('rub').hidden=$('undo').hidden=!paint;$('tools').classList.toggle('two',!shape||!finish);$('colors').classList.toggle('plain',!paint)}
 /* which colour is picked */
 function menuInks(mode,rub,now,tint,undo){let known=false;for(const b of $('inks').querySelectorAll('[data-c]')){const on=b.dataset.c===now;known=known||on;b.setAttribute('aria-pressed',on)}
@@ -744,7 +758,7 @@ const inkwell=()=>({uPaint:{value:noInk},uPaintK:{value:0}});
 function skinned(m,ink,span,key,light='',more){const old=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{old.call(m,s,r);Object.assign(s.uniforms,ink);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aS;varying vec2 vS;').replace('#include <begin_vertex>','#include <begin_vertex>\nvS=aS;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vS;uniform sampler2D uPaint;uniform float uPaintK;')
-    .replace('#include <color_fragment>',`#include <color_fragment>\nvec4 pt=texture2D(uPaint,vS/${span.toFixed(3)}+.5);pt.a*=uPaintK;diffuseColor.rgb=mix(diffuseColor.rgb,pt.rgb,pt.a);`)
+    .replace('#include <color_fragment>',`#include <color_fragment>\nvec4 pt=texture2D(uPaint,vS/vec2(${[].concat(span,span).slice(0,2).map(v=>v.toFixed(3))})+.5);pt.a*=uPaintK;diffuseColor.rgb=mix(diffuseColor.rgb,pt.rgb,pt.a);`)
     .replace('#include <lights_physical_fragment>','#include <lights_physical_fragment>\n'+light);more?.(s)};
   m.customProgramCacheKey=()=>'skin'+key;return m}
 /* parts of a toy wear the paint that lies above them when the toy is at rest, seen from the top */
@@ -755,21 +769,21 @@ function ground(root,list){root.updateMatrixWorld(true);const inv=root.matrixWor
 const polisher=list=>k=>{for(const[m,o]of list)for(const n in o)m[n]=k===1?o[n][1]:lerp(o[n][0],o[n][1],k)};
 
 function outfit(id,self,o){
-  const PX=1024,S=o.span||7,K=PX/S,BR=o.brush||.2,ink=o.ink||inkwell(),slot=KEY+'-paint-toy-'+id,ui=self.ui={},held=new Map(),raw={};for(const k of['down','move','up','leave','step'])raw[k]=self[k];
-  const sheetOf=()=>{const x=Object.assign(document.createElement('canvas'),{width:PX,height:PX}).getContext('2d');x.setTransform(K,0,0,-K,PX/2,PX/2);x.lineCap=x.lineJoin='round';return x};
+  const[SX,SY]=o.sheet||[o.span||7,o.span||7],K=o.res||1024/SX,PW=round(SX*K),PH=round(SY*K),BR=o.brush||.2,ink=o.ink||inkwell(),slot=KEY+'-paint-toy-'+id,ui=self.ui={},held=new Map(),raw={};for(const k of['down','move','up','leave','step'])raw[k]=self[k];
+  const sheetOf=()=>{const x=Object.assign(document.createElement('canvas'),{width:PW,height:PH}).getContext('2d');x.setTransform(K,0,0,-K,PW/2,PH/2);x.lineCap=x.lineJoin='round';return x};
   let open='',mode='fill',rub=false,tint=/^#[0-9a-f]{6}$/i.test(st.tints?.[id]||'')?st.tints[id]:null,first=tint,painted=false,paint=null,tex=null,acts=[],under=null,saveP=0,foot=0,edge=0,top=0,view=0,shown=false;
-  const glossy=()=>(st.sheen?.[id]||o.def||'matte')==='gloss',drawing=()=>open==='color'&&mode==='paint',brush=()=>st.brush||'#ff5fa8';let shine=glossy()?1:0;
+  const glossy=()=>(st.sheen?.[id]||o.def||'matte')==='gloss',drawing=()=>!!o.where&&open==='color'&&mode==='paint',brush=()=>st.brush||'#ff5fa8';let shine=glossy()?1:0;
   function ready(){if(paint)return;paint=sheetOf();tex=new T.CanvasTexture(paint.canvas);tex.colorSpace=T.SRGBColorSpace;tex.generateMipmaps=false;tex.minFilter=T.LinearFilter;ink.uPaint.value=tex}
-  const wet=()=>{painted=true;ink.uPaintK.value=1;tex.needsUpdate=true;wake()},wipe=()=>{painted=false;ink.uPaintK.value=0;paint?.clearRect(-S/2,-S/2,S,S)};
+  const wet=()=>{painted=true;ink.uPaintK.value=1;tex.needsUpdate=true;wake()},wipe=()=>{painted=false;ink.uPaintK.value=0;paint?.clearRect(-SX/2,-SY/2,SX,SY)};
   /* a line may be broken off and taken up again somewhere else */
   const inkOn=(x,s)=>{x.globalCompositeOperation=s.c?'source-over':'destination-out';x.fillStyle=x.strokeStyle=s.c||'#000';if(s.path)x.fill(s.path);else{x.lineWidth=s.r*2;x.beginPath();let on=false;for(const a of s.p){if(!a){on=false;continue}if(on)x.lineTo(a[0],a[1]);else{x.moveTo(a[0],a[1]);x.lineTo(a[0]+.001,a[1])}on=true}x.stroke()}x.globalCompositeOperation='source-over'};
-  const flip=x=>{const c=document.createElement('canvas');c.width=c.height=PX;const y=c.getContext('2d');y.setTransform(1,0,0,-1,0,PX);y.drawImage(x.canvas||x,0,0,PX,PX);return c};
+  const flip=x=>{const c=document.createElement('canvas');c.width=PW;c.height=PH;const y=c.getContext('2d');y.setTransform(1,0,0,-1,0,PH);y.drawImage(x.canvas||x,0,0,PW,PH);return c};
   /* everything done is kept as a list, so it can be undone */
-  function redo(){let c=first;wipe();if(under){ready();paint.drawImage(under,-S/2,-S/2,S,S);wet()}for(const a of acts)if(a.fill!==undefined){c=a.fill;wipe()}else{ready();inkOn(paint,a);wet()}if(c!==tint){tint=c;o.color(c)}wake()}
-  function act(a){acts.push(a);if(acts.length>60){const b=acts.shift();if(b.fill!==undefined){first=b.fill;under=null}else{const x=sheetOf();if(under)x.drawImage(under,-S/2,-S/2,S,S);inkOn(x,b);under=flip(x)}}}
+  function redo(){let c=first;wipe();if(under){ready();paint.drawImage(under,-SX/2,-SY/2,SX,SY);wet()}for(const a of acts)if(a.fill!==undefined){c=a.fill;wipe()}else{ready();inkOn(paint,a);wet()}if(c!==tint){tint=c;o.color(c)}wake()}
+  function act(a){acts.push(a);if(acts.length>60){const b=acts.shift();if(b.fill!==undefined){first=b.fill;under=null}else{const x=sheetOf();if(under)x.drawImage(under,-SX/2,-SY/2,SX,SY);inkOn(x,b);under=flip(x)}}}
   function keep(){st.tints={...st.tints,[id]:tint||undefined};save();if(!o.where)return;clearTimeout(saveP);saveP=setTimeout(flush,700)}
   function flush(){if(!saveP)return;clearTimeout(saveP);saveP=0;try{localStorage.removeItem(slot)}catch{}if(!painted)return;
-    for(const n of[PX,PX/2])try{const c=document.createElement('canvas');c.width=c.height=n;c.getContext('2d').drawImage(paint.canvas,0,0,n,n);localStorage.setItem(slot,c.toDataURL());return}catch{}}
+    for(const n of[1,.5])try{const c=document.createElement('canvas');c.width=PW*n;c.height=PH*n;c.getContext('2d').drawImage(paint.canvas,0,0,PW*n,PH*n);localStorage.setItem(slot,c.toDataURL());return}catch{}}
   addEventListener('pagehide',flush);
   function fill(c,live){const l=acts[acts.length-1];if(live&&l?.live)l.fill=c;else act({fill:c,live});redo();keep();menu()}
   function menu(){if(toy&&toy!==self)return;menuBar(open,o);o.picture?.();$('t-color').querySelector('i').style.background=tint||o.show;menuInks(mode,rub,mode==='paint'?rub?'':brush():tint,tint,acts.length);menuFinish(glossy());
@@ -779,7 +793,7 @@ function outfit(id,self,o){
   ui['t-shape']=()=>go('shape');ui['t-color']=()=>go('color');ui['t-finish']=()=>{st.sheen={...st.sheen,[id]:glossy()?'matte':'gloss'};save();tapped();menu();wake()};
   ui['c-rain']=()=>{tapped();mode='fill';if(tint||painted)fill(null);else menu()};ui['c-one']=()=>{tapped();mode='fill';if(!tint)pick(st.solid||'#0a6fe6');else menu()};ui['c-draw']=()=>{tapped();mode='paint';menu()};
   ui.inks=e=>{const b=e.target.closest('button');if(!b)return;tapped();if(b.id==='undo'){if(acts.length){acts.pop();redo();keep();menu()}}else if(b.id==='rub'){mode='paint';rub=true;menu()}else pick(b.dataset.c)};
-  ui.mix=e=>{st.mix=e.target.value;pick(e.target.value,true)};ui.mixed=e=>{if(mode==='paint'&&(brush()!==e.target.value||rub))pick(e.target.value)};if(o.globes)ui.globes=o.globes;if(o.sounds)ui.sounds=o.sounds;
+  ui.mix=e=>{st.mix=e.target.value;pick(e.target.value,true)};ui.mixed=e=>{if(mode==='paint'&&(brush()!==e.target.value||rub))pick(e.target.value)};if(o.globes)ui.globes=o.globes;if(o.sounds)ui.sounds=o.sounds;if(o.pianos)ui.pianos=o.pianos;
   /* one stroke of the brush */
   function line(h,w){const p=h.s.p,l=p[p.length-1];if(!w){if(l)p.push(null);return}const d=l?hypot(w[0]-l[0],w[1]-l[1]):9;if(d<.02)return;ready();const jump=d>(o.gap||.8);if(jump&&l)p.push(null);p.push(w);inkOn(paint,{c:h.s.c,r:h.s.r,p:jump?[w]:[l,w]});wet()}
   function dab(h){let s=h.s;if(!s.p.some(a=>a))return;if(!h.moved){const f=o.spot?.(s.p[0]);if(f)s={c:s.c,path:f};ready();inkOn(paint,s);wet()}act(s);buzz(6);keep();menu()}
@@ -797,7 +811,10 @@ function outfit(id,self,o){
     return busy};
   Object.defineProperties(self,{foot:{get:()=>foot},edge:{get:()=>edge},shift:{get:()=>top},view:{get:()=>view}});
   if(o.finish)o.finish(shine);if(tint)o.color(tint);
-  if(o.where){let u=null;try{u=localStorage.getItem(slot)}catch{}if(u){const m=new Image;m.onload=()=>{if(acts.length)return;under=flip(m);redo();menu()};m.src=u}}
+  if(o.where){let u=null;try{u=localStorage.getItem(slot)}catch{}if(u){const m=new Image;m.onload=()=>{if(acts.length)return;let a=m;
+    /* paint from before the piano came in three sizes was a square, for the partial one */
+    if(o.was&&m.width===m.height){a=document.createElement('canvas');a.width=PW;a.height=PH;const y=a.getContext('2d');y.drawImage(m,PW/2+(o.was[0]-4.5)*K,PH/2-(o.was[1]+4.5)*K,9*K,9*K);y.clearRect(0,PH/2,PW,PH/2)}
+    under=flip(a);redo();menu()};m.src=u}}
   return self}
 
 /* ================= pop-it ================= */
@@ -2974,82 +2991,123 @@ function Keys(){
 /* ================= piano ================= */
 /* a real keyboard plays it from the row A to ', with the black keys on the row above, just where they lie on a piano */
 const PLAYS='KeyA KeyW KeyS KeyE KeyD KeyF KeyT KeyG KeyY KeyH KeyU KeyJ KeyK KeyO KeyL KeyP Semicolon Quote'.split(' '),PLAYED="AWSEDFTGYHUJKOLP;'";
-const NOTES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],REGISTER=['Low','Middle','High'];
+const NOTES=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+/* the half piano has 44 keys, F2 to C6, and the full one all 88, A0 to C8. Each size keeps its own paint, on its own part of the sheet */
+const PIANOS={partial:{n:'Partial',at:[-10,2.7]},half:{n:'Half',lo:41,hi:84,at:[5.5,2.7]},full:{n:'Full',lo:21,hi:108,at:[0,-2.7]}};
 function Piano(){
-  const WW=.5,TOP=.5,group=new T.Group(),TILT=.066,ink=inkwell(),uBox={value:new T.Vector4(0,0,1,1)},uPrint={value:noInk},uPrintK={value:0};
-  const faced=(m,z,key)=>{m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vTop;').replace('#include <begin_vertex>',`#include <begin_vertex>\nvTop=step(${z.toFixed(3)},position.z);`);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTop;')};skinned(m,ink,9,key);printed(m,uBox,uPrint,uPrintK);return m};
-  const ivory=faced(mat({color:'#fffaf0',roughness:.3,clearcoat:.5,clearcoatRoughness:.12}),-.004,'ivory'),ebony=faced(mat({color:'#16141b',roughness:.38,clearcoat:.55,clearcoatRoughness:.14}),.2,'ebony');
-  const wood=skinned(mat({color:'#1a1720',roughness:.4,clearcoat:.4,clearcoatRoughness:.2}),ink,9,'case'),felt=mat({color:'#b3122e',roughness:.95,sheen:1,sheenRoughness:.4,sheenColor:'#ff8a9a'}),brass=mat({color:'#f0bd55',metalness:1,roughness:.2}),gold=mat({color:'#ffd27a',metalness:1,roughness:.28,transparent:true}),dark=mat({color:'#0c0a10',roughness:.9});
-  let form='',made=[],keys=[],pedal=null,sheet=null,sig='',L=3.2,yF=0,yB=0,half=2,pz=0,pv=0,pedalBy=new Set(),latched=false,hints=matchMedia('(pointer:fine)').matches;
-  st.oct=[0,1,2].includes(st.oct)?st.oct:1;
-  const rings=new Map(),low=()=>48+12*st.oct,name=m=>NOTES[m%12]+(m/12-1|0);
+  const WW=.5,BW=.285,TOP=.5,ALL=88,group=new T.Group(),TILT=.066,SHEET=[27.4,10.8],ink=inkwell(),uBox={value:new T.Vector4(0,0,1,1)},uPrint={value:noInk},uPrintK={value:0},uA={value:Array(ALL).fill(0)},uY={value:0};
+  /* all the white keys are one drawing and all the black ones another. Each key leans on the hinge at its back by its own angle */
+  const turn=s=>{Object.assign(s.uniforms,{uA,uY});const lean=(v,o)=>`{float ka=uA[int(aK+.5)],kc=cos(ka),ks=sin(ka);vec2 kq=${v}.yz-${o};${v}.yz=${o}+vec2(kq.x*kc-kq.y*ks,kq.x*ks+kq.y*kc);}`;
+    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nattribute float aK;uniform float uA[${ALL}];uniform float uY;`).replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n'+lean('objectNormal','vec2(0.)')).replace('#include <begin_vertex>','#include <begin_vertex>\n'+lean('transformed',`vec2(uY,${TOP.toFixed(2)})`))};
+  const faced=(m,z,key)=>{m.onBeforeCompile=s=>{turn(s);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vTop;').replace('#include <begin_vertex>',`#include <begin_vertex>\nvTop=step(${z.toFixed(3)},position.z);`);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vTop;')};skinned(m,ink,SHEET,key);printed(m,uBox,uPrint,uPrintK);return m};
+  const ivory=faced(mat({color:'#fffaf0',roughness:.3,clearcoat:.5,clearcoatRoughness:.12}),TOP-.004,'ivory'),ebony=faced(mat({color:'#16141b',roughness:.38,clearcoat:.55,clearcoatRoughness:.14}),TOP+.2,'ebony'),depthM=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking});depthM.onBeforeCompile=turn;
+  const wood=skinned(mat({color:'#1a1720',roughness:.4,clearcoat:.4,clearcoatRoughness:.2}),ink,SHEET,'case'),felt=mat({color:'#b3122e',roughness:.95,sheen:1,sheenRoughness:.4,sheenColor:'#ff8a9a'}),brass=mat({color:'#f0bd55',metalness:1,roughness:.2}),gold=mat({color:'#ffd27a',metalness:1,roughness:.28,transparent:true}),dark=mat({color:'#0c0a10',roughness:.9});
+  if(!PIANOS[st.piano])st.piano='partial';st.oct=[0,1,2].includes(st.oct)?st.oct:1;
+  let kind=st.piano,form='',made=[],keys=[],byS=new Map(),pedal=null,foot3=null,sheet=null,sig='',L=3.2,yF=0,yB=0,half=2,deep=5,lo=0,hi=12,typed=60,pz=0,pv=0,pedalBy=new Set(),latched=false,hints=matchMedia('(pointer:fine)').matches;
+  /* sliding along a piano that is wider than the screen */
+  let pan=0,goal=0,far=0,seen3=9,long=false,homed=true;
+  const part3=()=>kind==='partial',base=()=>part3()?48+12*st.oct:0,first=()=>part3()?0:typed,rings=new Map(),name=m=>NOTES[m%12]+(m/12-1|0),org=()=>PIANOS[kind].at;
+  const isWhite=s=>![1,3,6,8,10].includes(s%12),OFF={1:-.09,3:.09,6:-.12,8:0,10:.12},steps=s=>7*Math.floor(s/12)+[0,0,1,1,2,3,3,4,4,5,5,6][s%12],xW=s=>-half+(steps(s)-steps(lo)+.5)*WW;
   const add=(g,m,p,x=0,y=0,z=0)=>{const o=part(g,m,p,x,y,z);made.push(o);return o};
-  const goldText=(()=>{const c=Object.assign(document.createElement('canvas'),{width:512,height:128}),t=new T.CanvasTexture(c);gold.alphaMap=t;return()=>{const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,128);x.fillStyle='#fff';x.font='600 92px Fredoka,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Fidget',256,68);t.needsUpdate=true}})();
+  /* the name in gold, drawn on a new canvas each time, since an old one would keep the font it began with */
+  const name3=gold.alphaMap=new T.CanvasTexture(document.createElement('canvas')),goldText=()=>{const c=name3.image=Object.assign(document.createElement('canvas'),{width:512,height:128}),x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,512,128);x.fillStyle='#fff';x.font='600 92px Fredoka,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Fidget',256,68);name3.needsUpdate=true};
+  document.fonts?.load('600 92px Fredoka').then(()=>{goldText();if(toy===self)wake()}).catch(()=>{});
+  const merged=(list,m)=>{let n=0;for(const[g]of list)n+=g.attributes.position.count;const P=new Float32Array(n*3),Q=new Float32Array(n*3),K=new Float32Array(n),S=new Float32Array(n*2),[ox,oy]=org();let o=0;
+    for(const[g,k]of list){const p=g.attributes.position.array,l=p.length/3;Q.set(g.attributes.normal.array,o*3);for(let i=0;i<l;i++){const e=o+i;P[e*3]=p[i*3]+k.x;P[e*3+1]=p[i*3+1]+yB;P[e*3+2]=p[i*3+2]+TOP;S[e*2]=P[e*3]+ox;S[e*2+1]=P[e*3+1]+oy;K[e]=k.i}o+=l}
+    const g=new T.BufferGeometry();for(const[a,d,s]of[['position',P,3],['normal',Q,3],['aK',K,1],['aS',S,2]])g.setAttribute(a,new T.BufferAttribute(d,s));const c=add(g,m,group);c.customDepthMaterial=depthM;return c};
   function build(f){
-    form=f;for(const o of made)o.geometry.dispose();group.clear();made=[];keys=[];ring0();
-    const tall=f==='tall',flat=f==='low',n=tall?8:11,BL=(L=tall?3.3:flat?2.35:3.05)*.63,CH=.25,SL=.17,FB=flat?.42:.72,PD=flat?0:.78;half=n*WW/2;
-    const total=FB+L+SL+PD;yF=-total/2+PD+SL;yB=yF+L;
-    const bx=[];let i=0;for(let w=0;w<n;w++){const s=[0,2,4,5,7,9,11][w%7]+12*(w/7|0),x=-half+(w+.5)*WW;keys.push({s,x,w:WW,white:true});const d=[-.09,.09,0,-.12,0,.12,0][w%7];if(![2,6].includes(w%7)&&w<n-1)bx.push({s:s+1,x:x+WW/2+d*WW,w:.285,white:false})}
-    const BW=.285,G=.011,C0=.018;
-    for(const k of keys){const l=-WW/2+G,r=WW/2-G,a=bx.find(b=>b.s===k.s-1),b=bx.find(q=>q.s===k.s+1),y1=-BL-.03,p=[[l,-L],[r,-L]];
-      if(b){const e=b.x-BW/2-C0-k.x;p.push([r,y1],[e,y1],[e,0])}else p.push([r,0]);if(a){const e=a.x+BW/2+C0-k.x;p.push([e,0],[e,y1],[l,y1])}else p.push([l,0]);
-      const o=new T.Group();o.position.set(k.x,yB,TOP);group.add(o);const g=slab(outline(T.Shape,p),.3,.022,6,3);g.translate(0,0,-.3);k.mesh=add(g,ivory,o);k.o=o}
-    for(const k of bx){const o=new T.Group();o.position.set(k.x,yB,TOP);group.add(o);const g=loft(BW,BL,.045,[[0,-.22],[.004,.03],...[0,1,2,3,4].map(q=>{const t=q/4*PI/2;return[.03+.035*(1-cos(t)),.2+.045*sin(t)]})],.008,true,6,3,[.86,.58,.3,.0001]),p=g.attributes.position;
+    form=f;for(const o of made)o.geometry.dispose();group.clear();made=[];keys=[];byS.clear();ring0();
+    const flat=f==='low',tall=f==='tall',small=f==='small',P=PIANOS[kind];lo=P.lo??0;hi=P.hi??(tall||small?12:17);
+    const BL=(L=tall?3.3:small?2.6:flat?2.35:3.05)*.63,CH=.25,SL=.17,FB=flat||small?.42:part3()?.72:.8,PD=flat?0:small?.62:.78;half=(steps(hi)-steps(lo)+1)*WW/2;
+    const total=deep=FB+L+SL+PD;yF=-total/2+PD+SL;yB=yF+L;uY.value=yB;uA.value.fill(0);
+    for(let s=lo;s<=hi;s++){const white=isWhite(s),k={s,i:keys.length,white,x:white?xW(s):xW(s-1)+WW/2+OFF[s%12]*WW,w:white?WW:BW,a:0,v:0,by:new Set()};keys.push(k);byS.set(s,k)}
+    /* a white key is cut away beside each black one, so there are only a few shapes of it */
+    const G=.011,C0=.018,cuts={},ivoryOf=k=>{const a=byS.get(k.s-1),b=byS.get(k.s+1),A=a&&!a.white?a.x-k.x:null,B=b&&!b.white?b.x-k.x:null;return cuts[(A===null?'':A.toFixed(3))+'|'+(B===null?'':B.toFixed(3))]||=(()=>{
+      const l=-WW/2+G,r=WW/2-G,y1=-BL-.03,p=[[l,-L],[r,-L]];if(B!==null){const e=B-BW/2-C0;p.push([r,y1],[e,y1],[e,0])}else p.push([r,0]);if(A!==null){const e=A+BW/2+C0;p.push([e,0],[e,y1],[l,y1])}else p.push([l,0]);
+      const g=slab(outline(T.Shape,p),.3,.022,6,3);g.translate(0,0,-.3);return g})()};
+    const ebonyG=(()=>{const g=loft(BW,BL,.045,[[0,-.22],[.004,.03],...[0,1,2,3,4].map(q=>{const t=q/4*PI/2;return[.03+.035*(1-cos(t)),.2+.045*sin(t)]})],.008,true,6,3,[.86,.58,.3,.0001]),p=g.attributes.position;
       /* the front of a black key slopes back */
-      for(let q=0;q<p.count;q++){const z=p.getZ(q),y=p.getY(q);if(y<-BL/2+.25&&z>.03)p.setY(q,y+(z-.03)*.5*smooth(-BL/2+.25,-BL/2,y))}g.computeBoundingSphere();const c=crease(g,42);c.translate(0,-BL/2,0);k.mesh=add(c,ebony,o);k.o=o;keys.push(k)}
-    keys.sort((a,b)=>a.s-b.s);keys.forEach((k,j)=>{k.i=j;k.a=k.v=0;k.by=new Set()});
+      for(let q=0;q<p.count;q++){const z=p.getZ(q),y=p.getY(q);if(y<-BL/2+.25&&z>.03)p.setY(q,y+(z-.03)*.5*smooth(-BL/2+.25,-BL/2,y))}const c=crease(g,42);c.translate(0,-BL/2,0);return c})();
+    merged(keys.filter(k=>k.white).map(k=>[ivoryOf(k),k]),ivory);merged(keys.filter(k=>!k.white).map(k=>[ebonyG,k]),ebony);
     const wide=half*2+CH*2,B=.05,block=(w,h,z0,z1,r,x,y,m=wood)=>{const o=add(slab(rr(w,h,r),z1-z0,min(B,(z1-z0)/3),12,4),m,group,x,y,z0);return o};
     const solid=[];for(const s of[-1,1]){solid.push(block(CH-.01,L+SL+.05,0,.74,.08,s*(half+CH/2),(yF-SL+yB+.05)/2));add(new T.BoxGeometry(.012,L+SL-.05,.69),dark,group,s*(half+.001),(yF-SL+yB+.05)/2,.345)}
     solid.push(block(half*2-.01,SL-.02,0,.4,.06,0,yF-SL/2-.005));add(new T.BoxGeometry(half*2,L,.04),dark,group,0,(yF+yB)/2,.03);add(slab(rr(half*2,.09,.03),.13,.03,8,3),felt,group,0,yB+.01,TOP-.01);
     const fall=new T.Group();fall.position.set(0,yB+.03,.5);fall.rotation.x=.42;group.add(fall);const fg=slab(rr(wide,FB+.12,.1),.3,.06,12,5);fg.translate(0,(FB+.12)/2,-.1);solid.push(add(fg,wood,fall));
-    const tw=min(1.5,FB*2),tg=new T.PlaneGeometry(tw,tw/4),tm=new T.Mesh(tg,gold);tm.position.set(0,(FB+.12)*.52,.203);tm.receiveShadow=true;fall.add(tm);made.push(tm);goldText();
-    add(slab(rr(wide,FB*.9,.1),.5,.06,12,4),wood,group,0,yB+FB*.55,0);
-    pedal=null;if(PD){pedal=new T.Group();pedal.position.set(0,yF-SL+.05,.16);group.add(pedal);const q=[];for(let j=0;j<=24;j++){const t=PI*(1+j/24);q.push([cos(t)*.21,-.6+sin(t)*.21])}q.push([.15,-.36],[.085,-.12],[.085,0],[-.085,0],[-.085,-.12],[-.15,-.36]);const g=slab(outline(T.Shape,q),.085,.03,8,4),p=g.attributes.position;for(let j=0;j<p.count;j++){const y=p.getY(j);p.setZ(j,p.getZ(j)+.1*smooth(0,-.35,y)-.05*smooth(-.45,-.85,y))}g.computeVertexNormals();add(crease(g,50),brass,pedal)}
-    ground(group,[...keys.map(k=>[k.mesh]),...solid.map(o=>[o])]);for(const o of made)o.frustumCulled=false;
-    self.fit=[wide+.1,total*cos(.3)+.42];self.ao=[wide/2,(FB+L+SL)/2,.1,.6];self.at=[0,PD/2];self.span=max(wide,total)/2+.4;self.brow=flat?64:0;self.shift0=PD;sig='';if(toy===self)fitShadow(self.span)}
-  /* the letters of a real keyboard, for whoever has one */
-  function print(){uPrintK.value=hints?1:0;if(!hints)return;const s=form+document.fonts?.check?.('600 20px Fredoka');if(s===sig)return;sig=s;const K=150,c=Object.assign(document.createElement('canvas'),{width:half*2*K,height:round(L*K)}),x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font=`600 ${.17*K}px Fredoka,system-ui,sans-serif`;
-    for(const k of keys){const y=k.white?L-.3:L*.63-.42;x.globalAlpha=k.white?.6:.9;x.fillText(PLAYED[k.s]||'',(k.x+half)*K,y*K)}sheet?.dispose();sheet=new T.CanvasTexture(c);sheet.anisotropy=8;uPrint.value=sheet;uBox.value.set(-half,yF,half*2,L)}
+    const tw=min(1.5,FB*2),tg=new T.PlaneGeometry(tw,tw/4),tm=new T.Mesh(tg,gold);tm.position.set(0,(FB+.12)*.52,.203);tm.receiveShadow=true;fall.add(tm);made.push(tm);
+    const back=add(slab(rr(wide,FB*.9,.1),.5,.06,12,4),wood,group,0,yB+FB*.55,0);solid.push(back);
+    /* the pedal stays under the player when a long piano slides along */
+    pedal=foot3=null;if(PD){foot3=new T.Group();foot3.position.set(pan,yF-SL+.05,.16);group.add(foot3);pedal=new T.Group();foot3.add(pedal);const q=[];for(let j=0;j<=24;j++){const t=PI*(1+j/24);q.push([cos(t)*.21,-.6+sin(t)*.21])}q.push([.15,-.36],[.085,-.12],[.085,0],[-.085,0],[-.085,-.12],[-.15,-.36]);const g=slab(outline(T.Shape,q),.085,.03,8,4),p=g.attributes.position;for(let j=0;j<p.count;j++){const y=p.getY(j);p.setZ(j,p.getZ(j)+.1*smooth(0,-.35,y)-.05*smooth(-.45,-.85,y))}g.computeVertexNormals();if(small)g.scale(.82,.8,1);add(crease(g,50),brass,pedal)}
+    const px=group.position.x,sc=group.scale.x;group.position.x=0;group.scale.setScalar(1);ground(group,solid.map(o=>[o]));group.position.x=px;group.scale.setScalar(sc);const[ox,oy]=org();for(const o of solid){const a=o.geometry.attributes.aS;for(let i=0;i<a.count;i++)a.setXY(i,a.getX(i)+ox,a.getY(i)+oy)}
+    for(const o of made)o.frustumCulled=false;self.brow=flat?64:0;self.ao=[wide/2,(FB+L+SL)/2,.1,.6];self.wide=wide;self.lift=PD/2;sig=''}
+  /* the letters of a real keyboard, for whoever has one. On a longer piano they move along with the notes it plays */
+  function print(){uPrintK.value=hints?1:0;const[ox,oy]=org(),n=11;uBox.value.set(xW(first())-WW/2+ox,yF+oy,n*WW,L);if(!hints)return;const unit=H/(2*dist*Math.tan(cam.fov*PI/360)),fs=clamp(round(12/unit*50)/50,.17,.28),s=form+fs+document.fonts?.check?.('600 20px Fredoka');if(s===sig)return;sig=s;
+    const K=150,c=Object.assign(document.createElement('canvas'),{width:n*WW*K,height:round(L*K)}),x=c.getContext('2d');x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+    for(let i=0;i<PLAYED.length;i++){const w=isWhite(i),X=w?(steps(i)+.5)*WW:(steps(i-1)+1)*WW+OFF[i%12]*WW,y=w?L-.3:L*.63-.42;x.font=`600 ${(w?fs:min(fs,.22))*K}px Fredoka,system-ui,sans-serif`;x.globalAlpha=w?.6:.9;x.fillText(PLAYED[i],X*K,y*K)}sheet?.dispose();sheet=new T.CanvasTexture(c);sheet.anisotropy=8;uPrint.value=sheet}
 
-  /* playing: a note rings until its key is let go, or until the pedal comes up */
-  const held=()=>pedalBy.size>0||latched,damp=m=>{const l=rings.get(m);if(l){for(const g of l)hush(g,m);rings.delete(m)}};
-  function ring0(){for(const m of[...rings.keys()])damp(m)}
-  const naming=()=>{pianoNow=keys.filter(k=>k.by.size).map(k=>name(low()+k.s)).join('  ');stat()};
-  function press(k,by){if(!k)return;const first=!k.by.size;k.by.add(by);if(!first)return;const m=low()+k.s,l=rings.get(m)||[];for(const g of l)hush(g,m,.05);const g=strike(m,k.x/half*.45);rings.set(m,g?[g]:[]);buzz(8);naming();wake(500)}
-  function release(k,by){if(!k||!k.by.delete(by)||k.by.size)return;if(!held())damp(low()+k.s);if(keys.some(q=>q.by.size))naming();wake(500)}
+  /* how much of the piano fits on the screen, and how far it can slide */
+  function frame3(){const unit=H/(2*dist*Math.tan(cam.fov*PI/360));seen3=roomW/unit;far=long?max(0,self.wide/2+.2-seen3/2):0;if(homed){const g=home3();if(pan===goal)pan=g;goal=g}goal=clamp(goal,-far,far);pan=clamp(pan,-far,far);
+    const span=max(min(self.wide,seen3+1.6),deep)/2+.4;if(abs(span-self.span)>.01){self.span=span;if(toy===self)fitShadow(span)}slide()}
+  function slide(){group.position.x=-pan;self.at=[-pan,self.lift];if(foot3)foot3.position.x=clamp(pan,-half+.4,half-.4);map3()}
+  /* the little map of the whole piano, with a frame around the part on the screen */
+  const strip=$('strip'),mc=strip.querySelector('canvas'),win=strip.querySelector('i');let mw=0;
+  function map3(redraw){if(!long||toy!==self)return;const w=strip.clientWidth-12,h=strip.clientHeight-12;if(w<20)return;const a=clamp((pan-seen3/2+half)/(2*half),0,1),b=clamp((pan+seen3/2+half)/(2*half),0,1);win.style.transform=`translateX(${a*w}px)`;win.style.width=(b-a)*w+'px';
+    const id=kind+w+h;if(!redraw&&mw===id)return;mw=id;const d=min(3,devicePixelRatio||1);if(mc.width!==round(w*d)||mc.height!==round(h*d)){mc.width=round(w*d);mc.height=round(h*d)}const x=mc.getContext('2d'),u=mc.width/(2*half),Y=mc.height;x.fillStyle='#8d8494';x.fillRect(0,0,mc.width,Y);
+    for(const q of[true,false])for(const k of keys)if(k.white===q){const l=(k.x-k.w/2+half)*u;x.fillStyle=k.by.size?'#ff8a1f':q?'#fffaf0':'#1a1720';q?x.fillRect(l+.5,0,k.w*u-1,Y):x.fillRect(l,0,k.w*u,Y*.6)}}
+  let grab=null;const along=e=>(e.clientX-strip.getBoundingClientRect().left-6)/(strip.clientWidth-12)*2*half-half;
+  strip.onpointerdown=e=>{if(toy!==self)return;try{strip.setPointerCapture(e.pointerId)}catch{}const x=along(e);homed=false;grab=abs(x-pan)<seen3/2?x-pan:0;goal=clamp(x-grab,-far,far);wake(400);e.preventDefault()};
+  strip.onpointermove=e=>{if(grab===null)return;pan=goal=clamp(along(e)-grab,-far,far);slide();wake()};
+  for(const t of['pointerup','pointercancel','lostpointercapture'])strip.addEventListener(t,()=>{grab=null});
+
+  /* playing: a note rings until its key is let go, or until the pedal comes up. The highest strings have no felts, so they always ring */
+  const held=()=>pedalBy.size>0||latched,damp=m=>{const l=rings.get(m);if(l&&m<90){for(const g of l)hush(g,m);rings.delete(m)}};
+  function ring0(){for(const[m,l]of rings)for(const g of l)hush(g,m);rings.clear()}
+  const naming=()=>{pianoNow=keys.filter(k=>k.by.size).map(k=>name(base()+k.s)).join('  ');stat()};
+  function press(k,by){if(!k)return;const one=!k.by.size;k.by.add(by);if(!one)return;const m=base()+k.s,l=rings.get(m)||[];for(const g of l)hush(g,m,.05);const g=strike(m,clamp(part3()?k.x/half*.45:k.x/max(half,1)*.6,-.6,.6));rings.set(m,g?[g]:[]);buzz(8);naming();map3(true);wake(500)}
+  function release(k,by){if(!k||!k.by.delete(by)||k.by.size)return;if(!held())damp(base()+k.s);if(keys.some(q=>q.by.size))naming();map3(true);wake(500)}
   function foot(on,by){const was=held();on?pedalBy.add(by):pedalBy.delete(by);step2(was)}
-  function step2(was){if(was===held())return;thud(held());buzz(10);if(!held())for(const m of[...rings.keys()])if(!keys.some(k=>k.by.size&&low()+k.s===m))damp(m);wake(500)}
+  function step2(was){if(was===held())return;thud(held());buzz(10);if(!held())for(const m of[...rings.keys()])if(!keys.some(k=>k.by.size&&base()+k.s===m))damp(m);wake(500)}
   const freeAll=by=>{for(const k of keys)for(const b of[...k.by])if(!by||by==='real'&&b[0]==='r')release(k,b);for(const b of[...pedalBy])if(!by||b[0]==='r')foot(false,b)};
-  function shift(d){const o=clamp(st.oct+d,0,2);if(o===st.oct)return;freeAll();latched=false;ring0();st.oct=o;opts.shape=REGISTER[o];save();tapped();pianoNow=`${name(low())} to ${name(low()+keys.at(-1).s)}`;self.menu()}
-  const near=p=>{const u=at(p.x,p.y,TOP+.23);for(const k of keys)if(!k.white&&abs(u.x-k.x)<k.w/2+.012&&u.y>yB-L*.63-.03&&u.y<yB+.1)return k;const h=at(p.x,p.y,TOP);if(h.y<yF-.12||h.y>yB+.12||abs(h.x)>half+.05)return null;let b=null,d=9;for(const k of keys)if(k.white&&abs(h.x-k.x)<d){d=abs(h.x-k.x);b=k}return b};
-  const onPedal=p=>{if(!pedal)return false;const h=at(p.x,p.y,.25);return abs(h.x)<.42&&h.y<yF-.19&&h.y>yF-1.25};
+  const range=()=>pianoNow=part3()?`${name(base())} to ${name(base()+hi)}`:`${name(max(lo,typed))} to ${name(min(hi,typed+17))}`;
+  /* the octave: a partial piano is tuned higher or lower, and on the others the letters move along the keys */
+  function shift(d){if(part3()){const o=clamp(st.oct+d,0,2);if(o===st.oct)return;freeAll();latched=false;ring0();st.oct=o;save()}else{const t=clamp(typed+12*d,kind==='half'?36:12,kind==='half'?72:96);if(t===typed)return;freeAll('real');typed=t;homed=true;goal=home3();print()}tapped();range();self.menu();wake(600)}
+  /* the octave the letters are on, from the left edge of the screen. It stays put there until the piano is slid along */
+  const home3=()=>part3()?0:clamp(xW(typed)+min(2.5,seen3/2-.35),-far,far);
+  function choose(p){if(p===kind)return;freeAll();latched=false;pedalBy.clear();ring0();st.piano=kind=p;typed=60;save();homed=true;pan=goal=0;build(shape3());intro=calm.matches?1:.86;iv=0;fit3();warm3();tapped();pianoNow='';self.menu();wake(700)}
+  const near=p=>{const u=at(p.x,p.y,TOP+.23);u.x+=pan;for(const k of keys)if(!k.white&&abs(u.x-k.x)<k.w/2+.012&&u.y>yB-L*.63-.03&&u.y<yB+.1)return k;const h=at(p.x,p.y,TOP);h.x+=pan;if(h.y<yF-.12||h.y>yB+.12||abs(h.x)>half+.05)return null;let b=null,d=9;for(const k of keys)if(k.white&&abs(h.x-k.x)<d){d=abs(h.x-k.x);b=k}return b};
+  const onPedal=p=>{if(!pedal)return false;const h=at(p.x,p.y,.25);return abs(h.x+pan-foot3.position.x)<.42&&h.y<yF-.19&&h.y>yF-1.25};
+  const shape3=()=>H<500&&W>H?'low':W/H<1.12?part3()||H>=640?'tall':'small':'wide';
+  /* keys stay wide enough to hit: a finger needs more room than a mouse. What does not fit is reached by sliding */
+  function fit3(){frameUp();const room3=(roomW-24)/(fine.matches?17:42)*WW,all=self.wide*(part3()?1:1.04)+.1;long=!part3()&&all>room3;self.fit=[long?max(room3,3.4):all,deep*cos(.3)+.42];self.low=long?46:0;document.body.classList.toggle('long',long);frameUp();mw=0;frame3();print()}
   const ptr=new Map();
-  const self={group,fit:[4.6,5],z:.25,pitch:.3,bg:['#ff9f38','#3d2003'],ao:[2,2,.1,.6],span:3,
-    down(p){if(onPedal(p)){ptr.set(p.id,{foot:p.t});const was=held();if(latched){latched=false;ptr.get(p.id).off=true;step2(was)}else foot(true,'p'+p.id);return}const k=near(p);ptr.set(p.id,{k});press(k,'p'+p.id)},
-    move(p){const c=ptr.get(p.id);if(!c||c.foot!==undefined)return;const k=near(p);if(k===c.k||!k)return;release(c.k,'p'+p.id);c.k=k;press(k,'p'+p.id)},
+  const self={group,fit:[4.6,5],z:.25,pitch:.3,bg:['#ff9f38','#3d2003'],ao:[2,2,.1,.6],span:3,wide:5,
+    down(p){if(onPedal(p)){ptr.set(p.id,{foot:p.t});const was=held();if(latched){latched=false;ptr.get(p.id).off=true;step2(was)}else foot(true,'p'+p.id);return}const k=near(p);
+      /* the wood above the keys is a handle for sliding a long piano along */
+      if(!k&&far>0){const h=at(p.x,p.y,TOP);if(h.y>yB){homed=false;ptr.set(p.id,{slide:h.x+pan});return}}ptr.set(p.id,{k});press(k,'p'+p.id)},
+    move(p){const c=ptr.get(p.id);if(!c||c.foot!==undefined)return;if(c.slide!==undefined){pan=goal=clamp(c.slide-at(p.x,p.y,TOP).x,-far,far);slide();return}const k=near(p);if(k===c.k||!k)return;release(c.k,'p'+p.id);c.k=k;press(k,'p'+p.id)},
     /* a tap on the pedal leaves it down, and a longer press is let go with the finger */
-    up(p){const c=ptr.get(p.id);if(!c)return;ptr.delete(p.id);if(c.foot===undefined){release(c.k,'p'+p.id);return}if(c.off)return;if(p.t-c.foot<260)latched=true;foot(false,'p'+p.id)},
-    leave(){ptr.clear();latched=false;freeAll();ring0()},
-    real(code,dn){const i=PLAYS.indexOf(code),k=keys.find(q=>q.s===i),turn={KeyZ:-1,ArrowLeft:-1,KeyX:1,ArrowRight:1}[code];if(!k&&!turn&&code!=='Space')return false;if(dn===undefined)return true;
-      if(dn&&!hints){hints=true;print()}if(turn){if(dn)shift(turn)}else if(k)dn?press(k,'r'+code):release(k,'r'+code);else{if(dn)latched=false;foot(dn,'r'+code)}return true},
+    up(p){const c=ptr.get(p.id);if(!c)return;ptr.delete(p.id);if(c.slide!==undefined)return;if(c.foot===undefined){release(c.k,'p'+p.id);return}if(c.off)return;if(p.t-c.foot<260)latched=true;foot(false,'p'+p.id)},
+    leave(){ptr.clear();grab=null;latched=false;freeAll();ring0()},
+    real(code,dn){const i=PLAYS.indexOf(code),k=i<0?null:byS.get(first()+i),turn={KeyZ:-1,ArrowLeft:-1,KeyX:1,ArrowRight:1}[code];if(i<0&&!turn&&code!=='Space')return false;if(dn===undefined)return true;
+      if(dn&&!hints){hints=true;print()}if(turn){if(dn)shift(turn)}else if(i>=0){if(dn){press(k,'r'+code);if(k&&abs(k.x-goal)>seen3/2-k.w/2){homed=false;goal=clamp(k.x,-far,far)}}else for(const q of keys)release(q,'r'+code)}else{if(dn)latched=false;foot(dn,'r'+code)}return true},
     freeAll,
-    anchor:()=>[0,(yF+yB)/2,TOP,half],
-    resize(){const f=H<500&&W>H?'low':W/H<1.12?'tall':'wide';if(f!==form){for(const k of keys)k.by.clear();build(f)}frameUp();print()},
+    anchor:()=>[0,(yF+yB)/2,TOP,min(half,seen3/2)],
+    resize(){const f=shape3();if(f!==form){for(const k of keys)k.by.clear();build(f)}fit3()},
     step(dt){let e=0;const n=max(2,Math.ceil(dt*240)),h=dt/n;
-      for(const k of keys){const to=k.by.size?TILT*(k.white?1:.8):0,a=to?5200:2600,b=to?130:92;for(let i=0;i<n;i++){k.v+=((to-k.a)*a-k.v*b)*h;k.a+=k.v*h}k.o.rotation.x=k.a;e+=abs(k.v)+(abs(k.a-to)>.0006?.02:0)}
+      for(const k of keys){const to=k.by.size?TILT*(k.white?1:.8):0;if(!to&&!k.a&&!k.v)continue;const a=to?5200:2600,b=to?130:92;for(let i=0;i<n;i++){k.v+=((to-k.a)*a-k.v*b)*h;k.a+=k.v*h}if(!to&&abs(k.a)<2e-4&&abs(k.v)<2e-3)k.a=k.v=0;uA.value[k.i]=k.a;e+=abs(k.v)+(abs(k.a-to)>.0006?.02:0)}
       if(pedal){const to=held()?.17:0;for(let i=0;i<n;i++){pv+=((to-pz)*1900-pv*70)*h;pz+=pv*h}pedal.rotation.x=pz;e+=abs(pv)+(abs(pz-to)>.001?.02:0)}
-      return e>.004||ptr.size>0}};
-  build(innerHeight<500&&innerWidth>innerHeight?'low':innerWidth/innerHeight<1.12?'tall':'wide');
-  const tint=(c,to,k)=>C(c).lerp(C(to),k);
-  const opts={ink,span:9,brush:.12,def:'gloss',show:'#1a1720',hint:'Draw, or tap a key to fill it',shape:REGISTER[st.oct],over:true,title:()=>'',settle(){print()},
-    picture(){const b=$('t-shape');b.dataset.s='';b.querySelector('span').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500l11-2.500v13.200a3.300 3.300 0 1 1-2.300-3.100V6.600L11.300 8v9.700A3.300 3.300 0 1 1 9 14.600z"/></svg>';b.querySelector('span').style.background='none';b.setAttribute('aria-label',REGISTER[st.oct]+' notes. Tap to change octave');b.removeAttribute('aria-expanded');b.removeAttribute('aria-controls')},
-    where(p){const a=at(p.x,p.y,TOP);return abs(a.x)<half+.27&&a.y>yF-.2&&a.y<yB+.75?[a.x,a.y]:null},
-    spot([x,y]){for(const q of[false,true])for(const k of keys)if(k.white===q&&abs(x-k.x)<k.w/2&&y<yB&&y>(q?yF:yB-L*.63)){const p=new Path2D();p.rect(k.x-k.w/2,q?yF-.02:yB-L*.63,k.w,q?L+.02:L*.63);return p}return null},
+      if(pan!==goal){pan=calm.matches||abs(goal-pan)<.002?goal:pan+(goal-pan)*(1-exp(-dt*13));slide();e+=.1}
+      return e>.004||ptr.size>0||grab!==null}};
+  goldText();build(shape3());
+  const tint=(c,to,k)=>C(c).lerp(C(to),k),sizes=$('pianos');
+  outfit('piano',self,{ink,sheet:SHEET,res:100,was:PIANOS.partial.at,brush:.12,def:'gloss',show:'#1a1720',hint:'Draw, or tap a key to fill it',shape:'Size',over:true,extra:()=>long&&!roomSide?50:0,title:()=>`${PIANOS[kind].n} piano, ${keys.length} keys`,settle(){frame3();print()},
+    picture(){const t=$('t-shape'),s=t.querySelector('span');t.dataset.s='';s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 4h15A2.500 2.500 0 0 1 22 6.500v11a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500v-11A2.500 2.500 0 0 1 4.500 4zM4 6.500v11a.5.5 0 0 0 .5.5H8v-4.500H6.500V6H4.500a.5.5 0 0 0-.5.500zM9.500 18h5v-4.500H13V6h-2v7.500H9.500zM16 18h3.500a.5.5 0 0 0 .5-.500v-11a.5.5 0 0 0-.5-.500h-2v7.500H16z"/></svg>';s.style.background='none';s.style.borderRadius='0';
+      for(const b of sizes.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.p?b.dataset.p===kind:+b.dataset.o===st.oct);$('octaves').hidden=!part3();sizes.querySelector('[data-p=partial] small').textContent=(['tall','small'].includes(shape3())?13:18)+' keys'},
+    pianos(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.p)choose(b.dataset.p);else shift(+b.dataset.o-st.oct)},
+    where(p){const a=at(p.x,p.y,TOP);a.x+=pan;const[ox,oy]=org();return abs(a.x)<half+.27&&a.y>yF-.2&&a.y<yB+.75?[a.x+ox,a.y+oy]:null},
+    off:p=>onPedal(p),
+    spot([X,Y]){const[ox,oy]=org(),x=X-ox,y=Y-oy;for(const q of[false,true])for(const k of keys)if(k.white===q&&abs(x-k.x)<k.w/2&&y<yB&&y>(q?yF:yB-L*.63)){const p=new Path2D();p.rect(k.x-k.w/2+ox,(q?yF-.02:yB-L*.63)+oy,k.w,q?L+.02:L*.63);return p}return null},
     color(c){wood.color.set(c||'#1a1720');felt.color.copy(c?tint(c,'#000',.35):C('#b3122e'))},
-    finish:polisher([[wood,{roughness:[.62,.12],clearcoat:[.05,1],clearcoatRoughness:[.4,.03]}],[ivory,{roughness:[.5,.24],clearcoat:[.1,.8],clearcoatRoughness:[.3,.05]}],[ebony,{roughness:[.6,.2],clearcoat:[.1,.9],clearcoatRoughness:[.3,.05]}],[brass,{roughness:[.38,.14]}]])};
-  outfit('piano',self,opts);
-  /* the first tab goes round the octaves instead of opening a list */
-  self.ui['t-shape']=()=>{if(st.oct===2){st.oct=1;opts.shape='Middle';shift(-1)}else shift(1)};
+    finish:polisher([[wood,{roughness:[.62,.12],clearcoat:[.05,1],clearcoatRoughness:[.4,.03]}],[ivory,{roughness:[.5,.24],clearcoat:[.1,.8],clearcoatRoughness:[.3,.05]}],[ebony,{roughness:[.6,.2],clearcoat:[.1,.9],clearcoatRoughness:[.3,.05]}],[brass,{roughness:[.38,.14]}]])});
   return self;
 }
 
@@ -3143,10 +3201,13 @@ document.fonts?.ready.then(()=>size());
 const draw=()=>{wu.uBall.value.w=0;if(toy.render)toy.render();else gl.render(scene,cam)};
 const jobs=[...Object.keys(SHAPES).map(k=>()=>{shapeOf(k,false)}),()=>{shapeOf('fidget')},...Object.keys(bank).map(k=>()=>sound(k))];
 /* the keys and the piano strings have many sounds, so those come last, unless their toy is already out */
-const later={keys:Object.keys(VOICE).flatMap(id=>[()=>takeOf(id),()=>takeOf(id,true),()=>takeOf(id)]),piano:Array.from({length:15},(_,i)=>()=>stringOf(48+i*3))};
+const later={keys:Object.keys(VOICE).flatMap(id=>[()=>takeOf(id),()=>takeOf(id,true),()=>takeOf(id)]),piano:[]};
+/* the notes of the piano that is out, from the middle outwards, each made a little at a time */
+function warm3(){const[a,b]=st.piano==='full'?[21,108]:st.piano==='half'?[42,84]:[48,90],l=[];for(let m=a;m<=b;m+=3)l.push(m);later.piano=l.sort((x,y)=>abs(x-62)-abs(y-62)).filter(m=>!strings[m]).map(m=>async()=>{while(!readyOne(m))await new Promise(r=>setTimeout(r,down.size?120:12))});warm()}
 for(const t of ORDER)if(t!==st.toy)jobs.push(()=>{get(t)},()=>{if(toy===toys[t])return;gl.setRenderTarget(toys[t].target||null);const p=gl.compileAsync(toys[t].group,cam,scene);gl.setRenderTarget(null);return p},
   ()=>{const a=toy,y=toys[t];if(a===y)return;makeEnv(y.bounce||y.bg[isNight()?1:0]);a.group.visible=false;y.group.visible=true;toy=y;size();draw();toy=a;y.group.visible=false;a.group.visible=true;size();draw()});
-(async()=>{for(;;){const j=(later[st.toy]?.length?later[st.toy]:jobs.length?jobs:later.keys.length?later.keys:later.piano).shift();if(!j)break;do await new Promise(r=>setTimeout(r,60));while(down.size||(raf&&performance.now()<awake+4000));try{await j()}catch(e){console.warn(e)}}})();
+let warming=false;async function warm(){if(warming)return;warming=true;for(;;){const j=(later[st.toy]?.length?later[st.toy]:jobs.length?jobs:later.keys.length?later.keys:later.piano).shift();if(!j)break;do await new Promise(r=>setTimeout(r,60));while(down.size||(raf&&performance.now()<awake+4000));try{await j()}catch(e){console.warn(e)}}warming=false}
+warm3();
 }
 }
 </script>
