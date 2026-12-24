@@ -1870,7 +1870,7 @@ function Globe(){
   $('motion').onclick=()=>ask();if(typeof DeviceMotionEvent!=='undefined')addEventListener('devicemotion',felt);
   if(asks&&matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(!sensed)askOn(true)},apple?0:1200);
 
-  const count=()=>{st.shakes++;globeNow='';stat();save()};
+  const count=()=>{st.shakes++;globeNow='';stat();save();played()};
   const q0=new T.Quaternion(),q1=new T.Quaternion(),qd=new T.Quaternion(),eu=new T.Euler(0,0,0,'YXZ'),W0=V(),W1=V(),dW=V(),E=V(0,0,-1),c0=[0,HC],v0=[0,0],av=[0,0];let fresh=true,quiet=0;
   const self={group,fit:[3.5,4.25],get foot(){return document.body.classList.contains('ask')?58:0},z:1.72,pitch:1.16,bg:['#1c9a92','#06302f'],bounce:'#b9c4b4',ao:[1.16,1.16,1.16,.55],at:[0,0],span:4.5,mid:[.6,-.9],
     down(p){if(hold||script)return;if(asks&&st.motion&&!sensed)ask(true);const[x,z]=wall(p.x,p.y),dx=x-S.x,dz=z-S.z,c=cos(S.th),s=sin(S.th),lx=dx*c-dz*s,lz=dx*s+dz*c,ball=hypot(lx,lz-HC);
@@ -1949,8 +1949,9 @@ function frame(now){
 
 /* ---------- touch and keyboard ---------- */
 const P=e=>({id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp});
+const played=()=>window.tally?.(st.toy,NAMES[st.toy]); // tells the visitor counter, if there is one, which toy is in use
 const lean=p=>{if(calm.matches)return;sway.tx=(p.x/W-.5)*.11;sway.ty=(p.y/H-.5)*-.07};
-canvas.addEventListener('pointerdown',e=>{if(e.button>0)return;try{canvas.setPointerCapture(e.pointerId)}catch{}down.add(e.pointerId);const p=P(e);toy.down(p);lean(p);wake()});
+canvas.addEventListener('pointerdown',e=>{if(e.button>0)return;try{canvas.setPointerCapture(e.pointerId)}catch{}down.add(e.pointerId);const p=P(e);toy.down(p);lean(p);wake();played()});
 canvas.addEventListener('pointermove',e=>{if(!down.has(e.pointerId))return;const many=e.getCoalescedEvents?.()||[];for(const c of many.length?many:[e])toy.move({id:e.pointerId,x:c.clientX,y:c.clientY,t:c.timeStamp});lean(P(e));wake()});
 for(const t of['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(t,e=>{if(!down.delete(e.pointerId))return;toy.up(P(e));if(!down.size)sway.tx=sway.ty=0;wake()});
 let ringEl=null;
@@ -1958,7 +1959,7 @@ function ring(){const[x,y,z,r]=toy.anchor(ringEl),a=pin(x,y,z),b=pin(x+r,y,z),R=
 document.querySelectorAll('.keys').forEach(k=>{
   k.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){ringEl=e.target;ring()}});
   k.addEventListener('focusout',()=>{ringEl=null;$('ring').style.display='none'});
-  k.addEventListener('keydown',e=>toy.key?.(e,e.target));k.addEventListener('keyup',e=>toy.keyup?.(e,e.target));
+  k.addEventListener('keydown',e=>{toy.key?.(e,e.target);if(/^(Enter| |Arrow)/.test(e.key))played()});k.addEventListener('keyup',e=>toy.keyup?.(e,e.target));
 });
 $('a-rocker').onclick=()=>toys.click.toggle();$('again').onclick=()=>toys.choco.again();
 addEventListener('resize',size);
@@ -1974,10 +1975,13 @@ for(const t of ORDER)if(t!==st.toy)jobs.push(()=>{get(t)},()=>{if(toy===toys[t])
 }
 </script>
 <script>
-/* Visitor counter (GoatCounter, no cookies). Runs on the public page only, after the toys. */
+/* Visitor counter (GoatCounter, no cookies). Runs on the public page only, after the toys. Counts the visit, then each toy once when it is first played with. */
 if(location.hostname==='twichy1983.github.io'){
 window.goatcounter={path:'/pocket-fidget-toys/'};
-const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://fidgettoys.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';document.body.append(s);
+const s=document.createElement('script');s.async=true;s.dataset.goatcounter='https://fidgettoys.goatcounter.com/count';s.src='https://gc.zgo.at/count.js';const called={goo:'jelly',choco:'chocolate'},done={},early=[];
+window.tally=(id,title)=>{if(done[id])return;done[id]=1;const hit=()=>goatcounter.count({event:true,path:'toy-'+(called[id]||id),title});goatcounter.count?hit():early.push(hit)};
+s.onload=()=>{for(const hit of early.splice(0))hit()};
+document.body.append(s);
 }
 </script>
 </body>
