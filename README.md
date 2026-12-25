@@ -11,14 +11,24 @@ Ten 3D fidget toys for your phone, in one web page.
 - **Butter:** a slow-rise foam butter stick. Squeeze it, pinch it or stretch it, and it slowly puffs back up.
 - **Chocolate:** a bar to snap apart by pulling a square. Hold still on a piece to lift it, and stack pieces into a tower. Pick up the knife to chop it (free form, horizontal, vertical or diagonal), the grater for shavings, the potato peeler for long curls, or the kitchen torch to melt it, then sweep up with the brush.
 - **Globe:** a snow globe full of glitter. Pick from 15 scenes: a winter cottage, the four seasons, SAHS, Timber Ridge, a Christmas tree, a haunted house, a castle, a city, the sea, a moon rocket, a birthday cake and candy land. The glass can be tinted. Drag it to shake it, or lift it by the base to turn it over. On phones that allow it, shaking the phone works too.
-- **Glitter:** the whole screen is loose glitter, edge to edge. Push it around with your fingers or flick it into the air. Tilt the phone and it slides down and piles up on the low side; shake the phone to spread it out again. Mini tools move it too: a leaf blower, a rake, a push broom, a shovel and a bulldozer. The glitter and the background underneath can each be any color.
+- **Glitter:** the whole screen is loose glitter, edge to edge. Push it around with your fingers or flick it into the air. Tilt the phone and it slides down and piles up on the low side; shake the phone to spread it out again. Tilt and vibration each have their own on and off button. Mini tools move it too: a leaf blower, a rake, a push broom, a shovel and a bulldozer. The glitter and the background underneath can each be any color.
 - **Keys:** a computer keyboard where all 68 keys sound different: snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more. Tap Sound to put one sound on every key instead. On a computer, type on your real keyboard and the same keys move on the toy.
 - **Piano:** a piano in three sizes, chosen with the Size button: partial (three octaves, one at a time), half (44 keys) and full (all 88 keys), with a sustain pedal. When a piano is wider than the screen, slide the strip of small keys to move along it. Tap or slide across the keys, or play it from a real keyboard: A to ' are the white keys, the row above has the black keys, Space is the pedal, and Z and X change the octave.
 
 The spinner, switches, jelly, butter, chocolate, keyboard and piano can be recolored or painted too, and switched between matte and gloss. Your choices are remembered on your device.
 
+The gear at the top right opens a menu:
+
+- **Sound:** on or off.
+- **Share link:** send the app through Messages, Messenger or any other app on your phone.
+- **QR code:** a code a friend can scan to open the toys.
+- **Analytics:** time played overall, by day and for each toy, plus records like the most clicks in a minute, top spinner speed and longest jelly stretch. It is kept on your device only.
+- **Add to home screen:** puts a fidget spinner icon on your phone that opens the app like any other.
+
+The small arrow on the toolbar hides all the bars and tools for more room, and the tab at the edge of the screen brings them back. Whatever tool you were holding stays in use.
+
 Turn your sound on. Some phones vibrate too.
 
 ## Run it yourself
 
-Everything is in `index.html`, with nothing to install or build. Open it in a browser. It needs the internet to load [three.js](https://threejs.org) and the Fredoka font.
+The app is all in `index.html`, with nothing to install or build. Open it in a browser. The manifest and icon files are only for the home screen shortcut. It needs the internet to load [three.js](https://threejs.org) and the Fredoka font.

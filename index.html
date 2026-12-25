@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pocket fidget toys</title>
-<meta name="claude:search" content="A one-screen fidget toy app for a phone, with ten realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face that stretches to every edge of the screen and swaps with the app's very first flat cartoon jelly, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land) and tinted glass, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color over a background of any color, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, and a piano in three sizes, with 13, 44 or all 88 keys, a sustain pedal and a strip for sliding along it. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Fidget toys">
+<meta name="claude:search" content="A one-screen fidget toy app for a phone, with ten realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face that stretches to every edge of the screen and swaps with the app's very first flat cartoon jelly, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land) and tinted glass, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color over a background of any color, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, and a piano in three sizes, with 13, 44 or all 88 keys, a sustain pedal and a strip for sliding along it. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. A gear menu holds sound, a share link, a QR code, an analytics page with play time and records for every toy, and a home screen shortcut. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#2a2530);--on:light-dark(#fff,#1d1a26);
@@ -22,18 +26,55 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 header{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 4px max(18px,env(safe-area-inset-left,0px));pointer-events:none}
 h1{font-size:30px;font-weight:600;line-height:1.05;margin:0}
 #stat{margin:3px 0 0;min-height:21px;font-variant-numeric:tabular-nums}
-#sound{width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;transition:transform .15s}
-#sound:active,#again:active{transform:scale(.92)}
+#gear{width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;transition:transform .15s}
+#gear:active,#again:active{transform:scale(.92)}
 #again{display:none;height:48px;padding:0 16px;margin-left:auto;margin-right:10px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;white-space:nowrap;transition:transform .15s}
 body[data-toy=choco].used #again{display:block}
-#sound svg{width:26px;height:26px;display:block;margin:auto}
-#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
-nav{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 28px),420px);height:var(--nav);padding:6px;border-radius:28px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
-nav i{position:absolute;left:6px;top:6px;width:calc((100% - 12px)/5);height:calc((100% - 12px)/2);border-radius:22px;background:var(--ink);transform:translate(calc(var(--a,0)*100%),calc(var(--b,0)*100%));transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
+#gear svg{width:28px;height:28px;display:block;margin:auto}
+nav{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 28px),440px);height:var(--nav);padding:6px 36px 6px 6px;border-radius:28px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+nav i{position:absolute;left:6px;top:6px;width:calc((100% - 42px)/5);height:calc((100% - 12px)/2);border-radius:22px;background:var(--ink);transform:translate(calc(var(--a,0)*100%),calc(var(--b,0)*100%));transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
 nav button{position:relative;border-radius:22px;display:grid;place-content:center;justify-items:center;gap:0;font-size:12.500px;line-height:1.2;transition:color .2s}
 nav button[aria-pressed=true]{color:var(--on)}
 nav svg{width:22px;height:22px;fill:currentColor}
-@media(min-width:700px) and (min-height:501px){:root{--nav:70px}nav{width:640px;border-radius:35px;grid-template-columns:repeat(10,minmax(0,1fr))}nav i{width:calc((100% - 12px)/10);height:58px;border-radius:29px;transform:translateX(calc(var(--n,0)*100%))}nav button{border-radius:29px;gap:1px;font-size:13px;line-height:1.3}nav svg{width:26px;height:26px}}
+@media(min-width:700px) and (min-height:501px){:root{--nav:70px}nav{width:672px;border-radius:35px;grid-template-columns:repeat(10,minmax(0,1fr))}nav i{width:calc((100% - 42px)/10);height:58px;border-radius:29px;transform:translateX(calc(var(--n,0)*100%))}nav button{border-radius:29px;gap:1px;font-size:13px;line-height:1.3}nav svg{width:26px;height:26px}}
+/* the menu behind the gear */
+#gear svg.no{display:none;position:absolute;right:-3px;top:-3px;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--ink);color:var(--paper)}#gear{position:relative}#gear.mute svg.no{display:block}
+#more{position:absolute;z-index:5;top:calc(max(14px,env(safe-area-inset-top,0px)) + 56px);right:max(18px,env(safe-area-inset-right,0px));width:240px;padding:6px;border-radius:26px;background:var(--paper);box-shadow:0 2px 6px #0002,0 14px 34px #0004;transform-origin:calc(100% - 24px) 0;animation:drop .16s ease-out}#more[hidden]{display:none}@keyframes drop{from{opacity:0;transform:scale(.92)}}
+#more button{width:100%;height:48px;padding:0 14px;border-radius:20px;display:flex;align-items:center;gap:12px;text-align:left}#more button[hidden]{display:none}#more button:active{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+#more svg,.shut svg,#h-ios svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}#sound[aria-checked=true] .off,#sound[aria-checked=false] .on{display:none}
+#sound b{margin-left:auto;font-weight:500}#sound i{flex:none;width:42px;height:26px;border-radius:13px;background:var(--ink);opacity:.35;position:relative;transition:opacity .15s}#sound i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .18s}#sound[aria-checked=true] i{opacity:1}#sound[aria-checked=true] i:after{transform:translateX(16px)}
+@media(hover:hover){#more button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}}
+/* all the bars can be tucked away together: a small tab at the edge of the screen brings them back. Only the strip that moves the piano along stays */
+#tuck{position:absolute!important;right:3px;top:6px;bottom:6px;width:32px;border-radius:16px!important}#tuck svg,#pull svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+#pull{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:92px;height:calc(28px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-radius:16px 16px 0 0;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;place-content:center;visibility:hidden}#pull:before{content:"";position:absolute;inset:-7px -14px 0}
+body.mini #pull{visibility:visible}body.mini nav{transform:translate(-50%,14px);opacity:0;visibility:hidden}nav{transition:transform .26s cubic-bezier(.4,0,.3,1),visibility .26s,opacity .22s}
+body.mini :is(#tools,#kit,#motion,#cuts,#floorB){visibility:hidden;opacity:0}body.mini :is(#tools,#kit,#motion,#cuts){translate:0 14px}body.mini[data-toy=choco]:not(.wide) :is(#tools,#cuts){translate:0 -14px}body.slide :is(#tools,#kit,#motion,#cuts,#floorB){transition:opacity .22s,visibility .26s,translate .26s cubic-bezier(.4,0,.3,1)}
+body.mini #strip{--nav:calc(min(14px,env(safe-area-inset-bottom,0px)) + 12px);--bar:0px}body.slide #strip{transition:bottom .26s cubic-bezier(.4,0,.3,1)}
+/* tilt and vibration for the glitter */
+#feel{display:none;gap:8px}body[data-toy=glitter]:not(.paint) #feel{display:flex}#feel button{height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;white-space:nowrap;display:flex;align-items:center;gap:8px}#feel button[hidden]{display:none}#feel b{font-weight:500}
+#feel svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}#feel .no{display:none}#feel [aria-pressed=false] .no{display:block}#feel [aria-pressed=false] :is(svg,b){opacity:.6}
+body.level[data-toy=glitter]:not(.paint) #still{display:flex}
+/* screens that open over the toys */
+dialog{--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#221d29);--on:light-dark(#fff,#1d1a26);border:0;padding:0;color:var(--ink);background:var(--paper);overscroll-behavior:contain}dialog::backdrop{background:#0f0c1699}
+dialog p,dialog ul,dialog ol,dialog h2,dialog h3{margin:0;padding:0}dialog h2{font-size:26px;font-weight:600;line-height:1.1}dialog .top{display:flex;align-items:center;justify-content:space-between}
+.shut{width:48px;height:48px;border-radius:50%;display:grid;place-content:center;background:var(--paper);box-shadow:0 2px 6px #0002}
+.full{width:100%;height:100%;max-width:none;max-height:none;overflow-y:auto;--x:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc((100% - 760px)/2))}.full .top{padding:max(14px,env(safe-area-inset-top,0px)) var(--x) 8px}
+#d-stats{user-select:text;-webkit-user-select:text}#d-stats .top{position:sticky;top:0;z-index:1;background:var(--spin)}
+.hero{background:var(--spin);padding:8px var(--x) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px 40px;align-items:end}
+#a-all{font-size:clamp(64px,19vw,104px);font-weight:600;line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}#a-all small{font-size:.38em;margin-left:.12em}#a-since{margin-top:8px;font-size:17px}
+dialog #a-day{margin-bottom:10px}#a-day{font-size:17px;font-variant-numeric:tabular-nums}#a-week{display:grid;grid-template-columns:repeat(7,1fr);margin:0 -4px}#a-week button{height:138px;display:grid;grid-template-rows:1fr 24px;justify-items:center;align-items:end;border-radius:12px;font-size:14px}
+#a-week i{width:24px;border-radius:5px 5px 0 0;background:var(--ink);opacity:.55;transition:opacity .15s}#a-week button[aria-pressed=true] i{opacity:1}#a-week button[aria-pressed=true] span{font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}#a-week span{align-self:center;box-shadow:inset 0 0 #0000}
+#a-week button{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 23px)/100% 1.500px no-repeat;border-radius:0}
+#a-facts{padding:22px var(--x) 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(42%,150px),1fr));gap:16px 20px}#a-facts b{display:block;font-size:30px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+#a-toys{list-style:none;padding:10px var(--x) 0}#a-toys li{display:grid;grid-template-columns:48px 1fr auto;gap:2px 14px;padding:14px 0;align-items:center}
+.badge{grid-row:1/4;align-self:start;width:48px;height:48px;border-radius:50%;display:grid;place-content:center}.badge svg{width:26px;height:26px;fill:currentColor}#a-toys h3{font-size:19px;font-weight:600}#a-toys li>b{font-weight:500;font-variant-numeric:tabular-nums}
+#a-toys li>i{grid-column:2/4;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}#a-toys i i{display:block;height:100%;border-radius:4px;background:var(--ink)}#a-toys p{grid-column:2/4;display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}#a-toys p:not(:empty){margin-top:4px}#a-toys p b{font-weight:600;font-variant-numeric:tabular-nums}
+.fine{padding:14px var(--x) max(28px,env(safe-area-inset-bottom,0px));font-size:15px;opacity:.8}
+#d-qr{background:var(--pop)}#d-qr[open]{display:grid;grid-template-rows:auto 1fr}.scan{display:grid;place-content:center;justify-items:center;gap:18px;padding:0 18px 40px;text-align:center;text-wrap:balance}.scan svg{width:min(80vw,58vh,440px);height:auto;border-radius:24px;display:block}
+.card{width:min(calc(100% - 28px),400px);padding:14px 14px 20px 22px;border-radius:30px}.card>:not(.top){margin-right:8px}.card .shut{box-shadow:none}.card img{display:block;margin:10px 0 14px;border-radius:19px}
+.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.ways a,#h-link a{display:grid;place-content:center;min-height:50px;border-radius:20px;background:var(--ink);color:var(--paper);text-decoration:none}.ways a[hidden]{display:none}
+.copy{display:flex;gap:8px;margin-top:10px}.copy input{flex:1;height:50px;padding:0 14px;border:2px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:18px;background:none;color:inherit;font:inherit;text-overflow:ellipsis}.copy button{padding:0 18px;border-radius:20px;background:var(--ink);color:var(--paper)}#s-said{min-height:21px;margin-top:8px!important}
+.card ol{padding-left:22px;line-height:1.4}.card ol li+li{margin-top:8px}.card .note{list-style:none;margin-left:-22px;font-size:15px;opacity:.8}#h-ios svg{width:20px;height:20px;vertical-align:-4px}#h-link a{margin-top:14px}.card [hidden]{display:none}
 .keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ring{position:absolute;left:0;top:0;border:4px solid var(--ink);border-radius:50%;box-shadow:0 0 0 3px var(--paper);pointer-events:none;display:none}
 #cuts{display:none;position:absolute;left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),420px);height:48px;padding:4px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -77,34 +118,37 @@ body.wide[data-toy=choco] #tools{left:var(--side,50%);top:auto;bottom:var(--low,
 #motion{display:none;position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--nav) + 10px);transform:translateX(-50%);height:48px;padding:0 20px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;white-space:nowrap}
 body[data-toy=globe].tray #motion{visibility:hidden}body[data-toy=globe].ask #motion{display:block;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--nav) + 10px + var(--bar,58px))}
 /* the glitter runs to every edge: the title sits on a card, and everything steps aside while it is being played with */
-body[data-toy=glitter].ask:not(.paint) #motion{display:block;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--nav) + 72px)}
 #kit{display:none;position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--nav) + 8px);transform:translateX(-50%);width:min(calc(100% - 28px),420px);gap:8px;justify-items:center;pointer-events:none}body[data-toy=glitter] #kit{display:grid}
 #kit>*{pointer-events:auto}#hands,#floor{width:100%;padding:4px;border-radius:28px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#floor{grid-template-columns:repeat(7,minmax(0,1fr));padding:6px;border-radius:26px}#floor[hidden]{display:none}
 #hands button{height:48px;border-radius:24px;display:grid;place-content:center;transition:background .15s,color .15s}#hands button[aria-pressed=true]{background:var(--ink);color:var(--on)}#hands canvas{position:static;width:46px;height:46px;filter:drop-shadow(0 1px 1px #0004)}#hands svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #floor>*{height:var(--cell,46px);display:grid;place-content:center;position:relative;border-radius:16px}#floor i,#floorB i{display:block;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.500px #8887}#floor [data-f=""] i,#floorB i{background:var(--glit,conic-gradient(from 200deg,#ffc93c,#ff8a5c,#ff4f9a,#ff3fd2,#a95bff,#4f86ff,#1fd6f0,#ffc93c))}
 #floor #which{grid-column:1/-1;height:44px;margin-bottom:6px;place-content:stretch;grid-template-columns:repeat(2,1fr)}#which button{border-radius:20px;transition:background .15s,color .15s}#which button[aria-pressed=true]{background:var(--ink);color:var(--on)}
 #floor [aria-pressed=true] i,#fmix.on i{box-shadow:inset 0 0 0 1.500px #8887,0 0 0 3px var(--paper),0 0 0 6px var(--ink)}#fmix{cursor:pointer}#fmix i{background:conic-gradient(from 90deg,#e8154f,#ff6a0a,#ffc60a,#12a94c,#0a6fe6,#6a34d8,#e8154f)}#fmix svg{position:absolute;inset:0;margin:auto;width:18px;height:18px;stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 1px #0008)}#fmix input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#fmix:focus-within{outline:3px solid var(--ink);outline-offset:-3px}
-#floorB{display:none;width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;margin-left:auto;flex:none;place-content:center;transition:transform .15s}body[data-toy=glitter] header{gap:10px}#floorB:active{transform:scale(.92)}#sound{flex:none}body[data-toy=glitter] #floorB{display:grid}#floorB i{width:28px;height:28px}
+#floorB{display:none;width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;margin-left:auto;flex:none;place-content:center;transition:transform .15s}body[data-toy=glitter] header{gap:10px}#floorB:active{transform:scale(.92)}#gear{flex:none}body[data-toy=glitter] #floorB{display:grid}#floorB i{width:28px;height:28px}
 #still{display:none;gap:8px}body[data-toy=glitter]:not(.ask,.moves,.paint) #still{display:flex}#still button{height:48px;padding:0 18px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;white-space:nowrap;display:flex;align-items:center;gap:8px}#still svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--r,0deg));transition:transform .2s}
 body[data-toy=glitter] header>div{background:var(--paper);border-radius:24px;padding:9px 18px 8px;margin-left:-4px;box-shadow:0 2px 6px #0002,0 10px 24px #0002}
-header,nav,#motion,#kit{transition:opacity .22s}body.play :is(header,nav,#motion,#kit){opacity:0}body.play :is(header,nav,#motion,#kit,#kit>*,#sound,#floorB){pointer-events:none}
+header,#motion,#kit,#pull{transition:opacity .22s}body.play :is(header,nav,#motion,#kit,#pull){opacity:0}body.play :is(header,nav,#motion,#kit,#kit>*,#gear,#floorB,#pull){pointer-events:none}
 @media(max-width:360px){#sounds button{font-size:12px;padding:3px 5px;gap:5px}#sounds i{width:10px;height:10px}#globes button{font-size:10px;letter-spacing:-.3px}#globes [data-g=ridge]{font-size:9.500px;letter-spacing:-.4px}}
 @media(max-height:700px){#tools,#kit{--cell:42px}#globes{--globe-cell:60px}#globes img{width:40px;height:40px}}
 @media(max-height:620px){:root{--nav:86px}nav svg{width:20px;height:20px}nav button{font-size:12px}}
 @media(max-width:350px){#cuts button{font-size:12px}#tabs button{gap:5px;font-size:15px}body[data-toy=choco] h1{font-size:26px}}
 @media(orientation:landscape) and (max-height:500px){
-#motion{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none}body[data-toy=glitter].ask:not(.paint) #motion{bottom:78px}#kit{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:min(330px,48vw);justify-items:start;--cell:40px}#tools{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:max-content;--cell:40px}#tray{width:min(316px,46vw)}body:not([data-toy=glitter]) #tools{justify-items:start}#tabs{width:316px}#globes{--globe-cell:58px}#globes img{width:38px;height:38px}
+#motion{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none}#kit{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:min(330px,48vw);justify-items:start;--cell:40px}#tools{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:max-content;--cell:40px}#tray{width:min(316px,46vw)}body:not([data-toy=glitter]) #tools{justify-items:start}#tabs{width:316px}#globes{--globe-cell:58px}#globes img{width:38px;height:38px}
 body[data-toy=globe].ask #motion{bottom:calc(14px + var(--bar,58px))}#globes button{font-size:10.500px;letter-spacing:-.2px}#globes [data-g=ridge]{font-size:9.800px;letter-spacing:-.4px}body[data-toy=choco] #tools{transform:translateX(-50%);justify-items:center}
-nav{left:auto;right:max(14px,env(safe-area-inset-right,0px));bottom:auto;top:50%;transform:translateY(-50%);width:124px;height:min(calc(100% - 28px),300px);grid-template:repeat(5,minmax(0,1fr))/repeat(2,minmax(0,1fr));grid-auto-flow:column}
-nav i{width:calc((100% - 12px)/2);height:calc((100% - 12px)/5);transform:translate(calc(var(--b,0)*100%),calc(var(--a,0)*100%))}header{padding-right:calc(142px + max(14px,env(safe-area-inset-right,0px)))}
+nav{left:auto;right:max(14px,env(safe-area-inset-right,0px));bottom:auto;top:50%;transform:translateY(-50%);width:124px;height:min(calc(100% - 28px),330px);padding:6px 6px 36px;grid-template:repeat(5,minmax(0,1fr))/repeat(2,minmax(0,1fr));grid-auto-flow:column}
+nav i{width:calc((100% - 12px)/2);height:calc((100% - 42px)/5);transform:translate(calc(var(--b,0)*100%),calc(var(--a,0)*100%))}header{padding-right:calc(142px + max(14px,env(safe-area-inset-right,0px)))}
 /* the keyboard and the piano need the width, so their bar sits beside the title and its list opens over them */
 body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + max(14px,env(safe-area-inset-right,0px)));bottom:auto;top:14px;justify-items:end;z-index:1}body:is([data-toy=keys],[data-toy=piano]) #tabs{order:-1;width:300px}body:is([data-toy=keys],[data-toy=piano]) #tray{width:300px}#sounds{max-height:calc(100vh - 100px)}
 #strip{left:max(14px,env(safe-area-inset-left,0px));right:calc(152px + max(14px,env(safe-area-inset-right,0px)));bottom:8px;width:auto;height:38px;transform:none}}
+/* sideways, the toolbar is tucked away to the right */
+@media(orientation:landscape) and (max-height:500px){#tuck{left:6px;right:6px;top:auto;bottom:3px;width:auto;height:32px}#tuck svg,#pull svg{transform:rotate(-90deg)}body.mini nav{transform:translate(14px,-50%)}#more{right:calc(142px + max(14px,env(safe-area-inset-right,0px)));max-height:calc(100% - 84px);overflow-y:auto}#more button{height:44px}
+#pull{left:auto;right:0;top:50%;bottom:auto;transform:translateY(-50%);width:calc(28px + env(safe-area-inset-right,0px));height:92px;padding:0 env(safe-area-inset-right,0px) 0 0;border-radius:16px 0 0 16px}#pull:before{inset:-14px 0 -14px -7px}
+body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.mini #more{right:max(18px,env(safe-area-inset-right,0px))}body.mini #strip{right:calc(38px + env(safe-area-inset-right,0px))}}
 /* on a small phone held sideways that bar would cover the line under the title, so it gets shorter */
 @media(orientation:landscape) and (max-height:500px) and (max-width:899px){body[data-toy=goo] #tools:not(.one) #tabs{width:240px}body[data-toy=goo] #tools:not(.one) #tabs button{font-size:13px;gap:4px}body[data-toy=goo] #tools:not(.one) #tabs :is(span,svg,i){width:19px;height:19px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:739px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:228px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:13px;gap:4px}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:19px;height:19px}}
 @media(orientation:landscape) and (max-height:500px) and (max-width:665px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:130px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:0;gap:0}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:24px;height:24px}}
-@media(prefers-reduced-motion:reduce){#old,nav i,#sound,#again,nav button,#shapes button,#globes button,#inks>*,header,nav,#motion,#kit,#still svg,#hands button{transition:none}}
+@media(prefers-reduced-motion:reduce){#more{animation:none}#old,#pull,#sound i,#sound i:after,nav i,#gear,#again,nav button,#shapes button,#globes button,#inks>*,header,nav,#motion,#kit,#tools,#cuts,#strip,#floorB,#still svg,#hands button{transition:none!important}}
 </style>
 </head>
 <body data-toy="pop">
@@ -113,8 +157,31 @@ body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + ma
   <div><h1 id="name">Pop it</h1><p id="stat">Setting out the toys</p></div>
   <button id="again">New bar</button>
   <button id="floorB" aria-label="Colors" aria-expanded="false" aria-controls="floor"><i></i></button>
-  <button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.500 4.500 0 0 1 0 6M18 6a8.500 8.500 0 0 1 0 12"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button id="gear" aria-label="Menu" aria-expanded="false" aria-controls="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" fill-rule="evenodd" d="M10.11 4.95L10.31 2.14L13.69 2.14L13.89 4.95L15.65 5.68L17.77 3.83L20.17 6.23L18.32 8.35L19.05 10.11L21.86 10.31L21.86 13.69L19.05 13.89L18.32 15.65L20.17 17.77L17.77 20.17L15.65 18.32L13.89 19.05L13.69 21.86L10.31 21.86L10.11 19.05L8.35 18.32L6.23 20.17L3.83 17.77L5.68 15.65L4.95 13.89L2.14 13.69L2.14 10.31L4.95 10.11L5.68 8.35L3.83 6.23L6.23 3.83L8.35 5.68zM12 8.700a3.300 3.300 0 1 0 0 6.600a3.300 3.300 0 0 0 0-6.600z"/></svg><svg class="no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M3 9.500v5h3.500L11 18.500v-13L6.500 9.500z"/><path d="M15.500 9.500l5 5M20.500 9.500l-5 5"/></svg></button>
 </header>
+<div id="more" role="group" aria-label="Menu" hidden>
+  <button id="sound" role="switch" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>Sound<b>On</b><i></i></button>
+  <button id="m-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.500L12 3l4.500 4.500M6 11.500v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7"/></svg>Share link</button>
+  <button id="m-qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500M20 14v3M14 20h3M20 20v.01"/></svg>QR code</button>
+  <button id="m-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V10"/></svg>Analytics</button>
+  <button id="m-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v9.500h12V10M12 11.500v5M9.500 14h5"/></svg>Add to home screen</button>
+</div>
+<dialog id="d-stats" class="full" aria-labelledby="a-title"><div class="top"><h2 id="a-title">Analytics</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <section class="hero"><div><p id="a-all"></p><p id="a-since"></p></div><div><p id="a-day" aria-live="polite"></p><div id="a-week" role="group" aria-label="Time played in the last 7 days"></div></div></section>
+  <section id="a-facts"></section>
+  <ul id="a-toys"></ul>
+  <p class="fine">These numbers are kept on this device only.</p></dialog>
+<dialog id="d-qr" class="full" aria-labelledby="q-title"><div class="top"><h2 id="q-title">Scan to play</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="scan"><svg viewBox="-4 -4 41 41" role="img" aria-label="QR code for the link to this app" shape-rendering="crispEdges"><path fill="#fff" d="M-4-4h41v41h-41z"/><path fill="#000" d="M0 0h7v1h-7zM12 0h3v1h-3zM16 0h2v1h-2zM19 0h2v1h-2zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h6v1h-6zM20 1h1v1h-1zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h3v1h-3zM16 2h3v1h-3zM21 2h2v1h-2zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM19 3h2v1h-2zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM22 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM15 5h2v1h-2zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h2v1h-2zM15 7h1v1h-1zM18 7h1v1h-1zM21 7h2v1h-2zM0 8h1v1h-1zM2 8h5v1h-5zM10 8h1v1h-1zM13 8h3v1h-3zM17 8h1v1h-1zM24 8h1v1h-1zM26 8h5v1h-5zM1 9h2v1h-2zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM18 9h3v1h-3zM22 9h2v1h-2zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM3 10h4v1h-4zM9 10h2v1h-2zM15 10h2v1h-2zM18 10h1v1h-1zM20 10h2v1h-2zM25 10h1v1h-1zM28 10h1v1h-1zM30 10h2v1h-2zM0 11h1v1h-1zM4 11h2v1h-2zM7 11h1v1h-1zM10 11h3v1h-3zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h6v1h-6zM28 11h5v1h-5zM1 12h1v1h-1zM5 12h3v1h-3zM10 12h3v1h-3zM18 12h1v1h-1zM22 12h1v1h-1zM25 12h1v1h-1zM27 12h3v1h-3zM32 12h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM9 13h3v1h-3zM13 13h5v1h-5zM20 13h4v1h-4zM26 13h1v1h-1zM29 13h4v1h-4zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h2v1h-2zM11 14h1v1h-1zM13 14h2v1h-2zM18 14h2v1h-2zM21 14h1v1h-1zM25 14h2v1h-2zM29 14h3v1h-3zM1 15h1v1h-1zM3 15h1v1h-1zM5 15h1v1h-1zM9 15h4v1h-4zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h5v1h-5zM25 15h6v1h-6zM3 16h4v1h-4zM10 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM23 16h3v1h-3zM27 16h3v1h-3zM32 16h1v1h-1zM3 17h2v1h-2zM9 17h1v1h-1zM11 17h2v1h-2zM14 17h1v1h-1zM16 17h2v1h-2zM19 17h5v1h-5zM25 17h3v1h-3zM29 17h2v1h-2zM32 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM4 18h3v1h-3zM8 18h3v1h-3zM13 18h1v1h-1zM15 18h3v1h-3zM25 18h1v1h-1zM27 18h2v1h-2zM30 18h2v1h-2zM4 19h2v1h-2zM7 19h2v1h-2zM10 19h1v1h-1zM12 19h1v1h-1zM14 19h2v1h-2zM17 19h6v1h-6zM24 19h9v1h-9zM1 20h7v1h-7zM9 20h1v1h-1zM11 20h4v1h-4zM16 20h1v1h-1zM19 20h2v1h-2zM23 20h3v1h-3zM27 20h3v1h-3zM0 21h1v1h-1zM3 21h3v1h-3zM9 21h1v1h-1zM11 21h2v1h-2zM14 21h2v1h-2zM18 21h1v1h-1zM23 21h2v1h-2zM26 21h1v1h-1zM29 21h2v1h-2zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM5 22h3v1h-3zM10 22h1v1h-1zM14 22h3v1h-3zM20 22h2v1h-2zM24 22h2v1h-2zM27 22h2v1h-2zM30 22h2v1h-2zM0 23h1v1h-1zM3 23h3v1h-3zM8 23h2v1h-2zM11 23h1v1h-1zM13 23h3v1h-3zM21 23h2v1h-2zM30 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h2v1h-2zM9 24h3v1h-3zM15 24h1v1h-1zM17 24h1v1h-1zM24 24h5v1h-5zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM18 25h2v1h-2zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM12 26h2v1h-2zM15 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h2v1h-2zM13 27h2v1h-2zM16 27h1v1h-1zM19 27h1v1h-1zM21 27h4v1h-4zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h2v1h-2zM18 28h1v1h-1zM21 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM14 29h3v1h-3zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM28 29h2v1h-2zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h3v1h-3zM17 30h3v1h-3zM21 30h1v1h-1zM23 30h5v1h-5zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h1v1h-1zM16 31h1v1h-1zM18 31h4v1h-4zM23 31h1v1h-1zM25 31h1v1h-1zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h1v1h-1zM10 32h3v1h-3zM14 32h1v1h-1zM17 32h4v1h-4zM23 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg><p>Point a phone's camera at it to open the toys there.</p></div></dialog>
+<dialog id="d-share" class="card" aria-labelledby="s-title"><div class="top"><h2 id="s-title">Share link</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="ways"><a id="s-sms">Messages</a><a id="s-fb">Messenger</a><a id="s-wa" target="_blank" rel="noopener">WhatsApp</a><a id="s-mail">Email</a></div>
+  <div class="copy"><input id="s-link" readonly aria-label="Link to this app"><button id="s-copy">Copy</button></div><p id="s-said" role="status"></p></dialog>
+<dialog id="d-home" class="card" aria-labelledby="h-title"><div class="top"><h2 id="h-title">Add to home screen</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <img src="icon-192.png" alt="The icon: a red fidget spinner" width="84" height="84">
+  <ol id="h-ios" data-how><li>Tap the Share button <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M7.500 7.500L12 3l4.500 4.500M6 11.500v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-7"/></svg> in the browser. It may be behind the three dots.</li><li>Choose Add to Home Screen.</li><li>Tap Add.</li><li class="note">Opened this from a message or another app? Open it in Safari first.</li></ol>
+  <ol id="h-droid" data-how><li>Open the browser's menu, the three dots.</li><li>Choose Add to Home screen, or Install app.</li><li>Tap Add or Install.</li><li class="note">Opened this from a message or another app? Open it in Chrome first.</li></ol>
+  <ol id="h-desk" data-how><li>Open the browser's menu.</li><li>In Chrome, choose Cast, save and share, then Install page as app. In Edge, choose Apps, then Install this site as an app.</li><li class="note">On a phone, this adds an icon to your home screen.</li></ol>
+  <div id="h-link" data-how><p>The shortcut can only be added from the app's own page. Open it there, then choose Add to home screen again.</p><a href="https://twichy1983.github.io/pocket-fidget-toys/" target="_blank" rel="noopener">Open the app's page</a></div></dialog>
 <div class="keys" id="k-pop"></div>
 <div class="keys" id="k-spin" hidden><button aria-label="Fidget spinner. Press space or an arrow key to spin it."></button><button id="a-ext" aria-label="Fire extinguisher. Hold space to spray the spinner."></button></div>
 <div class="keys" id="k-click" hidden>
@@ -134,6 +201,7 @@ body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + ma
 <div id="ring"></div>
 <button id="motion">Shake it with your phone</button>
 <div id="kit">
+  <div id="feel" role="group" aria-label="Tilt and vibration"><button id="gyroB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500h7a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 7 17V7a1.500 1.500 0 0 1 1.500-1.500zM3.500 14.500a9 9 0 0 1 0-5M20.500 9.500a9 9 0 0 1 0 5"/><path class="no" d="M4 3l16 18"/></svg><b>Tilt on</b></button><button id="buzzB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500h6a1.500 1.500 0 0 1 1.500 1.500v12a1.500 1.500 0 0 1-1.500 1.500H9A1.500 1.500 0 0 1 7.500 18V6A1.500 1.500 0 0 1 9 4.500zM4.500 8.500L3 10.200l1.500 1.800L3 13.800l1.500 1.700M19.500 8.500l1.500 1.700-1.500 1.800 1.500 1.800-1.500 1.700"/><path class="no" d="M4 3l16 18"/></svg><b>Vibration on</b></button></div>
   <div id="still"><button id="toss">Shake it up</button><button id="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/></svg>Tip it</button></div>
   <div id="floor" role="group" aria-label="Colors" hidden><div id="which"><button data-w="glit" aria-pressed="true">Glitter</button><button data-w="floor" aria-pressed="false">Background</button></div><button data-f="" aria-label="Glitter, as it was"><i></i></button><button data-f="#e8154f" aria-label="Red"><i style="background:#e8154f"></i></button><button data-f="#ff6a0a" aria-label="Orange"><i style="background:#ff6a0a"></i></button><button data-f="#ffc60a" aria-label="Yellow"><i style="background:#ffc60a"></i></button><button data-f="#12a94c" aria-label="Green"><i style="background:#12a94c"></i></button><button data-f="#12b8b0" aria-label="Teal"><i style="background:#12b8b0"></i></button><button data-f="#0a6fe6" aria-label="Blue"><i style="background:#0a6fe6"></i></button><button data-f="#6a34d8" aria-label="Purple"><i style="background:#6a34d8"></i></button><button data-f="#ff5fa8" aria-label="Pink"><i style="background:#ff5fa8"></i></button><button data-f="#8a5230" aria-label="Brown"><i style="background:#8a5230"></i></button><button data-f="#8fd3ff" aria-label="Sky blue"><i style="background:#8fd3ff"></i></button><button data-f="#f7f4ee" aria-label="White"><i style="background:#f7f4ee"></i></button><button data-f="#26222e" aria-label="Black"><i style="background:#26222e"></i></button><label id="fmix"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input type="color" value="#b9f27c" aria-label="Pick any color"></label></div>
   <div id="hands" role="group" aria-label="Tool"><button data-h="finger" aria-label="Finger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12.500V5a1.800 1.800 0 0 1 3.600 0v5.500l5 1.100a2.600 2.600 0 0 1 2 2.900l-.5 3.500a4 4 0 0 1-4 3.500h-2.600a4 4 0 0 1-3.300-1.700L5 15.200a1.700 1.700 0 0 1 2.500-2.200z"/></svg></button><button data-h="blower" aria-label="Leaf blower"><canvas width="8" height="8"></canvas></button><button data-h="rake" aria-label="Rake"><canvas width="8" height="8"></canvas></button><button data-h="broom" aria-label="Push broom"><canvas width="8" height="8"></canvas></button><button data-h="shovel" aria-label="Shovel"><canvas width="8" height="8"></canvas></button><button data-h="dozer" aria-label="Bulldozer"><canvas width="8" height="8"></canvas></button></div>
@@ -166,7 +234,9 @@ body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + ma
   <button data-t="glitter"><svg viewBox="0 0 24 24"><path d="M9.500 3.500l2.100 5.900 5.900 2.100-5.900 2.100-2.100 5.900-2.100-5.900L1.500 11.500l5.900-2.100zM18.500 1.500l1.100 3 2.900 1-2.900 1.100-1.100 2.900-1-2.900-3-1.100 3-1zM18.500 14.500l1.300 3.200 3.200 1.300-3.200 1.200-1.300 3.300-1.200-3.300-3.300-1.200 3.300-1.300z"/></svg>Glitter</button>
   <button data-t="keys"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4.500h16A2.500 2.500 0 0 1 22.500 7v10a2.500 2.500 0 0 1-2.500 2.500H4A2.500 2.500 0 0 1 1.500 17V7A2.500 2.500 0 0 1 4 4.500zM4.500 7.500v2.300h2.300V7.500zm4.200 0v2.300H11V7.500zm4.300 0v2.300h2.300V7.500zm4.200 0v2.300h2.300V7.500zM4.500 11v2.300h2.300V11zm4.200 0v2.300H11V11zm4.300 0v2.300h2.300V11zm4.200 0v2.300h2.300V11zM7 14.500v2.200h10v-2.200z"/></svg>Keys</button>
   <button data-t="piano"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2.500V19h3.900v-5.500H6.500v-8zm5.900 0v8H8.900V19h6.200v-5.500h-1v-8zm6.200 0v8h-1V19H20V5.500z"/></svg>Piano</button>
+  <button id="tuck" aria-label="Hide the toolbars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
 </nav>
+<button id="pull" aria-label="Show the toolbars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script>
 {
@@ -176,8 +246,9 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,pokes:0,bars:0,notes:0,gyro:true,rumble:true,mini:false,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+if(st.mini)document.body.classList.add('mini');
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(store,300)};
 addEventListener('pagehide',store);
@@ -486,7 +557,7 @@ function snap(freq,vol,dur=.03){
   f.type='bandpass';f.frequency.value=freq;f.Q.value=1.5;
   s.connect(f);f.connect(env(vol,dur));s.start();s.stop(ac.currentTime+dur);
 }
-const buzz=ms=>{if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate?.(ms)}catch{}};
+const buzz=ms=>{if(st.toy==='glitter'&&!st.rumble)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate?.(ms)}catch{}};
 
 /* ================= the computer keyboard: its keys ================= */
 /* the same 68 keys in two arrangements: as on a real keyboard for wide screens, and ten across for tall ones. A number after a colon is how wide a key is */
@@ -600,13 +671,87 @@ function stat(){
     butter:()=>st.squish?`${num(st.squish)} squish${st.squish===1?'':'es'}`:'Hold to squeeze, then watch it rise',
     choco:()=>chocoNow||(st.snaps&&document.body.classList.contains('used')?`${num(st.snaps)} snap${st.snaps===1?'':'s'}`:'Pull to snap, hold to lift'),
     globe:()=>globeNow||(st.shakes?`${num(st.shakes)} shake${st.shakes===1?'':'s'}`:'Shake it, or lift the base to flip it'),
-    glitter:()=>glitterNow||(st.push>=1?`${num(st.push<10?round(st.push*10)/10:round(st.push))} m of glitter pushed`:'Push it, or tilt your phone'),
+    glitter:()=>glitterNow||(st.push>=1?`${num(st.push<10?round(st.push*10)/10:round(st.push))} m of glitter pushed`:st.gyro?'Push it, or tilt your phone':'Push it around'),
     keys:()=>keysNow||(fine.matches?'Type, or tap the keys':'Tap the keys, each sounds different'),
     piano:()=>pianoNow||(document.body.classList.contains('long')?'Slide the strip for more keys':fine.matches?'Play with A to L, or tap':'Tap or slide across the keys')
   }[st.toy]();
 }
-const snd=$('sound');snd.setAttribute('aria-pressed',st.sound);
-snd.onclick=()=>{st.sound=!st.sound;snd.setAttribute('aria-pressed',st.sound);unlock();save();setTimeout(()=>tone(520,780,.1,.3),60)};
+/* ---------- what has been played, kept on this device only: time for every toy and day, and the best minute of everything that is counted ---------- */
+const today=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const RATE=['pops','clicks','pokes','squish','snaps','shakes','typed','notes'];
+const book=(()=>{
+  const l=st.log={since:today(),visits:0,seen:0,time:{},days:{},most:{},long:0,...st.log};let last=performance.now(),lively=-1e9,sit=0,saved=0;const past=[];
+  /* coming back after half an hour is a new visit */
+  const visit=()=>{const n=Date.now();if(n-l.seen>18e5){l.visits++;sit=0}l.seen=n};
+  const beat=()=>{const n=performance.now(),dt=min((n-last)/1e3,2);last=n;if(document.hidden)return;
+    const now={n};for(const k of RATE)now[k]=st[k]||0;past.push(now);while(past[0].n<n-6e4)past.shift();for(const k of RATE){const v=now[k]-past[0][k];if(v>(l.most[k]||0))l.most[k]=v}
+    /* it counts as playing while a finger is down, for a few seconds after that, and as long as the spinner turns */
+    if(!(n-lively<8e3||book.busy()||st.toy==='spin'&&rpmNow))return;visit();const d=today();l.time[st.toy]=(l.time[st.toy]||0)+dt;l.days[d]=(l.days[d]||0)+dt;l.long=max(l.long,sit+=dt);
+    if(n-saved>4e3){saved=n;const k=Object.keys(l.days).sort();for(const o of k.slice(0,-400))delete l.days[o];save()}};
+  past.push({n:last,...Object.fromEntries(RATE.map(k=>[k,st[k]||0]))});visit();save();setInterval(beat,1e3);
+  addEventListener('pagehide',store);document.addEventListener('visibilitychange',()=>{if(document.hidden)store();else{last=performance.now();visit();save()}});
+  return{l,beat,touch(){lively=performance.now()},busy:()=>false};
+})();
+
+/* ---------- the menu behind the gear ---------- */
+const LINK='https://twichy1983.github.io/pocket-fidget-toys/',gear=$('gear'),more=$('more');
+const openMore=v=>{more.hidden=!v;gear.setAttribute('aria-expanded',v)},sheet=id=>{openMore(false);$(id).showModal()},shown=()=>!more.hidden||!!document.querySelector('dialog[open]');
+gear.onclick=e=>{const v=more.hidden;openMore(v);if(v&&!e.detail)$('sound').focus()};
+document.addEventListener('pointerdown',e=>{if(!more.hidden&&!more.contains(e.target)&&!gear.contains(e.target))openMore(false)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!more.hidden){openMore(false);gear.focus()}});
+const snd=$('sound'),loud=()=>{snd.setAttribute('aria-checked',st.sound);snd.querySelector('b').textContent=st.sound?'On':'Off';gear.classList.toggle('mute',!st.sound);gear.setAttribute('aria-label',st.sound?'Menu':'Menu, sound is off')};loud();
+snd.onclick=()=>{st.sound=!st.sound;loud();unlock();save();setTimeout(()=>tone(520,780,.1,.3),60)};
+for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.shut'))d.close()});d.addEventListener('close',()=>gear.focus({preventScroll:true}))}
+const calmSay=(el,s)=>{el.textContent=s;clearTimeout(el.t);el.t=setTimeout(()=>el.textContent='',4e3)};
+
+/* sharing: the phone's own list of apps, or a short list of our own where there is none */
+$('m-share').onclick=async()=>{const d={title:'Pocket fidget toys',text:'Play with these fidget toys:',url:LINK};
+  if(navigator.share)try{openMore(false);await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}
+  const q=encodeURIComponent(d.text+' '+LINK);$('s-sms').href='sms:?&body='+q;$('s-fb').href='fb-messenger://share/?link='+encodeURIComponent(LINK);$('s-fb').hidden=!matchMedia('(pointer:coarse)').matches;$('s-wa').href='https://wa.me/?text='+q;$('s-mail').href='mailto:?subject='+encodeURIComponent(d.title)+'&body='+q;sheet('d-share')};
+$('s-copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(LINK);ok=true}catch{const i=$('s-link');i.select();try{ok=document.execCommand('copy')}catch{}}calmSay($('s-said'),ok?'Link copied':'Press and hold the link to copy it')};
+$('s-link').value=LINK;$('s-link').onclick=e=>e.target.select();
+$('m-qr').onclick=()=>sheet('d-qr');
+
+/* a shortcut on the home screen: Android and computers can add it from here, an iPhone only from its own menu */
+let install=null;const app=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,home=location.hostname==='twichy1983.github.io'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+$('m-home').hidden=app;addEventListener('beforeinstallprompt',e=>{e.preventDefault();install=e});addEventListener('appinstalled',()=>{install=null;$('m-home').hidden=true});
+$('m-home').onclick=async()=>{if(install){const p=install;install=null;openMore(false);try{await p.prompt();return}catch{}}
+  const how=!home?'h-link':ios?'h-ios':/Android/.test(navigator.userAgent)?'h-droid':'h-desk';for(const o of document.querySelectorAll('#d-home [data-how]'))o.hidden=o.id!==how;sheet('d-home')};
+
+/* ---------- the analytics page ---------- */
+const span=(s,long)=>{s=floor(s);const m=floor(s/60),h=floor(m/60);return s<60?`${s} ${long?s===1?'second':'seconds':'sec'}`:h?`${num(h)} h${m%60?` ${m%60} min`:''}`:`${m} min`};
+function figures(){
+  const l=book.l,most=k=>l.most[k]>1?[num(l.most[k]),'most in a minute']:null,n=(k,one,many)=>st[k]>=1?[num(floor(st[k])),floor(st[k])===1?one:many]:null;
+  return{pop:[n('pops','pop','pops'),most('pops'),n('boards','board cleared','boards cleared')],
+    spin:[n('best','rpm top speed','rpm top speed'),n('turns','turn','turns'),n('fires','time on fire','times on fire')],
+    click:[n('clicks','click','clicks'),most('clicks')],
+    goo:[n('pokes','poke or pull','pokes and pulls'),st.stretch?[num(st.stretch)+'%','longest stretch']:null,st.stretch1?[num(st.stretch1)+'%','with the old jelly']:null],
+    butter:[n('squish','squish','squishes'),most('squish')],
+    choco:[n('snaps','snap','snaps'),most('snaps'),n('bars','new bar','new bars')],
+    globe:[n('shakes','shake','shakes'),most('shakes')],
+    glitter:[st.push>=.1?[num(st.push<10?round(st.push*10)/10:round(st.push))+' m','of glitter pushed']:null],
+    keys:[n('typed','key pressed','keys pressed'),most('typed')],
+    piano:[n('notes','note','notes'),most('notes')]};
+}
+let day7=6;
+function week(){
+  const l=book.l,days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()-6+i);return{d,s:l.days[today(d)]||0}}),top=max(60,...days.map(o=>o.s)),name=o=>o===days[6]?'Today':o===days[5]?'Yesterday':o.d.toLocaleDateString(undefined,{weekday:'long'});
+  $('a-week').innerHTML=days.map((o,i)=>`<button aria-pressed="${i===day7}" aria-label="${name(o)}, ${span(o.s,true)}"><i style="height:${o.s?max(5,o.s/top*100):0}%"></i><span>${o.d.toLocaleDateString(undefined,{weekday:'short'})}</span></button>`).join('');
+  $('a-day').textContent=days.some(o=>o.s)?`${name(days[day7])}: ${span(days[day7].s)}`:'Play something and your time shows up here';
+}
+$('a-week').onclick=e=>{const b=e.target.closest('button');if(!b)return;day7=[...b.parentNode.children].indexOf(b);week();$('a-week').children[day7].focus()};
+$('a-week').onpointerover=e=>{const b=e.target.closest('button');if(b&&e.pointerType==='mouse'){const i=[...b.parentNode.children].indexOf(b);if(i!==day7){day7=i;const o=b.getAttribute('aria-label');for(const c of b.parentNode.children)c.setAttribute('aria-pressed',c===b);$('a-day').textContent=o.replace(', ',': ')}}};
+function analytics(){
+  book.beat();day7=6;const l=book.l,all=ORDER.reduce((a,t)=>a+(l.time[t]||0),0),f=figures(),days=Object.keys(l.days).length;
+  let run=0;for(const d=new Date();;d.setDate(d.getDate()-1)){if(l.days[today(d)])run++;else if(run||today(d)!==today())break}
+  $('a-all').innerHTML=(all<60?`${floor(all)}<small>sec</small>`:all<3600?`${floor(all/60)}<small>min</small>`:`${num(floor(all/3600))}<small>h</small> ${floor(all/60)%60}<small>min</small>`);
+  $('a-since').textContent='counted since '+new Date(l.since+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});week();
+  $('a-facts').innerHTML=[[num(l.visits),l.visits===1?'time opened':'times opened'],[num(days),days===1?'day played':'days played'],[num(run),run===1?'day in a row':'days in a row'],[span(l.long),'longest sitting']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+  const top=max(1,...ORDER.map(t=>l.time[t]||0)),had=t=>f[t].some(Boolean);
+  $('a-toys').innerHTML=[...ORDER].sort((a,b)=>(l.time[b]||0)-(l.time[a]||0)||had(b)-had(a)).map(t=>{const s=l.time[t]||0,p=f[t].filter(Boolean);
+    return`<li><span class="badge" style="background:var(--${t})">${document.querySelector(`nav [data-t=${t}] svg`).outerHTML}</span><h3>${NAMES[t]}</h3><b>${s>=1?span(s):p.length?'':'Not played yet'}</b><i><i style="width:${s/top*100}%"></i></i><p>${p.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('')}</p></li>`}).join('');
+}
+$('m-stats').onclick=()=>{analytics();sheet('d-stats');$('d-stats').scrollTop=0};
 document.addEventListener('contextmenu',e=>e.preventDefault());
 
 const fail=m=>{$('stat').textContent=m};
@@ -727,8 +872,9 @@ function size(){
   if(!toy)return;frameUp();toy.resize?.();wake(300);
 }
 let roomW=1,roomH=1,roomX=0,roomY=0,roomSide=false;
+let tuck=st.mini?1:0;
 function frameUp(){
-  const n=document.querySelector('nav').getBoundingClientRect(),side=n.height>n.width,top=side?10+(toy.brow||0):document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10-(toy.low||0):n.top-10-(toy.foot||0),right=side?n.left:W,left=side?toy.edge||0:0,k=2*Math.tan(cam.fov*PI/360);
+  const n=document.querySelector('nav'),q=$('pull'),side=n.offsetHeight>n.offsetWidth,top=side?10+(toy.brow||0):document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10-(toy.low||0):lerp(n.offsetTop-10,H-q.offsetHeight-8,tuck)-(toy.foot||0),right=side?lerp(n.offsetLeft,W-q.offsetWidth,tuck):W,left=side?toy.edge||0:0,k=2*Math.tan(cam.fov*PI/360);
   roomW=right-left;roomH=bot-top;roomX=(left+right)/2;roomY=(top+bot)/2;roomSide=side;dist=max(toy.fit[1]*H/(k*max(bot-top,120)),toy.fit[0]*H/(k*max(right-left-24,120)));
   cam.aspect=W/H;cam.setViewOffset(W,H,(W-right-left)/2,H/2-(top+bot)/2,W,H);place();
 }
@@ -811,7 +957,7 @@ function outfit(id,self,o){
       if(o.top){v=open?1:0;u=open&&W/H<=1.15?$('tray').offsetHeight+8:0}else{f=t.offsetHeight+10;e=!o.over&&(open||!o.slim)?t.offsetWidth+14:0;document.body.style.setProperty('--bar',f+'px');f+=o.extra?.()||0}
       if(f!==foot||e!==edge||u!==top||v!==view||!shown){foot=ease(foot,f);edge=ease(edge,e);top=ease(top,u);view=ease(view,v,.004);shown=true;frameUp();o.settle?.();busy=true}}
     return busy};
-  Object.defineProperties(self,{foot:{get:()=>foot},edge:{get:()=>edge},shift:{get:()=>top},view:{get:()=>view}});
+  Object.defineProperties(self,{foot:{get:()=>lerp(foot,o.keep?.()||0,tuck)},edge:{get:()=>edge*(1-tuck)},shift:{get:()=>top},view:{get:()=>view}});
   if(o.finish)o.finish(shine);if(tint)o.color(tint);
   if(o.where){let u=null;try{u=localStorage.getItem(slot)}catch{}if(u){const m=new Image;m.onload=()=>{if(acts.length)return;let a=m;
     /* paint from before the piano came in three sizes was a square, for the partial one */
@@ -924,7 +1070,7 @@ function Pop(){
     const[cx,cy]=dots[i];
     const f=(on?330:480)+random()*90;tone(f,on?f*2.3:f*.6,.07,.35);snap(on?1500:900,.35);buzz(on?14:8);
     tilt.vx-=cy*.3;tilt.vy+=cx*.3;tilt.vz-=1.5;
-    st.pops++;const all=goal.every(x=>x);st.board=all?[]:[...goal];popNow='';stat();save();if(all)wait=.34;wake();
+    st.pops++;const all=goal.every(x=>x);st.board=all?[]:[...goal];if(all)st.boards++;popNow='';stat();save();if(all)wait=.34;wake();
   }
   const spot=p=>{const h=at(p.x,p.y,REST+TH+.1);return[h.x,h.y]};
   const cell=p=>{const[x,y]=spot(p);let b=-1,w=1.205;dots.forEach((d,i)=>{const e=hypot(x-d[0],y-d[1])/d[2];if(e<w){w=e;b=i}});return b};
@@ -959,7 +1105,7 @@ function Pop(){
   function stroke(h,x,y){const s=h.s,l=s.p[s.p.length-1];if(hypot(x-l[0],y-l[1])<.02)return;s.p.push([x,y]);inkOn(paint,{...s,p:[l,[x,y]]});painted=true;blend(min(l[0],x)-s.r-.02,min(l[1],y)-s.r-.02,max(l[0],x)+s.r+.02,max(l[1],y)+s.r+.02)}
   function dab(h){let s=h.s;if(!h.moved){const i=cell(h);if(i>=0)s={...s,p:[[dots[i][0],dots[i][1]]],r:dots[i][2]*1.14};inkOn(paint,s);painted=true;blend()}act(s);buzz(6);keep();menu()}
 
-  const self={group,ui,menu,get fit(){return size2},get foot(){return footNow},get edge(){return edgeNow},map:mapT,z:.5,pitch:.3,bg:['#ffc81c','#4a3300'],ao:[3.2,3.2,.8,.5],span:4.7,
+  const self={group,ui,menu,get fit(){return size2},get foot(){return footNow*(1-tuck)},get edge(){return edgeNow*(1-tuck)},map:mapT,z:.5,pitch:.3,bg:['#ffc81c','#4a3300'],ao:[3.2,3.2,.8,.5],span:4.7,
     down(p){if(drawing()){const[x,y]=spot(p);held.set(p.id,{x:p.x,y:p.y,s:{c:rub?null:brush,r:BR,p:[[x,y]]}});return}
       const i=cell(p),on=i<0||!goal[i];held.set(p.id,{on,x:p.x,y:p.y});if(i>=0)set(i,on)},
     move(p){const h=held.get(p.id);if(!h)return;
@@ -1123,7 +1269,7 @@ function Spin(){
     clock+=dt;au.uT.value=clock%200;flick=calm.matches?1:.86+.14*sin(clock*17)+.1*sin(clock*29.3+1);
     /* catch fire after staying white-hot for a moment; keep burning until sprayed, or until left alone for a long time */
     lit0=heat>.88&&!spray?lit0+dt:0;
-    if(!burn&&lit0>.7){burn=.02;idle=0;play('whoomp',{vol:1,wet:.4});buzz([30,40,60]);for(let i=0;i<26;i++){const a=random()*TAU;puff(SPARK,cos(a)*1.2,sin(a)*1.2,Z+.4,cos(a)*4,sin(a)*4+2,3,.5+random()*.7,.05,.02,1,{drag:2.2,up:2})}}
+    if(!burn&&lit0>.7){burn=.02;idle=0;st.fires++;save();play('whoomp',{vol:1,wet:.4});buzz([30,40,60]);for(let i=0;i<26;i++){const a=random()*TAU;puff(SPARK,cos(a)*1.2,sin(a)*1.2,Z+.4,cos(a)*4,sin(a)*4+2,3,.5+random()*.7,.05,.02,1,{drag:2.2,up:2})}}
     /* extinguisher: springs to the finger, lifted off the table and turned so the horn faces the spinner */
     const on=held||kb;let tx=home.x,ty=home.y,tz=.33,ta=.62;
     if(held){held.t+=dt;const h=at(held.x,held.y,1.75);tx=h.x-held.ox*.6;ty=h.y-held.oy*.6+.35;tz=1.75}else if(kb){const wide=W/H>1.15;tx=wide?2.9:.7;ty=wide?-.5:-2.75;tz=1.5}
@@ -1177,10 +1323,10 @@ function Spin(){
     anchor:el=>el?.id==='a-ext'?[eS.x,eS.y,.33,.95]:[0,0,Z,1.95],
     resize(){const s=gl.getDrawingBufferSize(new T.Vector2());rt.setSize(s.x,s.y);past.setSize(s.x,s.y);lo.forEach((t,i)=>{const k=i<2?4:16;t.setSize(max(1,s.x/k|0),max(1,s.y/k|0))});this.settle()},settle(){fresh=true;
       /* the extinguisher waits in the free space: below the spinner, or beside it on a wide screen */
-      const wide=W/H>1.15,b=wide?at((W+(self.edge||0))*.5+min(W*.3,H*.62),H*.62,.33):at(W*.7,(pin(0,-2,Z)[1]+$('tabs').getBoundingClientRect().top)/2+8,.33);home.set(b.x,b.y,.33);self.mid=wide?[1.3,-.2]:[0,-.75];self.span=wide?4.4:4;if(toy===self)fitShadow(self.span,...self.mid);if(!held&&!kb){eS.x=home.x;eS.y=home.y;eS.z=.33;eS.a=.62}},
+      const wide=W/H>1.15,b=wide?at((W+(self.edge||0))*.5+min(W*.3,H*.62),H*.62,.33):at(W*.7,(pin(0,-2,Z)[1]+lerp($('tabs').getBoundingClientRect().top,H-$('pull').offsetHeight-8,tuck))/2+8,.33);home.set(b.x,b.y,.33);self.mid=wide?[1.3,-.2]:[0,-.75];self.span=wide?4.4:4;if(toy===self)fitShadow(self.span,...self.mid);if(!held&&!kb){eS.x=home.x;eS.y=home.y;eS.z=.33;eS.a=.62}},
     leave(){om=0;grab=held=null;kb=false;rpmNow=0;burn=lit0=dust=spray=0;fireNow='';bits.length=0;dustU.value=0;hum('fire',0);hum('hiss',0);self.warm(0);eS.x=home.x;eS.y=home.y;eS.z=.33;eS.a=.62;eS.vx=eS.vy=eS.va=0},
     step(dt,now){
-      if(!grab){ang+=om*dt;const dr=(abs(om)*.055+.9)*dt;om=abs(om)<=dr?0:om-sign(om)*dr}
+      if(!grab){ang+=om*dt;st.turns+=abs(om)*dt/TAU;const dr=(abs(om)*.055+.9)*dt;om=abs(om)<=dr?0:om-sign(om)*dr}
       const s=grab?min(abs(grab.v),MAX):abs(om);rotor.rotation.z=ang;cage.rotation.z=cageA+=grab?0:om*dt*.4;
       u.uBlur.value=grab?0:min(TAU/3,s*.0185);u.uMix.value=grab||fresh?1:lerp(1,.16,smooth(12,75,s));
       /* the hotter end is only reached by staying fast for a while; it cools over several seconds */
@@ -1352,7 +1498,7 @@ function First(){
       hold.set(e.id,{x0:p.x,y0:p.y,x:p.x,y:p.y,w:rim.map(n=>exp(-((n.x-p.x)**2+(n.y-p.y)**2)/(R*R*.32)))});
       /* a poke squashes the body around the finger */
       for(const n of rim){const dx=n.x-p.x,dy=n.y-p.y,l=hypot(dx,dy)||1;n.vx+=dx/l*R*2.2;n.vy+=dy/l*R*2.2}
-      tone(210,120,.13,.4);buzz(10);
+      tone(210,120,.13,.4);buzz(10);st.pokes++;save();
     },
     move(e){const f=hold.get(e.id);if(f){f.x=e.x-ox;f.y=e.y-oy}},
     up(e){
@@ -1436,6 +1582,7 @@ function Goo(){
   /* it has one throat, so a new sound hushes the one before */
   const say=(name,o,also)=>{if(!also){for(const g of voice)g.gain.setTargetAtTime(0,ac.currentTime,.035);voice=[]}const g=play(name,o);if(g)voice.push(g)};
   function grab(id,point,dir,x,y){
+    st.pokes++;save();
     const w=new Float32Array(N),u0=[0,0,0];let sw=0;for(let i=0;i<N;i++){const j=i*3,d=(pos[j]-point.x)**2+(pos[j+1]-point.y)**2+(pos[j+2]-point.z)**2;w[i]=exp(-d/.3)*(1-pinW[i]);if(w[i]<.004)w[i]=0;const q=w[i]**4;sw+=q;for(let a=0;a<3;a++)u0[a]+=U[j+a]*q}
     fing.set(id,{w,u0:u0.map(a=>a/(sw||1)),p:point.clone(),dir:dir.clone(),n:cam.getWorldDirection(V()),d:V(),x,y,px:x,py:y,len:0,snd:0,at:performance.now()});
   }
@@ -2050,7 +2197,7 @@ function Choco(){
     hum('grate',name==='grater'?level*.4:0,.86+level*.26);hum('shave',name==='peeler'?level*.5:0,.85+level*.3);hum('swish',name==='brush'?level*.5:0,.8+level*.32);hum('torch',name==='torch'?level*fire*.62:0,.85+level*.35);
     return level>0||fire>0}
 
-  const self={group,get fit(){return W/H>1.15?[9.3,5.9]:[4.42,lerp(7.3,5.4,this.view||0)]},get pad(){return W/H>1.15?0:46+(this.shift||0)},z:.12,pitch:.4,bg:['#a996f0','#211a42'],bounce:'#e2c19c',ao:[2.1,2.6,.28,.42],span:4.6,at:[0,0],shade:'#5c49a0',
+  const self={group,get fit(){return W/H>1.15?[lerp(9.3,4.6,tuck),5.9]:[4.42,lerp(7.3,5.4,max(this.view||0,tuck))]},get pad(){return W/H>1.15?0:(46+(this.shift||0))*(1-tuck)},z:.12,pitch:.4,bg:['#a996f0','#211a42'],bounce:'#e2c19c',ao:[2.1,2.6,.28,.42],span:4.6,at:[0,0],shade:'#5c49a0',
     down(p){if(swap)return;const h=at(p.x,p.y,.12),lx=h.x-ox-tx0,ly=h.y-oy-ty0;
       if(abs(ly)<1.3&&abs(lx)<2.2){const i=clamp(floor(lx/SW+2.5),0,4),n=Object.keys(kit).find(k=>kit[k].i===i);take(n);if(hand)start(p);return}
       if(hand){start(p);return}
@@ -2062,14 +2209,14 @@ function Choco(){
       const g=grab;if(g?.id!==p.id)return;g.sx=p.x;g.sy=p.y;if(hypot(p.x-g.qx,p.y-g.qy)>3){g.qx=p.x;g.qy=p.y;g.still=0}const[x,y]=here(p,g.curl?.8:g.hz);if(g.curl){g.curl.x=clamp(x,-FX+.1,FX-.1);g.curl.y=clamp(y,-FY+.1,FY-.1);g.curl.z=.55;poseCurl(g.curl);return}if(g.mode!=='hold')pull(x,y)},
     up(p){if(use?.id===p.id){if(hand==='knife'&&use.in&&!(use.hit&&kn.cut)){use.done=true;use.id=-1}else use=null;return}if(grab?.id===p.id){const g=grab;if(g.mode==='hold'){const h=hover(g,g.p);if(hypot(h[0],h[1])>.12||h[2]-g.p.z>.12){g.late=.3;g.id=-1;return}}letGo()}},
     leave(){use=null;letGo();hushAll();fire=0;flame.visible=false},
-    again(){if(swap)return;letGo();use=null;swap=.001;play('sweep',{vol:.4,wet:.1});wake()},
+    again(){if(swap)return;st.bars++;save();letGo();use=null;swap=.001;play('sweep',{vol:.4,wet:.1});wake()},
     /* keyboard: act on the bar with whatever is in the hand */
     key(e,el){if(el?.id!=='a-bar'||(e.key!==' '&&e.key!=='Enter')||grab||use)return;e.preventDefault();const run=(pts,ms)=>{const q=([x,y])=>{const s=pin(x+ox,y+oy,BZ+.35);return{id:'k',x:s[0],y:s[1]}};this.down(q(pts[0]));pts.slice(1).forEach((a,i)=>setTimeout(()=>{this.move(q(a));wake()},ms*(i+1)));setTimeout(()=>{this.up(q(pts[pts.length-1]));wake()},ms*pts.length);wake()};
       const p=bits.reduce((a,b)=>b.area>a.area?b:a,bits[0]);if(!p)return;const line=(a,b,n)=>Array.from({length:n+1},(_,i)=>[lerp(a[0],b[0],i/n),lerp(a[1],b[1],i/n)]);
       if(hand==='brush')run([-1.6,-.8,0,.8,1.6].flatMap((x,i)=>i%2?line([x,-2.9],[x,2.9],7):line([x,2.9],[x,-2.9],7)),40);else if(hand==='torch')run([[p.x,p.y-.4],...Array(20).fill([p.x+rnd()*.3,p.y-.4+rnd()*.3])],80);else if(hand==='knife'&&st.cut==='v')run(line([p.x-p.fr*.5,p.y],[p.x+p.fr*.5,p.y],14),45);else if(hand)run([...line([p.x,p.y+p.fr*.5],[p.x+.1,p.y-p.fr*.5],14),...(hand==='grater'?line([p.x,p.y-p.fr*.5],[p.x,p.y+p.fr*.5],14):[])],45);
       else{const l=p.foot.reduce((a,b)=>b[1]<a[1]?b:a),y=lerp(l[1],p.y,.18);run(line([p.x+.2,y],[p.x+.2,y-1.1],10),35)}},
     anchor:el=>{const n=el?.id?.slice(2);return kit[n]?[ox+tx0+slotX(kit[n].i),oy+ty0,.1,.55]:[ox,oy,BZ+.3,2]},
-    resize(){/* while the colour tray is open the tools slide out of sight and the bar takes the middle */const wide=W/H>1.15,v=self.view||0;ox=wide?-1.78:0;oy=wide?0:lerp(1.52,0,v);tx0=wide?4.65:0;ty0=wide?0:lerp(-3.92,-7.2,v);desk.position.set(ox,oy,0);tray.position.set(tx0,ty0,0);{const c=$('cuts').style,t=$('tools').style;if(wide){const a=pin(ox+tx0,oy+ty0-1.3,0),y=min(a[1]+10,H-60);c.left=a[0]+'px';c.top=y+'px';c.width='272px';t.setProperty('--side',a[0]+'px');t.setProperty('--low',H-y-48+'px')}else{c.left=c.width='';c.top=document.querySelector('header').getBoundingClientRect().bottom+'px';t.setProperty('--head',c.top)}document.body.classList.toggle('wide',wide)}self.at=[ox,oy];self.span=wide?5.2:4.6;if(toy===self)fitShadow(self.span,0,0);if(!self.set){self.set=true;for(let i=0;i<80;i++)tools(.05)}},
+    resize(){/* while the colour tray is open the tools slide out of sight and the bar takes the middle */const wide=W/H>1.15,v=self.view||0;ox=wide?-1.78*(1-tuck):0;oy=wide?0:lerp(1.52,0,max(v,tuck));tx0=wide?4.65:0;ty0=wide?0:lerp(-3.92,-7.2,v);if(tuck){if(wide)tx0=lerp(tx0,max(9,at(W,H/2,0).x+2.8),tuck);else ty0=lerp(ty0,min(-7.2,at(W/2,H,0).y-2),tuck)}tray.visible=tuck<1;desk.position.set(ox,oy,0);tray.position.set(tx0,ty0,0);{const c=$('cuts').style,t=$('tools').style;if(wide){const a=pin(ox+tx0,oy+ty0-1.3,0),y=min(a[1]+10,H-60);if(tuck)a[0]=min(a[0],W-150);c.left=a[0]+'px';c.top=y+'px';c.width='272px';t.setProperty('--side',a[0]+'px');t.setProperty('--low',H-y-48+'px')}else{c.left=c.width='';c.top=document.querySelector('header').getBoundingClientRect().bottom+'px';t.setProperty('--head',c.top)}document.body.classList.toggle('wide',wide)}self.at=[ox,oy];self.span=wide?5.2:4.6;if(toy===self)fitShadow(self.span,0,0);if(!self.set){self.set=true;for(let i=0;i<80;i++)tools(.05)}},
     step(dt){clock+=dt;idle=use||grab?0:idle+dt;
       if(swap){swap+=dt*2.6;if(swap<1)slide=-7*swap*swap;else{if(!self.mid2){self.mid2=true;fresh();if(!hand)chocoNow='';stat();buzz(8)}const u=min(1,swap-1);slide=7*(1-u)**3;if(u>=1){swap=0;slide=0;self.mid2=false;play('land',{vol:.6,rate:.7,wet:.2});buzz(14)}}plate.position.x=slide}
       /* press and hold: pick the whole piece up instead of snapping it */
@@ -2920,7 +3067,9 @@ function Glitter(){
   const slide=(x,y)=>{tip.x=x;tip.y=y;if(!slip){slip=.05;slipT=quiet=0;buzz(9)}still=0;hide(true);wake(400)};
   const rest=()=>{slip=0;fakeTip=null;if(self.rest)self.hold={x:self.rest.x,y:self.rest.y};if(!fingers.size&&!grip)hide(false)};
   const self={group,fit:[3,3],z:0,pitch:1.2,bg:['#ff5fb4','#2a0d2c'],bounce:'#ff9bd0',ao:[1,1,1,0],span:1,
-    down(p){phone.again();openFloor(false);hide(true);still=0;
+    /* tilting was switched off: everything stays where it lies */
+    level(){slip=jolt=0;shook=false;fakeTip=self.hold=self.rest=null;light.tx=light.ty=0;still=0;if(!fingers.size&&!grip)hide(false)},
+    down(p){if(st.gyro)phone.again();openFloor(false);hide(true);still=0;
       if(tool&&!grip){take2(p);return}
       const f={k:.55,age:0,on:true,vx:0,vy:0,sp:0};put(f,p);f.x=f.tx;f.y=f.ty;fingers.set(p.id,f);play('crunch',{vol:.5,rate:.92+random()*.2,pan:p.x/W*1.2-.6,wet:.12});buzz(7)},
     move(p){if(grip?.id===p.id){put(grip,p);return}const f=fingers.get(p.id);if(f&&!f.gone)put(f,p)},
@@ -3141,7 +3290,7 @@ function Piano(){
   const held=()=>pedalBy.size>0||latched,damp=m=>{const l=rings.get(m);if(l&&m<90){for(const g of l)hush(g,m);rings.delete(m)}};
   function ring0(){for(const[m,l]of rings)for(const g of l)hush(g,m);rings.clear()}
   const naming=()=>{pianoNow=keys.filter(k=>k.by.size).map(k=>name(base()+k.s)).join('  ');stat()};
-  function press(k,by){if(!k)return;const one=!k.by.size;k.by.add(by);if(!one)return;const m=base()+k.s,l=rings.get(m)||[];for(const g of l)hush(g,m,.05);const g=strike(m,clamp(part3()?k.x/half*.45:k.x/max(half,1)*.6,-.6,.6));rings.set(m,g?[g]:[]);buzz(8);naming();map3(true);wake(500)}
+  function press(k,by){if(!k)return;const one=!k.by.size;k.by.add(by);if(!one)return;st.notes++;save();const m=base()+k.s,l=rings.get(m)||[];for(const g of l)hush(g,m,.05);const g=strike(m,clamp(part3()?k.x/half*.45:k.x/max(half,1)*.6,-.6,.6));rings.set(m,g?[g]:[]);buzz(8);naming();map3(true);wake(500)}
   function release(k,by){if(!k||!k.by.delete(by)||k.by.size)return;if(!held())damp(base()+k.s);if(keys.some(q=>q.by.size))naming();map3(true);wake(500)}
   function foot(on,by){const was=held();on?pedalBy.add(by):pedalBy.delete(by);step2(was)}
   function step2(was){if(was===held())return;thud(held());buzz(10);if(!held())for(const m of[...rings.keys()])if(!keys.some(k=>k.by.size&&base()+k.s===m))damp(m);wake(500)}
@@ -3178,7 +3327,7 @@ function Piano(){
       return e>.004||ptr.size>0||grab!==null}};
   goldText();build(shape3());
   const tint=(c,to,k)=>C(c).lerp(C(to),k),sizes=$('pianos');
-  outfit('piano',self,{ink,sheet:SHEET,res:100,was:PIANOS.partial.at,brush:.12,def:'gloss',show:'#1a1720',hint:'Draw, or tap a key to fill it',shape:'Size',over:true,extra:()=>long&&!roomSide?50:0,title:()=>`${PIANOS[kind].n} piano, ${keys.length} keys`,settle(){frame3();print()},
+  outfit('piano',self,{ink,sheet:SHEET,res:100,was:PIANOS.partial.at,brush:.12,def:'gloss',show:'#1a1720',hint:'Draw, or tap a key to fill it',shape:'Size',over:true,extra:()=>long&&!roomSide?50:0,keep:()=>long&&!roomSide?50:0,title:()=>`${PIANOS[kind].n} piano, ${keys.length} keys`,settle(){frame3();print()},
     picture(){const t=$('t-shape'),s=t.querySelector('span');t.dataset.s='';s.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4.500 4h15A2.500 2.500 0 0 1 22 6.500v11a2.500 2.500 0 0 1-2.500 2.500h-15A2.500 2.500 0 0 1 2 17.500v-11A2.500 2.500 0 0 1 4.500 4zM4 6.500v11a.5.5 0 0 0 .5.5H8v-4.500H6.500V6H4.500a.5.5 0 0 0-.5.500zM9.500 18h5v-4.500H13V6h-2v7.500H9.500zM16 18h3.500a.5.5 0 0 0 .5-.500v-11a.5.5 0 0 0-.5-.500h-2v7.500H16z"/></svg>';s.style.background='none';s.style.borderRadius='0';
       for(const b of sizes.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.p?b.dataset.p===kind:+b.dataset.o===st.oct);$('octaves').hidden=!part3();sizes.querySelector('[data-p=partial] small').textContent=(['tall','small'].includes(shape3())?13:18)+' keys'},
     pianos(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.p)choose(b.dataset.p);else shift(+b.dataset.o-st.oct)},
@@ -3194,16 +3343,21 @@ function Piano(){
 const phone=(()=>{
   const apple=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),sgn=apple?-1:1;let sensed=false,last=0;
   /* the pull felt on the screen, in units of gravity: x to the right, y up the screen, z out of it */
-  function felt(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;if(!sensed){sensed=true;document.body.classList.add('moves');askOn(false)}if(!toy?.tilt||document.hidden)return;
+  function felt(e){const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;if(!sensed){sensed=true;document.body.classList.add('moves');askOn(false)}if(!toy?.tilt||document.hidden||shown()||st.toy==='glitter'&&!st.gyro)return;
     const o=(screen.orientation?.angle??window.orientation??0)*PI/180,c=cos(o),s=sin(o),n=performance.now(),el=clamp((n-last)/1e3,.004,.1);last=n;toy.tilt(-(a.x*c+a.y*s)*sgn/9.8,-(a.y*c-a.x*s)*sgn/9.8,-a.z*sgn/9.8,el)}
   /* iPhones, and some other phones, only share movement after a tap that allows it */
-  const asks=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function',askOn=v=>{document.body.classList.toggle('ask',v);if(toy?.tilt){frameUp();wake()}};
+  const asks=typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function',askOn=v=>{document.body.classList.toggle('ask',v);feel();if(toy?.tilt){frameUp();wake()}};
   async function ask(quiet){let ok=false;try{ok=await DeviceMotionEvent.requestPermission()==='granted'}catch(e){}
     if(ok){st.motion=true;save();if(!sensed)await new Promise(r=>setTimeout(r,900))}if(quiet)return;askOn(false);if(!ok||!sensed)st.motion=false;save();toy?.asked?.(ok&&sensed);stat()}
   $('motion').onclick=()=>ask();$('toss').onclick=()=>toy.toss?.();if(typeof DeviceMotionEvent!=='undefined')addEventListener('devicemotion',felt);
   if(asks&&matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(!sensed)askOn(true)},apple?0:1200);
-  return{again:()=>{if(asks&&st.motion&&!sensed)ask(true)}};
+  return{ask,again:()=>{if(asks&&st.motion&&!sensed)ask(true)}};
 })();
+/* on the glitter, tilting and vibration can each be switched off. The buttons are there only where the phone can do it */
+function feel(){const c=document.body.classList,g=$('gyroB'),b=$('buzzB'),wait=c.contains('ask')&&st.gyro;c.toggle('level',!st.gyro);g.hidden=!c.contains('moves')&&!c.contains('ask');b.hidden=!('vibrate'in navigator)||!matchMedia('(any-pointer:coarse)').matches;
+  g.setAttribute('aria-pressed',st.gyro&&!wait);g.querySelector('b').textContent=wait?'Turn on tilt':st.gyro?'Tilt on':'Tilt off';b.setAttribute('aria-pressed',st.rumble);b.querySelector('b').textContent=st.rumble?'Vibration on':'Vibration off'}
+$('gyroB').onclick=()=>{const c=document.body.classList;if(st.gyro&&c.contains('ask')){phone.ask();return}st.gyro=!st.gyro;save();if(st.gyro&&c.contains('ask'))phone.ask();if(!st.gyro)toy.level?.();feel();stat();play('tick',{vol:.3,rate:st.gyro?1:.8,wet:.1});buzz(8);wake()};
+$('buzzB').onclick=()=>{st.rumble=!st.rumble;save();feel();play('tick',{vol:.3,rate:st.rumble?1:.8,wet:.1});buzz(30)};feel();
 
 /* ---------- stage ---------- */
 const make={pop:Pop,spin:Spin,click:Click,goo:Goo,butter:Butter,choco:Choco,globe:Globe,glitter:Glitter,keys:Keys,piano:Piano},toys={},down=new Set();
@@ -3212,18 +3366,20 @@ const dark=matchMedia('(prefers-color-scheme: dark)'),bgT=C('#fff'),expo={v:1,t:
 const isNight=()=>{const a=document.documentElement.dataset.theme;return a?a==='dark':dark.matches};
 function theme(){
   const night=isNight(),d=!!toy?.dim;
-  document.body.classList.toggle('dim',(d||!!toy?.hot)&&!night);const hex=toy?toy.bg[night?1:0]:'#ffffff';bgT.set(hex);scene.environment=makeEnv(toy?.bounce||hex);expo.t=d?(night?.22:.1):night?.86:1;wake(500);
+  document.body.classList.toggle('dim',(d||!!toy?.hot)&&!night);const hex=toy?toy.bg[night?1:0]:'#ffffff';bgT.set(hex);scene.environment=makeEnv(toy?.bounce||hex);expo.t=d?(night?.22:.1):night?.86:1;wake(500);if(app){const m=$('bar')||document.head.appendChild(Object.assign(document.createElement('meta'),{id:'bar',name:'theme-color'}));m.content=getComputedStyle(document.body).backgroundColor}
 }
 dark.addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 function show(t){
   t=NAMES[t]?t:'pop';const first=!toy,next=get(t);if(toy===next)return;
   toy?.leave?.();if(toy)toy.group.visible=false;down.clear();toy=next;toy.group.visible=true;fitShadow(toy.span,...(toy.mid||[]));st.toy=t;toolNow='';
   document.body.dataset.toy=t;$('name').textContent=NAMES[t];$('motion').textContent=t==='glitter'?'Move it with your phone':'Shake it with your phone';for(const k of ORDER)$('k-'+k).hidden=k!==t;$('ring').style.display='none';
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));{const n=ORDER.indexOf(t),s=document.querySelector('nav').style;s.setProperty('--n',n);s.setProperty('--a',n%5);s.setProperty('--b',n/5|0)}
+  document.querySelectorAll('nav [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));{const n=ORDER.indexOf(t),s=document.querySelector('nav').style;s.setProperty('--n',n);s.setProperty('--a',n%5);s.setProperty('--b',n/5|0)}
   intro=calm.matches?1:.72;iv=0;sway.x=sway.y=sway.tx=sway.ty=0;theme();if(first){tableM.color.copy(bgT);expo.v=expo.t}
   toy.menu?.();stat();save();size();
 }
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.t!==st.toy){show(b.dataset.t);snap(1200,.3);buzz(8)}};
+const mini=(v,e)=>{st.mini=v;save();document.body.classList.add('slide');document.body.classList.toggle('mini',v);snap(v?900:1200,.3);buzz(8);if(!e.detail)setTimeout(()=>$(v?'pull':'tuck').focus(),calm.matches?0:300);wake()};
+$('tuck').onclick=e=>mini(true,e);$('pull').onclick=e=>mini(false,e);
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==st.toy){show(b.dataset.t);snap(1200,.3);buzz(8)}};
 
 /* the loop runs only while something moves, to save battery */
 let raf=0,prev=0,awake=0,slow=0,seen=0,tried=0,settled=false;const best=dpr;
@@ -3231,6 +3387,7 @@ function wake(ms=250){awake=max(awake,performance.now()+ms);if(!raf&&toy){prev=p
 function frame(now){
   const gap=now-prev,dt=clamp(gap/1000,.001,.034);prev=now;
   if(gap>0&&gap<120){seen++;slow+=gap;if(seen===45){const ms=slow/seen;seen=slow=0;if(tried&&ms>tried*.92){dpr=min(best,dpr*1.25);tried=0;settled=true;size()}else if(ms>24&&dpr>1.05&&!settled){tried=ms;dpr=max(1,dpr*.8);size()}else tried=0}}
+  if(tuck!==+st.mini){tuck=calm.matches?+st.mini:clamp(tuck+(st.mini?1:-1)*dt/.24,0,1);frameUp();if(toy!==toys.glitter)toy.resize?.();awake=max(awake,now+80);if(tuck===+st.mini)setTimeout(()=>{document.body.classList.remove('slide');size()},60)}
   let busy=toy.step(dt,now);
   for(let i=0;i<2;i++){iv+=((1-intro)*330-iv*21)*dt/2;intro+=iv*dt/2}toy.group.scale.setScalar(intro);
   for(const a of['x','y'])sway[a]+=(sway['t'+a]-sway[a])*min(1,dt*7);
@@ -3243,7 +3400,7 @@ function frame(now){
 
 /* ---------- touch and keyboard ---------- */
 const P=e=>({id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp});
-const played=()=>window.tally?.(st.toy,NAMES[st.toy]); // tells the visitor counter, if there is one, which toy is in use
+book.busy=()=>down.size>0;const played=()=>{book.touch();window.tally?.(st.toy,NAMES[st.toy])}; // tells the visitor counter, if there is one, which toy is in use
 const lean=p=>{if(calm.matches)return;sway.tx=(p.x/W-.5)*.11;sway.ty=(p.y/H-.5)*-.07};
 canvas.addEventListener('pointerdown',e=>{if(e.button>0)return;try{canvas.setPointerCapture(e.pointerId)}catch{}down.add(e.pointerId);const p=P(e);toy.down(p);lean(p);wake();played()});
 canvas.addEventListener('pointermove',e=>{if(!down.has(e.pointerId))return;const many=e.getCoalescedEvents?.()||[];for(const c of many.length?many:[e])toy.move({id:e.pointerId,x:c.clientX,y:c.clientY,t:c.timeStamp});lean(P(e));wake()});
@@ -3260,7 +3417,7 @@ document.querySelectorAll('.keys').forEach(k=>{
    Shortcuts with Ctrl, Alt or Cmd always reach the browser */
 let playing=false;const apple=/Mac|iP(hone|ad|od)/.test(navigator.userAgent),MODS=/^(Control|Shift|Alt|Meta|OS)/;
 function real(e){
-  const c=e.code,dn=e.type==='keydown';if(!toy?.real||!c||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  const c=e.code,dn=e.type==='keydown';if(shown())return;if(!toy?.real||!c||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
   if(dn&&!playing&&/^(Tab|Enter|NumpadEnter|Space)$/.test(c)){const f=document.activeElement;if(c==='Tab'||f&&f!==document.body&&!f.closest('.keys'))return}
   if(!toy.real(c)){if(c==='Escape')playing=false;return}
   const combo=!MODS.test(c)&&(e.ctrlKey||e.metaKey||e.altKey)&&!e.getModifierState?.('AltGraph');if(!combo)e.preventDefault();if(e.repeat)return;
