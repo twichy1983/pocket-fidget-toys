@@ -45,6 +45,8 @@ const NAMES = [
   ["ridge:{n:'Timber Ridge'", "middle:{n:'Middle school'"],
   ["on:'TIMBER RIDGE'", "on:'MIDDLE SCHOOL'"],
   ["signboard(['TIMBER','RIDGE']", "signboard(['MIDDLE','SCHOOL']"],
+  ["'floam','Floam slime'", "'floam','Foam bead slime'"],
+  ["n:'Styrofoam beads'", "n:'Foam beads'"],
 ];
 const plain = s => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 for (const [web, app] of NAMES) swap(web, plain(web), app);
@@ -55,7 +57,7 @@ swap('room for "Middle school"', /@media\(max-width:360px\)\{#sounds button/, '#
 for (const [web, app] of [['sahs', 'high'], ['ridge', 'middle']])
   swap(`picture of the ${app} school globe`, new RegExp(`\\b${web}:'UklGR[^']*'`), `${app}:'${fs.readFileSync(path.join(__dirname, 'globes', app + '.webp')).toString('base64')}'`);
 
-const names = page.match(/Cherry|\bMX\b|'Topre'|'Alps'|[Pp]op[- ]it\b|SAHS|sahs:|Timber|TIMBER|'Velcro'|Kinetic|Bubble wrap|Candy land/g);
+const names = page.match(/Cherry|\bMX\b|'Topre'|'Alps'|[Pp]op[- ]it\b|SAHS|sahs:|Timber|TIMBER|'Velcro'|Kinetic|Bubble wrap|Candy land|Floam|Styrofoam/g);
 if (names) { console.error('Stopped: the page still has these names:', [...new Set(names)].join(', ')); process.exit(1); }
 
 const left = page.match(/(?:src|href)="https?:[^"]*"|url\(['"]?https?:[^)]*\)|goatcounter|gc\.zgo/g);

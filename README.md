@@ -1,6 +1,6 @@
 # Pocket fidget toys
 
-Ten 3D fidget toys for your phone, in one web page.
+Eleven 3D fidget toys for your phone, in one web page.
 
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
@@ -14,6 +14,7 @@ Ten 3D fidget toys for your phone, in one web page.
 - **Glitter:** the whole screen is loose glitter, edge to edge. Push it around with your fingers or flick it into the air. Tilt the phone and it slides down and piles up on the low side; shake the phone to spread it out again. Tilt and vibration each have their own on and off button. Mini tools move it too: a leaf blower, a rake, a push broom, a shovel and a bulldozer. The glitter and the background underneath can each be any color.
 - **Keys:** a computer keyboard where all 68 keys sound different: snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more. Tap Sound to put one sound on every key instead. On a computer, type on your real keyboard and the same keys move on the toy.
 - **Piano:** a piano in three sizes, chosen with the Size button: partial (three octaves, one at a time), half (44 keys) and full (all 88 keys), with a sustain pedal. When a piano is wider than the screen, slide the strip of small keys to move along it. Tap or slide across the keys, or play it from a real keyboard: A to ' are the white keys, the row above has the black keys, Space is the pedal, and Z and X change the octave.
+- **Slime:** a slime lab. Pour glue, activator and anything else from a shelf of 45 ingredients into a bowl, stir it, then take the slime out to stretch, squish and press. There are 30 recipes to find, from butter and cloud slime to oobleck, or mix your own. Some do more: turn the lights off for glow-in-the-dark slime, warm up the color-changing one with a finger, hold a magnet over the magnetic one, or push fart slime into its tub.
 
 The spinner, switches, jelly, butter, chocolate, keyboard and piano can be recolored or painted too, and switched between matte and gloss. Your choices are remembered on your device.
 

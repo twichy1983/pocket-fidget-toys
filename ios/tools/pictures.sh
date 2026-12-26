@@ -22,7 +22,7 @@ xcrun simctl install "$id" "$app"
 seen() { xcrun simctl spawn "$id" log show --last 10m --style compact --predicate 'subsystem == "FidgetToys"' 2>/dev/null | grep -oE 'TOYS (READY|ERROR).*' || true; }
 
 n=0
-for toy in pop spin click goo butter choco globe glitter keys piano; do
+for toy in pop spin click goo butter choco globe glitter keys piano slime; do
   n=$((n + 1))
   xcrun simctl launch --terminate-running-process "$id" "$bundle" -toy "$toy" >/dev/null
   for _ in $(seq 30); do
@@ -38,4 +38,4 @@ seen > "$out/log.txt"
 cat "$out/log.txt"
 sips -g pixelWidth -g pixelHeight "$out/01-pop.png" | tail -2
 if grep -q 'TOYS ERROR' "$out/log.txt"; then echo "::error::The page reported a problem. See log.txt."; exit 1; fi
-if [ "$(grep -c 'TOYS READY' "$out/log.txt")" -lt 10 ]; then echo "::error::Some toys never opened. See log.txt."; exit 1; fi
+if [ "$(grep -c 'TOYS READY' "$out/log.txt")" -lt 11 ]; then echo "::error::Some toys never opened. See log.txt."; exit 1; fi
