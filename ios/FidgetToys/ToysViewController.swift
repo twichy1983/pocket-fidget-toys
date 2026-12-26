@@ -72,6 +72,7 @@ final class ToysViewController: UIViewController, WKNavigationDelegate, WKScript
         if let wanted = body["tilts"] as? Bool { motion.setWanted(wanted) }
         if let saved = body["save"] as? [String: String] { SavedCopy.write(saved) }
         if let what = body["share"] as? [String: String] { share(what) }
+        if let text = body["copy"] as? String { UIPasteboard.general.string = text }
         if let toy = body["ready"] as? String { log.notice("TOYS READY \(toy, privacy: .public)") }
         if let problem = body["error"] as? String { log.error("TOYS ERROR \(problem, privacy: .public)") }
     }

@@ -24,6 +24,7 @@ The gear at the top right opens a menu:
 - **QR code:** a code a friend can scan to open the toys.
 - **Analytics:** time played overall, by day and for each toy, plus records like the most clicks in a minute, top spinner speed and longest jelly stretch. It is kept on your device only.
 - **Add to home screen:** puts a fidget spinner icon on your phone that opens the app like any other.
+- **Feedback:** send an email with a problem or an idea.
 
 The small arrow on the toolbar hides all the bars and tools for more room, and the tab at the edge of the screen brings them back. Whatever tool you were holding stays in use.
 

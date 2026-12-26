@@ -68,8 +68,8 @@ dialog #a-day{margin-bottom:10px}#a-day{font-size:17px;font-variant-numeric:tabu
 .fine{padding:14px var(--x) max(28px,env(safe-area-inset-bottom,0px));font-size:15px;opacity:.8}
 #d-qr{background:var(--pop)}#d-qr[open]{display:grid;grid-template-rows:auto 1fr}.scan{display:grid;place-content:center;justify-items:center;gap:18px;padding:0 18px 40px;text-align:center;text-wrap:balance}.scan svg{width:min(80vw,58vh,440px);height:auto;border-radius:24px;display:block}
 .card{width:min(calc(100% - 28px),400px);padding:14px 14px 20px 22px;border-radius:30px}.card>:not(.top){margin-right:8px}.card .shut{box-shadow:none}.card img{display:block;margin:10px 0 14px;border-radius:19px}
-.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.ways a,#h-link a{display:grid;place-content:center;min-height:50px;border-radius:20px;background:var(--ink);color:var(--paper);text-decoration:none}.ways a[hidden]{display:none}
-.copy{display:flex;gap:8px;margin-top:10px}.copy input{flex:1;height:50px;padding:0 14px;border:2px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:18px;background:none;color:inherit;font:inherit;text-overflow:ellipsis}.copy button{padding:0 18px;border-radius:20px;background:var(--ink);color:var(--paper)}#s-said{min-height:21px;margin-top:8px!important}
+.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.ways a,.ways button,#h-link a{display:grid;place-content:center;min-height:50px;border-radius:20px;background:var(--ink);color:var(--paper);text-decoration:none}.ways a[hidden]{display:none}
+.copy{display:flex;gap:8px;margin-top:10px}.copy input{flex:1;height:50px;padding:0 14px;border:2px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:18px;background:none;color:inherit;font:inherit;text-overflow:ellipsis}.copy button{padding:0 18px;border-radius:20px;background:var(--ink);color:var(--paper)}#s-said,#f-said{min-height:21px;margin-top:8px!important}#f-addr{margin-top:10px!important;font-weight:600;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}#d-mail .ways{margin-top:14px}
 .card ol{padding-left:22px;line-height:1.4}.card ol li+li{margin-top:8px}.card .note{list-style:none;margin-left:-22px;font-size:15px;opacity:.8}#h-ios svg{width:20px;height:20px;vertical-align:-4px}#h-link a{margin-top:14px}.card [hidden]{display:none}
 .keys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #ring{position:absolute;left:0;top:0;border:4px solid var(--ink);border-radius:50%;box-shadow:0 0 0 3px var(--paper);pointer-events:none;display:none}
@@ -162,6 +162,7 @@ body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.min
   <button id="m-qr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500M20 14v3M14 20h3M20 20v.01"/></svg>QR code</button>
   <button id="m-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20V10"/></svg>Analytics</button>
   <button id="m-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11.500L12 4l8.500 7.500M6 10v9.500h12V10M12 11.500v5M9.500 14h5"/></svg>Add to home screen</button>
+  <button id="m-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h12a2.500 2.500 0 0 1 2.500 2.500v7a2.500 2.500 0 0 1-2.500 2.500h-6L7.500 20.500v-4H6A2.500 2.500 0 0 1 3.500 14V7A2.500 2.500 0 0 1 6 4.500zM8 8.700h8M8 12.300h5"/></svg>Feedback</button>
 </div>
 <dialog id="d-stats" class="full" aria-labelledby="a-title"><div class="top"><h2 id="a-title">Analytics</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <section class="hero"><div><p id="a-all"></p><p id="a-since"></p></div><div><p id="a-day" aria-live="polite"></p><div id="a-week" role="group" aria-label="Time played in the last 7 days"></div></div></section>
@@ -173,6 +174,9 @@ body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.min
 <dialog id="d-share" class="card" aria-labelledby="s-title"><div class="top"><h2 id="s-title">Share link</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="ways"><a id="s-sms">Messages</a><a id="s-fb">Messenger</a><a id="s-wa" target="_blank" rel="noopener">WhatsApp</a><a id="s-mail">Email</a></div>
   <div class="copy"><input id="s-link" readonly aria-label="Link to this app"><button id="s-copy">Copy</button></div><p id="s-said" role="status"></p></dialog>
+<dialog id="d-mail" class="card" aria-labelledby="f-title"><div class="top"><h2 id="f-title">Feedback</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p>Found a problem, or have an idea for a toy? Send an email to:</p><p id="f-addr">SnapAndSquishInfo@gmail.com</p>
+  <div class="ways"><a href="mailto:SnapAndSquishInfo@gmail.com?subject=Pocket%20fidget%20toys%20feedback">Write an email</a><button id="f-copy">Copy address</button></div><p id="f-said" role="status"></p></dialog>
 <div class="keys" id="k-pop"></div>
 <div class="keys" id="k-spin" hidden><button aria-label="Fidget spinner. Press space or an arrow key to spin it."></button><button id="a-ext" aria-label="Fire extinguisher. Hold space to spray the spinner."></button></div>
 <div class="keys" id="k-click" hidden>
@@ -699,9 +703,14 @@ const calmSay=(el,s)=>{el.textContent=s;clearTimeout(el.t);el.t=setTimeout(()=>e
 $('m-share').onclick=async()=>{const d={title:'Pocket fidget toys',text:'Play with these fidget toys:',url:LINK};
   if(navigator.share)try{openMore(false);await navigator.share(d);return}catch(e){if(e.name==='AbortError')return}
   const q=encodeURIComponent(d.text+' '+LINK);$('s-sms').href='sms:?&body='+q;$('s-fb').href='fb-messenger://share/?link='+encodeURIComponent(LINK);$('s-fb').hidden=!matchMedia('(pointer:coarse)').matches;$('s-wa').href='https://wa.me/?text='+q;$('s-mail').href='mailto:?subject='+encodeURIComponent(d.title)+'&body='+q;sheet('d-share')};
-$('s-copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(LINK);ok=true}catch{const i=$('s-link');i.select();try{ok=document.execCommand('copy')}catch{}}calmSay($('s-said'),ok?'Link copied':'Press and hold the link to copy it')};
+const copied=async(text,pick)=>{try{await navigator.clipboard.writeText(text);return true}catch{pick();try{return document.execCommand('copy')}catch{return false}}};
+$('s-copy').onclick=async()=>calmSay($('s-said'),await copied(LINK,()=>$('s-link').select())?'Link copied':'Press and hold the link to copy it');
 $('s-link').value=LINK;$('s-link').onclick=e=>e.target.select();
 $('m-qr').onclick=()=>sheet('d-qr');
+
+/* feedback by email. The address can be copied too, for devices without a mail app */
+$('m-mail').onclick=()=>sheet('d-mail');
+$('f-copy').onclick=async()=>{const a=$('f-addr');calmSay($('f-said'),await copied(a.textContent,()=>getSelection().selectAllChildren(a))?'Address copied':'Press and hold the address to copy it')};
 
 /* a shortcut on the home screen: Android and computers can add it from here, an iPhone only from its own menu */
 let install=null;const app=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1,home=location.hostname==='twichy1983.github.io'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname);

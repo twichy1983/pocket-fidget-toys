@@ -18,6 +18,8 @@ set(navigator,'standalone',true);
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch{}
 
 if(app.haptics)set(navigator,'vibrate',p=>{send({buzz:[].concat(p)});return true});
+/* web pages can only copy from a secure address, which the app's own isn't */
+set(navigator,'clipboard',{writeText:async t=>send({copy:String(t)})});
 set(navigator,'share',async d=>send({share:{text:d.text||'',url:d.url||''}}));
 
 if(typeof DeviceMotionEvent==='undefined')window.DeviceMotionEvent=class extends Event{};

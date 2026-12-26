@@ -25,7 +25,7 @@ On GitHub, open **Actions > iPhone app > Run workflow**, choose **Test it** and 
 This doesn't need the $99 membership. It needs an iPhone with iOS 17.5 or later, a cable and an Apple ID. The app works for 7 days, then you install it again.
 
 1. On GitHub, run the workflow with **Make an install file**. When it finishes, download **iPhone install file** from the bottom of the run's page and unzip it to get `FidgetToys.ipa`.
-2. On Windows, install iTunes and iCloud from the links at <https://sideloadly.io>, then Sideloadly itself. The Microsoft Store versions of iTunes and iCloud don't work with it, so remove those first.
+2. On Windows, remove the Microsoft Store versions of iTunes and iCloud if you have them, because Sideloadly doesn't work with those. Then install [iTunes](https://www.apple.com/itunes/download/win64) and [iCloud](https://updates.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe) from Apple, restart, and install [Sideloadly](https://sideloadly.io). Its site has the same two Apple links, in a box that opens after you press **Windows**.
 3. Plug in the iPhone, unlock it and tap **Trust**.
 4. Drag `FidgetToys.ipa` into Sideloadly, enter an Apple ID and press **Start**. Sideloadly isn't made by Apple, so a spare Apple ID is safer than your main one.
 5. On the iPhone, open **Settings > General > VPN & Device Management**, tap the Apple ID and trust it.
