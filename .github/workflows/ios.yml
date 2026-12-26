@@ -1,0 +1,109 @@
+# Builds the iPhone app in the ios folder on GitHub's Mac computers, for when you don't have a Mac.
+# It never starts by itself. On GitHub: Actions > iPhone app > Run workflow.
+#   Test it        builds the app, opens every toy on a pretend iPhone and iPad, and saves the pictures
+#   Send to Apple  builds the real app and sends it to App Store Connect (needs the 4 secrets in ios/README.md)
+name: iPhone app
+
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        options: [Test it, Send to Apple]
+        default: Test it
+      version:
+        description: Version number (raise it for every release)
+        default: "1.0"
+
+permissions:
+  contents: read
+
+env:
+  PROJECT: ios/FidgetToys.xcodeproj
+
+jobs:
+  test:
+    if: inputs.what == 'Test it'
+    name: Test on ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild build -project "$PROJECT" -scheme FidgetToys -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/build" \
+            CODE_SIGNING_ALLOWED=NO | tee "$RUNNER_TEMP/build.log" | grep -E 'warning:|error:|BUILD'
+          test -d "$RUNNER_TEMP/build/Build/Products/Release-iphonesimulator/FidgetToys.app/Web"
+      - name: Open every toy and take its picture
+        run: bash ios/tools/pictures.sh ${{ matrix.device }} "$RUNNER_TEMP/build/Build/Products/Release-iphonesimulator/FidgetToys.app" "$RUNNER_TEMP/pictures"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.device }} pictures
+          path: |
+            ${{ runner.temp }}/pictures
+            ${{ runner.temp }}/build.log
+
+  send:
+    if: inputs.what == 'Send to Apple'
+    name: Send to App Store Connect
+    runs-on: xcode-27
+    timeout-minutes: 45
+    env:
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.APPLE_KEY_ID }}
+      ISSUER: ${{ secrets.APPLE_ISSUER_ID }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Check that the secrets are there
+        env:
+          KEY: ${{ secrets.APPLE_KEY }}
+        run: |
+          for name in TEAM KEY_ID ISSUER KEY; do
+            [ -n "${!name}" ] || { echo "::error::A secret is missing ($name). See step 4 in ios/README.md."; exit 1; }
+          done
+          [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]] || { echo "::error::The version must look like 1.0 or 1.0.1"; exit 1; }
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Built without signing first. Apple signs it in the next step, so no certificate has to be made or stored.
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild archive -project "$PROJECT" -scheme FidgetToys -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/FidgetToys.xcarchive" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" DEVELOPMENT_TEAM="$TEAM" \
+            CODE_SIGNING_ALLOWED=NO | grep -E 'warning:|error:|ARCHIVE'
+      - name: Sign and send
+        env:
+          KEY: ${{ secrets.APPLE_KEY }}
+        run: |
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
+          cat > "$RUNNER_TEMP/export.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/FidgetToys.xcarchive" -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER"
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"

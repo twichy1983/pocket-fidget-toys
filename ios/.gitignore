@@ -1,0 +1,9 @@
+# Never share these: Apple keys and certificates
+*.p8
+*.p12
+*.mobileprovision
+# Made by Xcode
+xcuserdata/
+build/
+DerivedData/
+.DS_Store

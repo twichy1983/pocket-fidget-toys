@@ -1,0 +1,272 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F1D6E7000000000000000101 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000001 /* AppDelegate.swift */; };
+		F1D6E7000000000000000102 /* ToysViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000002 /* ToysViewController.swift */; };
+		F1D6E7000000000000000103 /* AppFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000003 /* AppFiles.swift */; };
+		F1D6E7000000000000000104 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000004 /* Haptics.swift */; };
+		F1D6E7000000000000000105 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000005 /* Motion.swift */; };
+		F1D6E7000000000000000106 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000006 /* Assets.xcassets */; };
+		F1D6E7000000000000000107 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000007 /* PrivacyInfo.xcprivacy */; };
+		F1D6E7000000000000000108 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = F1D6E7000000000000000008 /* Web */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F1D6E7000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		F1D6E7000000000000000002 /* ToysViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToysViewController.swift; sourceTree = "<group>"; };
+		F1D6E7000000000000000003 /* AppFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFiles.swift; sourceTree = "<group>"; };
+		F1D6E7000000000000000004 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		F1D6E7000000000000000005 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		F1D6E7000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F1D6E7000000000000000007 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F1D6E7000000000000000008 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		F1D6E7000000000000000009 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1D6E700000000000000000A /* FidgetToys.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FidgetToys.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F1D6E7000000000000000201 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F1D6E7000000000000000301 = {
+			isa = PBXGroup;
+			children = (
+				F1D6E7000000000000000302 /* FidgetToys */,
+				F1D6E7000000000000000303 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F1D6E7000000000000000302 /* FidgetToys */ = {
+			isa = PBXGroup;
+			children = (
+				F1D6E7000000000000000001 /* AppDelegate.swift */,
+				F1D6E7000000000000000002 /* ToysViewController.swift */,
+				F1D6E7000000000000000003 /* AppFiles.swift */,
+				F1D6E7000000000000000004 /* Haptics.swift */,
+				F1D6E7000000000000000005 /* Motion.swift */,
+				F1D6E7000000000000000008 /* Web */,
+				F1D6E7000000000000000006 /* Assets.xcassets */,
+				F1D6E7000000000000000009 /* Info.plist */,
+				F1D6E7000000000000000007 /* PrivacyInfo.xcprivacy */,
+			);
+			path = FidgetToys;
+			sourceTree = "<group>";
+		};
+		F1D6E7000000000000000303 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F1D6E700000000000000000A /* FidgetToys.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F1D6E7000000000000000401 /* FidgetToys */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1D6E7000000000000000602 /* Build configuration list for PBXNativeTarget "FidgetToys" */;
+			buildPhases = (
+				F1D6E7000000000000000202 /* Sources */,
+				F1D6E7000000000000000201 /* Frameworks */,
+				F1D6E7000000000000000203 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FidgetToys;
+			productName = FidgetToys;
+			productReference = F1D6E700000000000000000A /* FidgetToys.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F1D6E7000000000000000501 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					F1D6E7000000000000000401 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = F1D6E7000000000000000601 /* Build configuration list for PBXProject "FidgetToys" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F1D6E7000000000000000301;
+			productRefGroup = F1D6E7000000000000000303 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F1D6E7000000000000000401 /* FidgetToys */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F1D6E7000000000000000203 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1D6E7000000000000000106 /* Assets.xcassets in Resources */,
+				F1D6E7000000000000000107 /* PrivacyInfo.xcprivacy in Resources */,
+				F1D6E7000000000000000108 /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F1D6E7000000000000000202 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1D6E7000000000000000101 /* AppDelegate.swift in Sources */,
+				F1D6E7000000000000000102 /* ToysViewController.swift in Sources */,
+				F1D6E7000000000000000103 /* AppFiles.swift in Sources */,
+				F1D6E7000000000000000104 /* Haptics.swift in Sources */,
+				F1D6E7000000000000000105 /* Motion.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F1D6E7000000000000000701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F1D6E7000000000000000702 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F1D6E7000000000000000703 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FidgetToys/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.twichy1983.pocketfidgettoys;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F1D6E7000000000000000704 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FidgetToys/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.twichy1983.pocketfidgettoys;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F1D6E7000000000000000601 /* Build configuration list for PBXProject "FidgetToys" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1D6E7000000000000000701 /* Debug */,
+				F1D6E7000000000000000702 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1D6E7000000000000000602 /* Build configuration list for PBXNativeTarget "FidgetToys" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1D6E7000000000000000703 /* Debug */,
+				F1D6E7000000000000000704 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F1D6E7000000000000000501 /* Project object */;
+}
