@@ -57,7 +57,8 @@ swap('room for "Middle school"', /@media\(max-width:360px\)\{#sounds button/, '#
 for (const [web, app] of [['sahs', 'high'], ['ridge', 'middle']])
   swap(`picture of the ${app} school globe`, new RegExp(`\\b${web}:'UklGR[^']*'`), `${app}:'${fs.readFileSync(path.join(__dirname, 'globes', app + '.webp')).toString('base64')}'`);
 
-const names = page.match(/Cherry|\bMX\b|'Topre'|'Alps'|[Pp]op[- ]it\b|SAHS|sahs:|Timber|TIMBER|'Velcro'|Kinetic|Bubble wrap|Candy land|Floam|Styrofoam/g);
+// cherry is also a wood in the wood shop: only that one label is allowed
+const names = page.replace("cherry:{n:'Cherry',a:", '').match(/Cherry|\bMX\b|'Topre'|'Alps'|[Pp]op[- ]it\b|SAHS|sahs:|Timber|TIMBER|'Velcro'|Kinetic|Bubble wrap|Candy land|Floam|Styrofoam/g);
 if (names) { console.error('Stopped: the page still has these names:', [...new Set(names)].join(', ')); process.exit(1); }
 
 const left = page.match(/(?:src|href)="https?:[^"]*"|url\(['"]?https?:[^)]*\)|goatcounter|gc\.zgo/g);

@@ -1,6 +1,6 @@
 # Pocket fidget toys
 
-Eleven 3D fidget toys for your phone, in one web page.
+Twelve 3D fidget toys for your phone, in one web page.
 
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
@@ -15,6 +15,7 @@ Eleven 3D fidget toys for your phone, in one web page.
 - **Keys:** a computer keyboard where all 68 keys sound different: snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more. Tap Sound to put one sound on every key instead. On a computer, type on your real keyboard and the same keys move on the toy.
 - **Piano:** a piano in three sizes, chosen with the Size button: partial (three octaves, one at a time), half (44 keys) and full (all 88 keys), with a sustain pedal. When a piano is wider than the screen, slide the strip of small keys to move along it. Tap or slide across the keys, or play it from a real keyboard: A to ' are the white keys, the row above has the black keys, Space is the pedal, and Z and X change the octave.
 - **Slime:** a slime lab. Pour glue, activator and anything else from a shelf of 45 ingredients into a bowl, stir it, then take the slime out to stretch, squish, press and roll into a ball. There are 30 recipes to find, from butter and cloud slime to oobleck, or mix your own. Some do more: turn the lights off for glow-in-the-dark slime, warm up the color-changing one with a finger, hold a magnet over the magnetic one, or push fart slime into its tub.
+- **Wood:** a wood shop with three benches. *Build:* stack twelve kinds of blocks in fourteen woods (purpleheart, curly maple, zebrawood and more), then hammer in nails, drive screws, drill holes, saw blocks in half, glue, sand and varnish them, or whack them with the mallet. *Lathe:* start it, push a gouge into the spinning wood and watch the curls fly, then sand and wax what you made. *Carve:* dig into a block with eight hand tools, follow a pencil pattern or your own idea, tap for a mallet blow, and finish it with sandpaper, a wood burner and oil. Every bench can stain the whole piece so that the grain shows through, paint all of it, paint with a brush, or take the color off again, and has a brush and a blower for the sawdust and shavings. Each bench keeps its work until you come back, and clearing one can be undone.
 
 The spinner, switches, jelly, butter, chocolate, keyboard and piano can be recolored or painted too, and switched between matte and gloss. Your choices are remembered on your device.
 

@@ -17,13 +17,13 @@ Pop, spin, snap and squish
 **Keywords** (100 at most)
 
 ```
-slime,popper,spinner,asmr,jelly,squishy,butter,chocolate,snowglobe,glitter,keyboard,piano,calm
+slime,popper,spinner,asmr,jelly,squishy,butter,chocolate,snowglobe,glitter,keyboard,piano,wood
 ```
 
 **Description**
 
 ```
-Eleven 3D fidget toys to play with, all in one place.
+Twelve 3D fidget toys to play with, all in one place.
 
 • Pop: a bubble popper in 21 shapes that you can color or paint
 • Spin: a metal fidget spinner that heats up, glows and catches fire. Grab the extinguisher!
@@ -36,6 +36,7 @@ Eleven 3D fidget toys to play with, all in one place.
 • Keys: a keyboard where every key sounds different
 • Piano: from three octaves up to all 88 keys
 • Slime: mix 45 ingredients into 30 kinds of slime, then stretch, squish and press it
+• Wood: stack, nail, screw, drill and saw wooden blocks, shape wood on a spinning lathe, or carve it by hand
 
 Change the colors, switch between matte and gloss, and see how long you've played and your best scores.
 
@@ -69,7 +70,7 @@ https://twichy1983.github.io/pocket-fidget-toys/ios/privacy.html
 **Notes for the reviewer**
 
 ```
-All eleven toys work offline and there is nothing to sign in to. The 3D toys are drawn on the device.
+All twelve toys work offline and there is nothing to sign in to. The 3D toys are drawn on the device.
 To try the features that use the phone: tap any toy to feel the haptics, open Glitter and tilt the phone, and open Globe and shake it.
 ```
 
