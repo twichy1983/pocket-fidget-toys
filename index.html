@@ -52,7 +52,7 @@ body.mini :is(#tools,#kit,#lab,#motion,#cuts,#floorB){visibility:hidden;opacity:
 body.mini #strip{--nav:calc(min(14px,env(safe-area-inset-bottom,0px)) + 12px);--bar:0px}body.slide #strip{transition:bottom .26s cubic-bezier(.4,0,.3,1)}
 /* tilt and vibration for the glitter */
 #feel{display:none;gap:8px}body[data-toy=glitter]:not(.paint) #feel{display:flex}#feel button{height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;white-space:nowrap;display:flex;align-items:center;gap:8px}#feel button[hidden]{display:none}#feel b{font-weight:500}
-#feel svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}#feel .no{display:none}#feel [aria-pressed=false] .no{display:block}#feel [aria-pressed=false] :is(svg,b){opacity:.6}
+#feel svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}#feel .no{display:none}#feel [aria-pressed=false] .no{display:block}#feel [aria-pressed=false] :is(svg,b){opacity:.6}@media(max-width:480px),(max-height:520px){#feel.trio button{flex-direction:column;justify-content:center;gap:1px;height:52px;padding:1px 13px 0;border-radius:20px;font-size:13px;line-height:1.25}}
 body.level[data-toy=glitter]:not(.paint) #still{display:flex}
 /* screens that open over the toys */
 dialog{--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#221d29);--on:light-dark(#fff,#1d1a26);border:0;padding:0;color:var(--ink);background:var(--paper);overscroll-behavior:contain}dialog::backdrop{background:#0f0c1699}
@@ -229,7 +229,7 @@ body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.min
 <div id="ring"></div>
 <button id="motion">Shake it with your phone</button>
 <div id="kit">
-  <div id="feel" role="group" aria-label="Tilt and vibration"><button id="gyroB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500h7a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 7 17V7a1.500 1.500 0 0 1 1.500-1.500zM3.500 14.500a9 9 0 0 1 0-5M20.500 9.500a9 9 0 0 1 0 5"/><path class="no" d="M4 3l16 18"/></svg><b>Tilt on</b></button><button id="buzzB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500h6a1.500 1.500 0 0 1 1.500 1.500v12a1.500 1.500 0 0 1-1.500 1.500H9A1.500 1.500 0 0 1 7.500 18V6A1.500 1.500 0 0 1 9 4.500zM4.500 8.500L3 10.200l1.500 1.800L3 13.800l1.500 1.700M19.500 8.500l1.500 1.700-1.500 1.800 1.500 1.800-1.500 1.700"/><path class="no" d="M4 3l16 18"/></svg><b>Vibration on</b></button></div>
+  <div id="feel" role="group" aria-label="Tilt, toolbar and vibration"><button id="gyroB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500h7a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 7 17V7a1.500 1.500 0 0 1 1.500-1.500zM3.500 14.500a9 9 0 0 1 0-5M20.500 9.500a9 9 0 0 1 0 5"/><path class="no" d="M4 3l16 18"/></svg><b>Tilt on</b></button><button id="stayB" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M10 4v5.500L7.500 13v1.500h9V13L14 9.500V4M12 14.500V20"/><path class="no" d="M4 3l16 18"/></svg><b>Toolbar hides</b></button><button id="buzzB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500h6a1.500 1.500 0 0 1 1.500 1.500v12a1.500 1.500 0 0 1-1.500 1.500H9A1.500 1.500 0 0 1 7.500 18V6A1.500 1.500 0 0 1 9 4.500zM4.500 8.500L3 10.200l1.500 1.800L3 13.800l1.500 1.700M19.500 8.500l1.500 1.700-1.500 1.800 1.500 1.800-1.500 1.700"/><path class="no" d="M4 3l16 18"/></svg><b>Vibration on</b></button></div>
   <div id="still"><button id="toss">Shake it up</button><button id="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/></svg>Tip it</button></div>
   <div id="floor" role="group" aria-label="Colors" hidden><div id="which"><button data-w="glit" aria-pressed="true">Glitter</button><button data-w="floor" aria-pressed="false">Background</button></div><button data-f="" aria-label="Glitter, as it was"><i></i></button><button data-f="#e8154f" aria-label="Red"><i style="background:#e8154f"></i></button><button data-f="#ff6a0a" aria-label="Orange"><i style="background:#ff6a0a"></i></button><button data-f="#ffc60a" aria-label="Yellow"><i style="background:#ffc60a"></i></button><button data-f="#12a94c" aria-label="Green"><i style="background:#12a94c"></i></button><button data-f="#12b8b0" aria-label="Teal"><i style="background:#12b8b0"></i></button><button data-f="#0a6fe6" aria-label="Blue"><i style="background:#0a6fe6"></i></button><button data-f="#6a34d8" aria-label="Purple"><i style="background:#6a34d8"></i></button><button data-f="#ff5fa8" aria-label="Pink"><i style="background:#ff5fa8"></i></button><button data-f="#8a5230" aria-label="Brown"><i style="background:#8a5230"></i></button><button data-f="#8fd3ff" aria-label="Sky blue"><i style="background:#8fd3ff"></i></button><button data-f="#f7f4ee" aria-label="White"><i style="background:#f7f4ee"></i></button><button data-f="#26222e" aria-label="Black"><i style="background:#26222e"></i></button><label id="fmix"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input type="color" value="#b9f27c" aria-label="Pick any color"></label></div>
   <div id="hands" role="group" aria-label="Tool"><button data-h="finger" aria-label="Finger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12.500V5a1.800 1.800 0 0 1 3.600 0v5.500l5 1.100a2.600 2.600 0 0 1 2 2.900l-.5 3.500a4 4 0 0 1-4 3.500h-2.600a4 4 0 0 1-3.300-1.700L5 15.200a1.700 1.700 0 0 1 2.500-2.200z"/></svg></button><button data-h="blower" aria-label="Leaf blower"><canvas width="8" height="8"></canvas></button><button data-h="rake" aria-label="Rake"><canvas width="8" height="8"></canvas></button><button data-h="broom" aria-label="Push broom"><canvas width="8" height="8"></canvas></button><button data-h="shovel" aria-label="Shovel"><canvas width="8" height="8"></canvas></button><button data-h="dozer" aria-label="Bulldozer"><canvas width="8" height="8"></canvas></button></div>
@@ -285,7 +285,7 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,pokes:0,bars:0,notes:0,gyro:true,rumble:true,mini:false,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,pokes:0,bars:0,notes:0,gyro:true,stay:false,rumble:true,mini:false,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 if(st.mini)document.body.classList.add('mini');
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
@@ -827,14 +827,14 @@ function judge(mix){
 /* ================= slime lab: how slime moves ================= */
 /* A few thousand crumbs of stretchy fluid, seen from above. Each step their push and pull is worked out on a grid (the material point method) and handed back to them.
    Every crumb remembers how far it has been stretched (p, q, r) and slowly forgets it, which is what makes slime slime: quick pulls spring back, slow ones flow.
-   k holds what kind of slime it is: G springiness, lam how long it remembers (s), eta thickness, g weight, h0 how deep it likes to lie, pull how strongly it holds together, fr grip on the table, soft the bend it keeps */
+   k holds what kind of slime it is: G springiness, lam how long it remembers (s), eta thickness, g weight, h0 how deep it likes to lie, pull how strongly it holds together, fr grip on the table, soft the bend it keeps. stand is how much taller than that a crumb stays for now, because it was rolled into a ball */
 function dough(CAP){
   const DX=.12,HALF=4.32,GN=76,INV=1/DX,VP=.00175,F=n=>new Float32Array(n);
-  const x=F(CAP),y=F(CAP),u=F(CAP),v=F(CAP),a=F(CAP),b=F(CAP),c=F(CAP),d=F(CAP),p=F(CAP),q=F(CAP),r=F(CAP),h=F(CAP),cure=F(CAP).fill(1);
+  const x=F(CAP),y=F(CAP),u=F(CAP),v=F(CAP),a=F(CAP),b=F(CAP),c=F(CAP),d=F(CAP),p=F(CAP),q=F(CAP),r=F(CAP),h=F(CAP),cure=F(CAP).fill(1),stand=F(CAP);
   const gm=F(GN*GN),gu=F(GN*GN),gv=F(GN*GN),gc=F(GN*GN*4),w=F(6);
-  const s={n:0,x,y,u,v,h,p,q,r,cure,VP,DX,GN,HALF,gm,hands:[],lean:[0,0],box:[-4,4,-4,4],bowl:{R:1.92,flat:1.2,rise:.95,on:1,hard:0},fast:0,shear:0,
+  const s={n:0,x,y,u,v,h,p,q,r,cure,stand,VP,DX,GN,HALF,gm,hands:[],lean:[0,0],box:[-4,4,-4,4],bowl:{R:1.92,flat:1.2,rise:.95,on:1,hard:0},fast:0,shear:0,
     k:{G:0,lam:.2,eta:.4,g:42,h0:0,pull:0,fr:.4,soft:0,calm:6},
-    add(X,Y,U=0,V=0){if(s.n>=CAP)return -1;const i=s.n++;x[i]=X;y[i]=Y;u[i]=U;v[i]=V;a[i]=b[i]=c[i]=d[i]=0;p[i]=q[i]=1;r[i]=0;h[i]=.2;cure[i]=1;return i},
+    add(X,Y,U=0,V=0){if(s.n>=CAP)return -1;const i=s.n++;x[i]=X;y[i]=Y;u[i]=U;v[i]=V;a[i]=b[i]=c[i]=d[i]=0;p[i]=q[i]=1;r[i]=0;h[i]=.2;cure[i]=1;stand[i]=0;return i},
     /* depth of the slime at a place */
     at(X,Y){const X1=(X+HALF)*INV,Y1=(Y+HALF)*INV,I=X1-.5|0,J=Y1-.5|0;if(!(X1>1&&Y1>1)||I>GN-4||J>GN-4)return 0;const f=X1-I,e=Y1-J;let t=0;
       for(let j=0;j<3;j++){const wy=j===0?.5*(1.5-e)**2:j===1?.75-(e-1)**2:.5*(e-.5)**2;for(let i=0;i<3;i++)t+=(i===0?.5*(1.5-f)**2:i===1?.75-(f-1)**2:.5*(f-.5)**2)*wy*gm[(J+j)*GN+I+i]}return t*INV*INV},
@@ -858,7 +858,7 @@ function dough(CAP){
       for(const e of f.ids){const P=e.i,W=e.w,ps=e.dx*nx+e.dy*ny,pt=e.dy*nx-e.dx*ny,nk=1/(1+far*.62*W),tx=f.gx+mx*W+nx*ps-ny*pt*nk,ty=f.gy+my*W+ny*ps+nx*pt*nk,m=th*(.25+.75*W);let vx=(tx-x[P])*30,vy=(ty-y[P])*30;const q=hypot(vx,vy);if(q>16){vx*=16/q;vy*=16/q}u[P]+=(vx-u[P])*m;v[P]+=(vy-v[P])*m}}
     for(let i=0;i<n;i++){
       const X=(x[i]+HALF)*INV,Y=(y[i]+HALF)*INV,I=X-.5|0,J=Y-.5|0,f=X-I,e=Y-J,w0=.5*(1.5-f)*(1.5-f),w1=.75-(f-1)*(f-1),w2=.5*(f-.5)*(f-.5),z0=.5*(1.5-e)*(1.5-e),z1=.75-(e-1)*(e-1),z2=.5*(e-.5)*(e-.5);
-      const hh=h[i],cu=cure[i],GG=G*cu*2/max(2,p[i]+q[i]),over=hh-h0*cu,P=over>0?.5*g*over:pull*cu*over*(hh<lowH?hh/lowH:1);
+      const hh=h[i],cu=cure[i],GG=G*cu*2/max(2,p[i]+q[i]),over=hh-h0*cu-stand[i],P=over>0?.5*g*over:pull*cu*over*(hh<lowH?hh/lowH:1);
       const A=a[i],B=b[i],C=c[i],E=d[i],sxx=-P+GG*(p[i]-1)+2*eta*A,syy=-P+GG*(q[i]-1)+2*eta*E,sxy=GG*r[i]+eta*(B+C);
       const q0=VP*(A-q4*sxx),q1=VP*(B-q4*sxy),q2=VP*(C-q4*sxy),q3=VP*(E-q4*syy),U=VP*u[i],Vv=VP*v[i];
       for(let j=0;j<3;j++){const wy=j===0?z0:j===1?z1:z2,dy=(j+J-Y)*DX;let o=(J+j)*GN+I;for(let k=0;k<3;k++,o++){const W=wy*(k===0?w0:k===1?w1:w2),dx=(k+I-X)*DX;gm[o]+=W*VP;gu[o]+=W*(U+q0*dx+q1*dy);gv[o]+=W*(Vv+q2*dx+q3*dy)}}
@@ -3308,9 +3308,11 @@ function Glitter(){
   let fresh=true,level=0,heard=0,cost=0,timed=0,gone=0,tick=0,far=0,back=0,still=0,auto=null,side=0,fakeTip=null,noteT=0,bgT2=0;
   const hide=v=>{clearTimeout(back);if(v)document.body.classList.add('play');else back=setTimeout(()=>document.body.classList.remove('play'),650)};
   const put=(f,p)=>{f.tx=p.x/S+M;f.ty=(H-p.y)/S+M},say=(s,ms=5200)=>{glitterNow=s;clearTimeout(noteT);noteT=setTimeout(()=>{glitterNow='';if(toy===self)stat()},ms);if(toy===self)stat()};
-  const slide=(x,y)=>{tip.x=x;tip.y=y;if(!slip){slip=.05;slipT=quiet=0;buzz(9)}still=0;hide(true);wake(400)};
+  const slide=(x,y)=>{tip.x=x;tip.y=y;if(!slip){slip=.05;slipT=quiet=0;buzz(9)}still=0;if(!st.stay)hide(true);wake(400)};
   const rest=()=>{slip=0;fakeTip=null;if(self.rest)self.hold={x:self.rest.x,y:self.rest.y};if(!fingers.size&&!grip)hide(false)};
   const self={group,fit:[3,3],z:0,pitch:1.2,bg:['#ff5fb4','#2a0d2c'],bounce:'#ff9bd0',ao:[1,1,1,0],span:1,
+    /* whether the buttons stay on the screen while the phone is tilted. A finger on the glitter still hides them, so that there is room to push it */
+    stays(){if(!fingers.size&&!grip&&(st.stay||!slip))hide(false);say(st.stay?'Toolbar stays while you tilt':'Toolbar hides while you tilt',2600)},
     /* tilting was switched off: everything stays where it lies */
     level(){slip=jolt=0;shook=false;fakeTip=self.hold=self.rest=null;light.tx=light.ty=0;still=0;if(!fingers.size&&!grip)hide(false)},
     down(p){if(st.gyro)phone.again();openFloor(false);hide(true);still=0;
@@ -3690,13 +3692,13 @@ uniform sampler2D uA,uB,uZ,uBack;uniform vec2 uRes;uniform vec4 uL,uM;uniform ve
   const cells=new Map();
   function spread(){const big=loose.filter(o=>o.b.big&&o.home>=0);if(big.length<2)return;cells.clear();const S=.24,key=(a,b)=>(a+99)*512+b+99;for(const o of big){o.cx=D.x[o.home]+o.ox;o.cy=D.y[o.home]+o.oy;const k=key(floor(o.cx/S),floor(o.cy/S));(cells.get(k)||cells.set(k,[]).get(k)).push(o)}
     for(const o of big){const a=floor(o.cx/S),b=floor(o.cy/S);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const l=cells.get(key(a+i,b+j));if(l)for(const w of l){if(w===o)continue;const dx=o.cx-w.cx,dy=o.cy-w.cy,d=hypot(dx,dy)||.001,R=(o.s+w.s)*.94;if(d<R){const f=(R-d)*.16/d;o.ox+=dx*f;o.oy+=dy*f}}}
-      o.ox*=.985;o.oy*=.985;const l=hypot(o.ox,o.oy);if(l>.3){o.ox*=.3/l;o.oy*=.3/l}}}
+      o.ox*=.985;o.oy*=.985;const l=hypot(o.ox,o.oy),far=tall[o.home]?.13:.3;if(l>far){o.ox*=far/l;o.oy*=far/l}}}
   function placeBits(dt){let falling=0;spread();const ink=p;
     for(let i=0;i<loose.length;i++){const o=loose[i];let x,y,z,s=o.s;
       if(o.home<0){falling++;o.vz-=24*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;o.turn+=dt*9;x=o.x;y=o.y;z=o.z;const top=D.floor(x,y)+hump(D.at(x,y));if(z<=top+s*.4){z=top+s*.4;if(!o.hit){o.hit=1;rattle(o)}if(D.n)settle(o);else{o.vx=o.vy=o.vz=0;o.z=z}}}
       else{const j=o.home;x=D.x[j]+o.ox;y=D.y[j]+o.oy;const v=hypot(D.u[j],D.v[j]);o.roll+=v*dt*2.2;const w=o.want;{const z=exp(-dt*(o.b.big?.6:2.4));o.ox*=z;o.oy*=z}
         /* stirring carries it from crumb to crumb, so everything ends up evenly spread */
-        if(ink<1&&v>.4&&random()<dt*min(4,v)*1.6){let k=-1;for(let t=0;t<14&&k<0;t++){const c=random()*D.n|0;if((D.x[c]-x)**2+(D.y[c]-y)**2<.75)k=c}if(k>=0){o.home=k;o.ox=x-D.x[k];o.oy=y-D.y[k]}}o.deep+=(lerp(1,w,smooth(0,.9,ink))-o.deep)*min(1,dt*3+v*dt*.6);const f=D.floor(x,y),t=sheetZ(j)-f;z=f+s*.55+max(0,t-s*(o.b.thin?.25:.5))*o.deep;if(o.b.smear)s*=o.life}
+        if(ink<1&&v>.4&&random()<dt*min(4,v)*1.6){let k=-1;for(let t=0;t<14&&k<0;t++){const c=random()*D.n|0;if((D.x[c]-x)**2+(D.y[c]-y)**2<.75)k=c}if(k>=0){o.home=k;o.ox=x-D.x[k];o.oy=y-D.y[k]}}o.deep+=(lerp(1,w,smooth(0,.9,ink))-o.deep)*min(1,dt*3+v*dt*.6);const f=D.floor(x,y),t=o.b.big&&tall[j]?min(sheetZ(j),hump(D.at(x,y))+lift[j]):sheetZ(j)-f;z=f+s*.55+max(0,t-s*(o.b.thin?.25:.5))*o.deep;if(o.b.smear)s*=o.life}
       if(o.b.thin){const a=o.turn+o.roll*.35,t=o.home<0?1.4:.75*sin(o.roll*1.7+i)*(o.b.top?.3:1);e1.set(t,.7*cos(o.roll*1.3+i*2.1)*(o.b.top?.3:1),a);q1.setFromEuler(e1)}else{e1.set(o.roll*.9,o.roll*.6,o.turn);q1.setFromEuler(e1).multiply(o.q)}
       m1.compose(v1.set(x,y,z),q1,v2.set(s,s,s));m1.toArray(o.im.instanceMatrix.array,o.id*16)}
     for(const k in heaps)for(const im of heaps[k].ims)if(im.count)im.instanceMatrix.needsUpdate=true;return falling}
@@ -3860,7 +3862,7 @@ uniform sampler2D uA,uB,uZ,uBack;uniform vec2 uRes;uniform vec4 uL,uM;uniform ve
     if(card){const next=[...el('l-steps').children].find(b=>+b.dataset.need&&!b.classList.contains('ok'));for(const b of el('l-steps').children)b.classList.toggle('next',b===next&&!done)}
     el('l-hues').hidden=!(open==='shelf'&&shelf===2||open==='book'&&card&&(H>640||card.need.some(a=>a.some(k=>STOCK[k].hue||k==='scent'))));
     const any=D.n>0||loose.length>0||list.length>0,g=el('l-go'),nxt=J.made?'':J.hint==='Runny. Add baking soda'?'soda':J.hint==='Runny. Add lens solution'?'lens':J.hint==='Runny. Add activator'?'act':J.hint==='Dusty. Add water'?'water':'';
-    const mode=!any||queue.length||job?any&&J.made&&!done&&!queue.length?'stir':'':!J.made?nxt?'add':'':!done?'stir':wantOut?'ball':'out';g.hidden=!mode;g.dataset.mode=mode;g.dataset.next=nxt;g.querySelector('span').textContent=mode==='add'?'Add '+(nxt==='act'?'activator':nxt==='lens'?'lens solution':STOCK[nxt].n.toLowerCase()):mode==='stir'?wantOut?'Knead it in':'Stir it':mode==='out'?'Take it out':'Ball it up';g.classList.toggle('gauge',mode==='stir');gaugeTo();
+    const mode=!any||queue.length||job?any&&J.made&&!done&&!queue.length?'stir':'':!J.made?nxt?'add':wantOut?'ball':'':!done?'stir':wantOut?'ball':'out';g.hidden=!mode;g.dataset.mode=mode;g.dataset.next=nxt;g.querySelector('span').textContent=mode==='add'?'Add '+(nxt==='act'?'activator':nxt==='lens'?'lens solution':STOCK[nxt].n.toLowerCase()):mode==='stir'?wantOut?'Knead it in':'Stir it':mode==='out'?'Take it out':'Ball it up';g.classList.toggle('gauge',mode==='stir');gaugeTo();
     const fx=el('l-fx'),what=done||p>.5?has('glow')?'glow':has('photo')?'photo':has('iron')?'iron':tubby&&wantOut?'tub':'':'';fx.hidden=!what;fx.dataset.fx=what;if(what==='tub')fx.removeAttribute('aria-pressed');else fx.setAttribute('aria-pressed',what==='glow'?dark:what==='photo'?sun:pull);fx.textContent=what==='glow'?dark?'Lights on':'Lights off':what==='photo'?sun?'Out of the sun':'Into the sun':what==='tub'?'Back in the tub':pull?'Put magnet down':'Use the magnet';
     el('l-new').disabled=!any&&!wantOut}
   const gaugeTo=()=>{if(abs(p-gauge)>.004||p===0||p===1){gauge=p;el('l-go').style.setProperty('--p',(p*100).toFixed(1)+'%')}};
@@ -3870,12 +3872,18 @@ uniform sampler2D uA,uB,uZ,uBack;uniform vec2 uRes;uniform vec4 uL,uM;uniform ve
   bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
     if(s.i){tapped();want(s.i)}else if(s.g){shelf=+s.g;tapped();shelves();wake()}else if(s.c){st.hue=s.c;save();tapped();hues();paintFaces()}else if(s.r){tapped();recipe(s.r);menu();wake(500)}
     else if(b.id==='l-back'){tapped();card=null;menu();wake(500)}else if(b.id==='l-tab1')go('shelf');else if(b.id==='l-tab2'){if(open==='book'&&card){card=null;tapped();menu();wake(500)}else go('book')}else if(b.id==='l-new'){tapped();fresh()}
-    else if(b.id==='l-go'){tapped();if(s.mode==='add')want(s.next);else if(s.mode==='stir')swirl();else if(s.mode==='out')takeOut();else balled=1.4,still=0,wake(900),dryish()?play('pat',{vol:.6,rate:.8}):play('gloop',{vol:.8,rate:.8})}
-    else if(b.id==='l-fx'){tapped();if(s.fx==='tub'){wantOut=false;balled=1.2;still=0;play('schlop',{vol:.6,rate:.9});tell('Push it down',2600);menu();save0();wake(1500);return}if(s.fx==='glow'){dark=!dark;self.dim=dark;theme()}else if(s.fx==='photo')sun=!sun;else{pull=!pull;magnet.visible=pull}still=0;tell(s.fx==='glow'?dark?'It soaked up the light':'Charging it up again':s.fx==='photo'?sun?'Watch the color come out':'It fades again in the shade':pull?'Hold the magnet over it':'The iron relaxes',2600);marks();wake(2500)}};
+    else if(b.id==='l-go'){tapped();if(s.mode==='add')want(s.next);else if(s.mode==='stir')swirl();else if(s.mode==='out')takeOut();else ballUp()}
+    else if(b.id==='l-fx'){tapped();if(s.fx==='tub'){wantOut=false;slump();balled=1.2;still=0;play('schlop',{vol:.6,rate:.9});tell('Push it down',2600);menu();save0();wake(1500);return}if(s.fx==='glow'){dark=!dark;self.dim=dark;theme()}else if(s.fx==='photo')sun=!sun;else{pull=!pull;magnet.visible=pull}still=0;tell(s.fx==='glow'?dark?'It soaked up the light':'Charging it up again':s.fx==='photo'?sun?'Watch the color come out':'It fades again in the shade':pull?'Hold the magnet over it':'The iron relaxes',2600);marks();wake(2500)}};
   for(const id of['l-list','l-steps','l-hues'])el(id).addEventListener('wheel',e=>{const l=el(id);if(l.scrollWidth>l.clientWidth&&abs(e.deltaY)>abs(e.deltaX)){l.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
-  function takeOut(){wantOut=true;open='';stick.held=null;play('schlop',{vol:.6,rate:.8});tell(!tubby&&J.recipe?.w||'All yours to squish',4200);still=0;menu();save0();wake(1500)}
+  /* rolled between the palms: whatever lies about is drawn into the middle and stands up as a ball. How well it keeps that shape afterwards depends on the slime */
+  function ballUp(){if(!D.n)return;if(auto){end(auto.f);auto=null}for(const f of fingers.values())end(f);fingers.clear();D.hands.length=0;stick.held=null;balled=0;nest=null;roll={t:0,at:0};still=0;kneaded();wake(2600)}
+  const kneaded=()=>{dryish()?play('pat',{vol:.55,rate:.75+random()*.2}):(play('gloop',{vol:.75,rate:.75+random()*.25}),play('squish',{vol:.16,rate:.9}));buzz(10)};
+  const slump=()=>{roll=null;tall.fill(0);D.stand.fill(0)};
+  /* how much of the ball is left in the end, and how fast it sinks to that */
+  const stays=()=>!J.made||has('starch')&&!J.glue?[0,.55]:has('wbase')||has('water')?[.34,1.5]:dryish()||J.over||has('foam')||has('styro')||has('chunk')?[1,1]:has('thick')||has('act')&&has('white')?[.8,2]:[.66,2];
+  function takeOut(){wantOut=true;open='';stick.held=null;slump();play('schlop',{vol:.6,rate:.8});tell(!tubby&&J.recipe?.w||'All yours to squish',4200);still=0;menu();save0();wake(1500)}
   function fresh(){if(wipe)return;queue=[];if(job){job.g.visible=false;group.remove(job.g);strand.visible=false;job=null}wipe=.001;st.brew=null;save();play('sweep',{vol:.35});wake(900)}
-  function emptied(){wipe=0;D.n=0;clearBits();mix={};pot1(false);list=[];p=0;done=false;wantOut=false;out=0;pull=sun=false;magnet.visible=false;D.hands.length=0;fingers.clear();auto=null;mean=[0,0,0,0];if(dark){dark=false;self.dim=false;theme()}J=judge(mix);character();pop=.5;BW.on=1;open=open||'shelf';play('land',{vol:.4,wet:.2});menu();still=0}
+  function emptied(){wipe=0;D.n=0;slump();clearBits();mix={};pot1(false);list=[];p=0;done=false;wantOut=false;out=0;pull=sun=false;magnet.visible=false;D.hands.length=0;fingers.clear();auto=null;mean=[0,0,0,0];if(dark){dark=false;self.dim=false;theme()}J=judge(mix);character();pop=.5;BW.on=1;open=open||'shelf';play('land',{vol:.4,wet:.2});menu();still=0}
   const save0=()=>{st.brew=D.n?{list:list.slice(-40),out:wantOut,p:round(p*100)/100}:null;save()};
   /* what was left here last time is still here */
   function recall(){const b=st.brew;tubby=!!st.tub;if(tubby){mix.tub=1;BW.hard=1;BW.R=BW.flat=1.44;form.uF.value.z=0}J=judge(mix);character();if(!b?.list?.length)return;try{for(const[id,h]of b.list){if(!STOCK[id]||id==='tub'||D.n+(STOCK[id].c||0)>CAP-20)continue;const it=STOCK[id],a=dose(id,h);goesIn(id,h);for(let i=0;i<(it.c||0);i++){const w=random()*TAU,r=1.25*Math.sqrt(random());crumb(cos(w)*r,sin(w)*r,a)}}
@@ -3909,7 +3917,8 @@ uniform sampler2D uA,uB,uZ,uBack;uniform vec2 uRes;uniform vec4 uL,uM;uniform ve
       const l1=dark?1:has('glow')?.1:0;if(abs(lamp-(sunny()?0:l1))>.004){lamp+=((sunny()?0:l1)-lamp)*min(1,dt*2.4);still=min(still,.2);busy=true}
       /* how fast the fingers go */
       let top=0;for(const f of D.hands){f.v=(f.v||0)*exp(-dt*9);top=max(top,f.v)}speed1=top;tune(top);springs(dt);
-      if(balled>0){/* waits for the stick to rest; on the table a finger ends it */if(D.hands.some(f=>f.t===undefined)){nest=null;if(out>0)balled=0}else{balled-=dt;if(nest?.n!==D.n)nest=heap();const k=1-exp(-dt*7),m=9*dt;for(let i=0;i<D.n;i++){let X=(nest.x[i]-D.x[i])*k,Y=(nest.y[i]-D.y[i])*k;const l=hypot(X,Y);if(l>m){X*=m/l;Y*=m/l}D.x[i]+=X;D.y[i]+=Y;D.u[i]*=1-k;D.v[i]*=1-k;D.p[i]+=(1-D.p[i])*k;D.q[i]+=(1-D.q[i])*k;D.r[i]-=D.r[i]*k}still=0}if(balled<=0)nest=null}
+      if(balled>0){/* waits for the stick to rest; on the table a finger ends it */if(D.hands.some(f=>f.t===undefined)){nest=null;if(out>0)balled=0}else{balled-=dt;if(nest?.n!==D.n)nest=heap();gatherTo(nest,dt)}if(balled<=0)nest=null}
+      if(roll)rolling(dt);else sink(dt);
       const live=D.hands.length>0||still<2;
       if(live&&D.n){/* a slow phone gets fewer, bigger steps */
         const sub=clamp(Math.ceil(dt/(slow>8?.0062:slow>5?.0048:.0036)),2,6),t0=performance.now();D.step(dt,sub);slow+=(performance.now()-t0-slow)*.05;still=D.hands.length||D.fast>.12?0:still+dt;busy=true;dirty=true;stirIn(dt);carry(dt,now)}
@@ -3923,10 +3932,23 @@ uniform sampler2D uA,uB,uZ,uBack;uniform vec2 uRes;uniform vec4 uL,uM;uniform ve
     target:null};
   let foot=0,edge=0,shown=false,slow=0;let nest=null;
   /* a round heap, as wide as there is slime for: evenly filled rings, with every crumb given the place nearest to where it lies already */
-  function heap(){const n=D.n,x=F(n),y=F(n);let cx=0,cy=0;for(let i=0;i<n;i++){cx+=D.x[i]/n;cy+=D.y[i]/n}
-    const R=Math.sqrt(n*D.VP/(PI*max(.42,feel1.h0*1.12))),far=F(n),way=F(n),all=[];for(let i=0;i<n;i++){far[i]=hypot(D.x[i]-cx,D.y[i]-cy);way[i]=Math.atan2(D.y[i]-cy,D.x[i]-cx);all.push(i)}all.sort((a,b)=>far[a]-far[b]);
-    const K=max(1,Math.round(Math.sqrt(n/PI)));for(let j=0;j<K;j++){const row=all.slice(Math.round(n*(j/K)**2),Math.round(n*((j+1)/K)**2)).sort((a,b)=>way[a]-way[b]),m=row.length,r=R*(j+.5)/K;let c=0,s=0;row.forEach((e,i)=>{const t=way[e]-2*PI*i/m;c+=cos(t);s+=sin(t)});const o=Math.atan2(s,c);row.forEach((e,i)=>{x[e]=cos(o+2*PI*i/m)*r;y[e]=sin(o+2*PI*i/m)*r})}
-    return{n,x,y}}const sunny=()=>false;
+  function heap(round){const n=D.n,x=F(n),y=F(n);let cx=0,cy=0;for(let i=0;i<n;i++){cx+=D.x[i]/n;cy+=D.y[i]/n}
+    const V1=n*D.VP,R=round?Math.cbrt(V1*(1+DOME)/PI):Math.sqrt(V1/(PI*max(.42,feel1.h0*1.12))),far=F(n),way=F(n),all=[];for(let i=0;i<n;i++){far[i]=hypot(D.x[i]-cx,D.y[i]-cy);way[i]=Math.atan2(D.y[i]-cy,D.x[i]-cx);all.push(i)}all.sort((a,b)=>far[a]-far[b]);
+    const K=max(1,Math.round(Math.sqrt(n/PI)));for(let j=0;j<K;j++){const row=all.slice(Math.round(n*(j/K)**2),Math.round(n*((j+1)/K)**2)).sort((a,b)=>way[a]-way[b]),m=row.length,r=round?R*Math.sqrt(1-(1-((j+.5)/K)**2)**(1/(1+DOME))):R*(j+.5)/K;let c=0,s=0;row.forEach((e,i)=>{const t=way[e]-2*PI*i/m;c+=cos(t);s+=sin(t)});const o=Math.atan2(s,c);row.forEach((e,i)=>{x[e]=cos(o+2*PI*i/m)*r;y[e]=sin(o+2*PI*i/m)*r})}
+    return{n,x,y}}
+  /* a ball is highest in the middle and drops away steeply all round; DOME says how steeply */
+  const DOME=.4,tall=F(CAP);let roll=null;
+  function gatherTo(to,dt,X0=0,Y0=0){const k=1-exp(-dt*7),m=9*dt;for(let i=0;i<D.n;i++){let X=(to.x[i]+X0-D.x[i])*k,Y=(to.y[i]+Y0-D.y[i])*k;const l=hypot(X,Y);if(l>m){X*=m/l;Y*=m/l}D.x[i]+=X;D.y[i]+=Y;D.u[i]*=1-k;D.v[i]*=1-k;D.p[i]+=(1-D.p[i])*k;D.q[i]+=(1-D.q[i])*k;D.r[i]-=D.r[i]*k}still=0}
+  function rolling(dt){if(D.hands.length){/* a finger on it ends it */roll=null;return}if(roll.n!==D.n)Object.assign(roll,heap(true));roll.t+=dt;const T=1.45,t=min(1,roll.t/T),w=calm.matches?0:smooth(.2,.5,t)*(1-smooth(.62,.95,t));
+    /* round and round, and to and fro, once it is together */
+    const turn=w*8.5*dt,c=cos(turn),s=sin(turn),ox=.2*w*sin(roll.t*13),oy=.09*w*cos(roll.t*13);if(turn)for(const l of[[D.x,D.y],[roll.x,roll.y]])for(let i=0;i<D.n;i++){const x=l[0][i],y=l[1][i];if(l[0]===D.x&&x*x+y*y>4)continue;l[0][i]=x*c-y*s;l[1][i]=x*s+y*c}
+    gatherTo(roll,dt,ox,oy);for(let i=0;i<D.n;i++){tall[i]=1;D.stand[i]=D.h[i]-D.k.h0}
+    if(roll.at<2&&t>(roll.at?.62:.34)){roll.at++;kneaded()}
+    if(t>=1){roll=null;buzz(18)}}
+  /* a ball sinks again by itself, a lot, a little or not at all, and quickly where it is pressed or pulled. `tall` is how much of it is left, `D.stand` how much higher that keeps each crumb */
+  function sink(dt){let on=false;const[end1,T]=stays(),k=1-exp(-dt/T),h=D.hands.filter(f=>f.kind!=='lure'),far=1-exp(-dt*.8);for(let i=0;i<D.n;i++){let a=tall[i];if(!a)continue;const was=a;if(a>end1){a+=(end1-a)*k;if(a-end1<.015)a=end1;else on=true}
+      for(const f of h){const d=(D.x[i]-f.x)**2+(D.y[i]-f.y)**2;a-=a*(d<.8?min(1,dt*6):far);on=true}if(a<.02)a=0;D.stand[i]*=a/was;tall[i]=a}if(on)still=min(still,.3)}
+  const sunny=()=>false;
   /* stirring spreads the colours */
   function stirIn(dt){if(p>=1&&done){const k=min(1,dt*3);if(!marbled())for(let i=0;i<D.n*4;i+=4)for(let c=0;c<4;c++)X4[i+c]+=(mean[c]-X4[i+c])*k;else if(avalanche())for(let i=0;i<D.n;i++){const w=share(i);for(let c=0;c<3;c++)X4[i*4+c]+=(mean[c]*w-X4[i*4+c])*k*.3}else rubs(dt);return}
     if(has('deco'))rubs(dt);
@@ -3974,10 +3996,11 @@ const phone=(()=>{
   if(asks&&matchMedia('(pointer:coarse)').matches)setTimeout(()=>{if(!sensed)askOn(true)},apple?0:1200);
   return{ask,again:()=>{if(asks&&st.motion&&!sensed)ask(true)}};
 })();
-/* on the glitter, tilting and vibration can each be switched off. The buttons are there only where the phone can do it */
-function feel(){const c=document.body.classList,g=$('gyroB'),b=$('buzzB'),wait=c.contains('ask')&&st.gyro;c.toggle('level',!st.gyro);g.hidden=!c.contains('moves')&&!c.contains('ask');b.hidden=!('vibrate'in navigator)||!matchMedia('(any-pointer:coarse)').matches;
-  g.setAttribute('aria-pressed',st.gyro&&!wait);g.querySelector('b').textContent=wait?'Turn on tilt':st.gyro?'Tilt on':'Tilt off';b.setAttribute('aria-pressed',st.rumble);b.querySelector('b').textContent=st.rumble?'Vibration on':'Vibration off'}
+/* on the glitter, tilting and vibration can each be switched off, and the toolbar can stay put while the phone is tilted. The buttons are there only where the phone can do it */
+function feel(){const c=document.body.classList,g=$('gyroB'),b=$('buzzB'),k=$('stayB'),wait=c.contains('ask')&&st.gyro;c.toggle('level',!st.gyro);g.hidden=!c.contains('moves')&&!c.contains('ask');k.hidden=g.hidden||!st.gyro||wait;k.setAttribute('aria-pressed',!!st.stay);k.querySelector('b').textContent=st.stay?'Toolbar stays':'Toolbar hides';b.hidden=!('vibrate'in navigator)||!matchMedia('(any-pointer:coarse)').matches;
+  g.parentNode.classList.toggle('trio',!k.hidden&&!b.hidden);g.setAttribute('aria-pressed',st.gyro&&!wait);g.querySelector('b').textContent=wait?'Turn on tilt':st.gyro?'Tilt on':'Tilt off';b.setAttribute('aria-pressed',st.rumble);b.querySelector('b').textContent=st.rumble?'Vibration on':'Vibration off'}
 $('gyroB').onclick=()=>{const c=document.body.classList;if(st.gyro&&c.contains('ask')){phone.ask();return}st.gyro=!st.gyro;save();if(st.gyro&&c.contains('ask'))phone.ask();if(!st.gyro)toy.level?.();feel();stat();play('tick',{vol:.3,rate:st.gyro?1:.8,wet:.1});buzz(8);wake()};
+$('stayB').onclick=()=>{st.stay=!st.stay;save();feel();toy.stays?.();play('tick',{vol:.3,rate:st.stay?1:.8,wet:.1});buzz(8);wake()};
 $('buzzB').onclick=()=>{st.rumble=!st.rumble;save();feel();play('tick',{vol:.3,rate:st.rumble?1:.8,wet:.1});buzz(30)};feel();
 
 /* ---------- stage ---------- */
