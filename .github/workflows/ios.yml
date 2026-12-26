@@ -1,6 +1,7 @@
 # Builds the iPhone app in the ios folder on GitHub's Mac computers, for when you don't have a Mac.
 # It never starts by itself. On GitHub: Actions > iPhone app > Run workflow.
 #   Test it        builds the app, opens every toy on a pretend iPhone and iPad, and saves the pictures
+#   Make an install file  builds an app file you can put on your own iPhone from Windows (see ios/README.md)
 #   Send to Apple  builds the real app and sends it to App Store Connect (needs the 4 secrets in ios/README.md)
 name: iPhone app
 
@@ -10,7 +11,7 @@ on:
       what:
         description: What to do
         type: choice
-        options: [Test it, Send to Apple]
+        options: [Test it, Make an install file, Send to Apple]
         default: Test it
       version:
         description: Version number (raise it for every release)
@@ -53,6 +54,38 @@ jobs:
           path: |
             ${{ runner.temp }}/pictures
             ${{ runner.temp }}/build.log
+
+  # The file isn't signed. The program that puts it on the iPhone signs it with your own Apple ID.
+  file:
+    if: inputs.what == 'Make an install file'
+    name: Make an install file
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project "$PROJECT" -scheme FidgetToys -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/build" \
+            CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" CODE_SIGNING_ALLOWED=NO | grep -E 'warning:|error:|BUILD'
+      - name: Pack it
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack/Payload" "$RUNNER_TEMP/out"
+          cp -R "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/FidgetToys.app" "$RUNNER_TEMP/pack/Payload/"
+          app="$RUNNER_TEMP/pack/Payload/FidgetToys.app"
+          for key in CFBundleIdentifier CFBundleVersion MinimumOSVersion DTPlatformName; do echo "$key: $(/usr/libexec/PlistBuddy -c "Print $key" "$app/Info.plist")"; done
+          lipo -info "$app/FidgetToys"
+          test -f "$app/Web/index.html"
+          cd "$RUNNER_TEMP/pack" && zip -qry "$RUNNER_TEMP/out/FidgetToys.ipa" Payload
+          ls -l "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: iPhone install file
+          path: ${{ runner.temp }}/out/FidgetToys.ipa
+          if-no-files-found: error
 
   send:
     if: inputs.what == 'Send to Apple'
