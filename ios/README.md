@@ -20,6 +20,19 @@ Xcode only runs on a Mac, so GitHub's Mac computers do that part. Everything bel
 
 On GitHub, open **Actions > iPhone app > Run workflow**, choose **Test it** and run it. It builds the app and opens every toy on a pretend iPhone and iPad. When it finishes, the pictures are at the bottom of the run's page. They are also the pictures the App Store asks for.
 
+### Try it on your own iPhone for free
+
+This doesn't need the $99 membership. It needs an iPhone with iOS 17.5 or later, a cable and an Apple ID. The app works for 7 days, then you install it again.
+
+1. On GitHub, run the workflow with **Make an install file**. When it finishes, download **iPhone install file** from the bottom of the run's page and unzip it to get `FidgetToys.ipa`.
+2. On Windows, install iTunes and iCloud from the links at <https://sideloadly.io>, then Sideloadly itself. The Microsoft Store versions of iTunes and iCloud don't work with it, so remove those first.
+3. Plug in the iPhone, unlock it and tap **Trust**.
+4. Drag `FidgetToys.ipa` into Sideloadly, enter an Apple ID and press **Start**. Sideloadly isn't made by Apple, so a spare Apple ID is safer than your main one.
+5. On the iPhone, open **Settings > General > VPN & Device Management**, tap the Apple ID and trust it.
+6. Turn on **Settings > Privacy & Security > Developer Mode**. The iPhone restarts. The switch may only show up after step 4.
+
+To keep your scores, install the new copy over the old one with the same Apple ID.
+
 ### 2. Join the Apple Developer Program
 
 Sign up at <https://developer.apple.com/programs/enroll/>. It costs 99 US dollars a year, and Apple can take a day or two to approve it.
