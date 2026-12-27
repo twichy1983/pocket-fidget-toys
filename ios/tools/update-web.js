@@ -12,7 +12,7 @@ function swap(what, find, put) {
   page = page.replace(find, () => put);
 }
 
-swap('page size line', /<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">');
+swap('page size line', /<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">');
 swap('home screen files', /<link rel="manifest"[^>]*>\s*<link rel="icon"[^>]*>\s*<link rel="apple-touch-icon"[^>]*>\s*<meta name="apple-mobile-web-app-title"[^>]*>\s*<meta name="claude:search"[^>]*>/, '<script src="native.js"></script>');
 swap('font', /<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\s*<style>/, "<style>\n@font-face{font-family:Fredoka;src:url(fredoka.woff2) format('woff2');font-weight:500 600;font-display:block}");
 swap('3D engine', /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/three@[^"]*"><\/script>/, '<script src="three.min.js"></script>');

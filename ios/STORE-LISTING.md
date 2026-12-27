@@ -36,7 +36,7 @@ Twelve 3D fidget toys to play with, all in one place.
 • Keys: a keyboard where every key sounds different
 • Piano: from three octaves up to all 88 keys
 • Slime: mix 45 ingredients into 30 kinds of slime, then stretch, squish and press it
-• Wood: stack, nail, screw, drill and saw wooden blocks, shape wood on a spinning lathe, or carve it by hand
+• Wood: stack, nail, screw, drill and saw wooden blocks, shape wood on a spinning lathe, or carve it by hand, then save your best pieces in a gallery
 
 Change the colors, switch between matte and gloss, and see how long you've played and your best scores.
 
