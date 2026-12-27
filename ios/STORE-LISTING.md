@@ -26,7 +26,7 @@ slime,popper,spinner,asmr,jelly,squishy,butter,chocolate,snowglobe,glitter,keybo
 Thirteen 3D fidget toys to play with, all in one place.
 
 • Pop: a bubble popper in 21 shapes that you can color or paint
-• Spin: a metal fidget spinner that heats up, glows and catches fire. Grab the extinguisher!
+• Spin: a metal fidget spinner that heats up, glows and catches fire. Grab the extinguisher, or watch it melt!
 • Click: a rocker switch, a clicky dial, a thumb stick, four keys and a slider
 • Jelly: poke it, drag it and let it snap back
 • Butter: a slow-rising foam stick to squeeze

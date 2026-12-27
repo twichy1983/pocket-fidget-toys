@@ -5,7 +5,7 @@ Thirteen 3D fidget toys for your phone, in one web page.
 **Play it: https://twichy1983.github.io/pocket-fidget-toys/**
 
 - **Pop:** a pop-it in 21 shapes, from a unicorn to the word FIDGET. Keep it rainbow, pick one color, or paint it yourself, and switch between a matte and a gloss finish. Pop them all and it flips over to go again.
-- **Spin:** a metal fidget spinner. Spin it fast for long enough and it glows, then catches fire. Grab the extinguisher to put it out.
+- **Spin:** a metal fidget spinner. Spin it fast for long enough and it glows, then catches fire. Grab the extinguisher to put it out. Let it burn for 30 seconds and it melts into a puddle: tap the puddle for a new one. Spray the extinguisher for 30 seconds without a break and it goes up in a mushroom cloud.
 - **Click:** a plate with a rocker switch, a dial, a thumb stick, four keys and a slider.
 - **Jelly:** a wet, squishy jelly to poke and stretch all the way to the edge of the screen. The Old jelly button swaps it for the very first jelly this app had, and back.
 - **Butter:** a slow-rise foam butter stick. Squeeze it, pinch it or stretch it, and it slowly puffs back up.

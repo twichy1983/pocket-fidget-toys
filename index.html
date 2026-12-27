@@ -329,7 +329,7 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,pokes:0,bars:0,notes:0,gyro:true,stay:false,rumble:true,mini:false,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,melts:0,booms:0,pokes:0,bars:0,notes:0,gyro:true,stay:false,rumble:true,mini:false,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 if(st.mini)document.body.classList.add('mini');
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
@@ -439,6 +439,18 @@ let ac,noise,bus,room;const VOICE={},VOICES={};let pianoSteps;const fx={},sr=441
   b.hiss=()=>[loop(1.7,()=>{const h=band(.9),m=band(.7),l=band(1);let a=0;return()=>{a+=.004*(rnd()-a);return(h(rnd(),5600)*.6+m(rnd(),2300)*.34+l(rnd(),420)*.3)*(1+a*3.5)*.6}})];
   b.whoomp=()=>[make(1.1,()=>{const l=band(.9),m=band(.8);return t=>{const e=(1-exp(-t/.05))*exp(-t/.24);return(l(rnd(),95+260*exp(-t*5))*2.4+m(rnd(),500+900*exp(-t*6))*.5)*e}})];
   b.steam=()=>[make(1.5,()=>{const h=band(.9);return t=>h(rnd(),4800-1900*t)*(1-exp(-t/.02))*exp(-t/.38)*.5})];
+  /* the blast, built from two real ones: a crack that lasts a tenth of a second, four and a half seconds of roar centred on 250 to 500 Hz that never holds still, and a long fall. Half the usual rate is plenty for it */
+  b.boom=()=>{const R=22050,d=8.5,n=R*d|0,b=new AudioBuffer({length:n,sampleRate:R}),o=b.getChannelData(0),F=[60,120,240,480,960,1920,3840,7000],CRACK=[-21,-15,-10,-7,-7,-9,-13,-17],ROAR=/*R*/[-24,-20,-18,-18,-21,-27,-34,-41]/*r*/,TAIL=[-23,-19,-18,-20,-26,-32,-40,-52],
+      LOUD=[0,2,0,-3,-2,-2,-3,-1,-1,-3,0,-4,0,-2,-2,-2,1,1,-2,-2,-4,-5,-6,-7,-8,-11,-14,-15,-17,-18,-20,-21,-23,-24,-26];
+    F.forEach((f,j)=>{const w=TAU*f/R,al=sin(w)/2.8,z=1+al,b0=al/z,a1=-2*cos(w)/z,a2=(1-al)/z,c=10**(CRACK[j]/20),r=10**(ROAR[j]/20),l=10**(TAIL[j]/20),q=round(R*.014*(1+30/(j*6+4))),v=(480/f)**.5;let x1=0,x2=0,y1=0,y2=0,g0=1,g1=1,k=0,e=0;
+      for(let i=0;i<n;i++){const t=i/R;if(i%q===0){g0=g1;g1=10**((rnd()+rnd())*3.6/20);k=0}
+        if(t<.5||i%64===0){const p=t*4,s=p|0;e=10**(lerp(LOUD[s]??-30,LOUD[s+1]??-32,p-s)/20)*lerp(r,l,smooth(3.8,6.2,t))+c*(1-exp(-t/.0015))*(exp(-t/.075)*1.5+.5*exp(-(((t-.34)/.05)**2)))}
+        const x=rnd(),y=b0*(x-x2)-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;o[i]+=y*e*v*(g0+(g1-g0)*k++/q)}});
+    let top=0;for(let i=0;i<R*4;i++)top+=o[i]*o[i];top=.21/Math.sqrt(top/(R*4));for(let i=0;i<n;i++)o[i]=Math.tanh(o[i]*top)*min(1,(n-i)/4e3);return[b]};
+  /* metal giving way: two heavy soft lumps, and a wet sizzle of 85 tiny crackles a second */
+  b.melt=()=>[make(3.6,()=>{const F=[110,240,480,960,1920,3840,6200],G=[1.1,.95,.8,.72,.52,.44,.36],B=F.map(()=>band(.9)),l=band(.8);let e=0,p=0,s=0;return t=>{if(random()<85/sr)e+=.4+random()**3*2.6;e*=.9984;p+=(e-p)*.05;
+    const E=(1-exp(-t/.12))*exp(-t/1.1)*min(1,(3.6-t)*3),w=.5+p;let x=0;for(let i=0;i<7;i++)x+=B[i](rnd(),F[i])*G[i]*(480/F[i])**.5*(i<2?.7:w);
+    const u=t-.52,k=(1-exp(-t/.02))*exp(-t/.13)+(u>0?.8*(1-exp(-u/.03))*exp(-u/.17):0);s+=.12*(l(rnd(),150)*5*k-s);return Math.tanh(x*.17*E+s*1.6)}})];
   b.clank=()=>many(2,()=>knock([[[1,1,[[610,30,.4],[1330,24,.4],[2240,16,.3],[3650,10,.2]],[[2200,.8,2,.5]]],[38,.4,[[880,14,.5],[1900,10,.4]],[[2600,1,1.5,.5]]]],.4]));
   const knock=([parts,peak])=>{
     let end=0;for(const[at,,m,n]of parts)for(const p of[...m,...n])end=max(end,at+7*p[p.length-2]);
@@ -1058,7 +1070,7 @@ const span=(s,long)=>{s=floor(s);const m=floor(s/60),h=floor(m/60);return s<60?`
 function figures(){
   const l=book.l,most=k=>l.most[k]>1?[num(l.most[k]),'most in a minute']:null,n=(k,one,many)=>st[k]>=1?[num(floor(st[k])),floor(st[k])===1?one:many]:null;
   return{pop:[n('pops','pop','pops'),most('pops'),n('boards','board cleared','boards cleared')],
-    spin:[n('best','rpm top speed','rpm top speed'),n('turns','turn','turns'),n('fires','time on fire','times on fire')],
+    spin:[n('best','rpm top speed','rpm top speed'),n('turns','turn','turns'),n('fires','time on fire','times on fire'),n('melts','spinner melted','spinners melted'),n('booms','extinguisher blown up','extinguishers blown up')],
     click:[n('clicks','click','clicks'),most('clicks')],
     goo:[n('pokes','poke or pull','pokes and pulls'),st.stretch?[num(st.stretch)+'%','longest stretch']:null,st.stretch1?[num(st.stretch1)+'%','with the old jelly']:null],
     butter:[n('squish','squish','squishes'),most('squish')],
@@ -1474,6 +1486,103 @@ function Pop(){
   build(false);menu();return self;
 }
 
+/* ================= a mushroom cloud =================
+   Real smoke in three dimensions, seen from the front: every ray walks through a cap that rolls like a smoke ring, the stem it pulls up behind it, and the dust that runs out over the ground */
+function Mushroom(){
+  /* billows: a pattern of round lumps that repeats in all directions. It is made one thin layer at a time, long before it is needed, so nothing stutters */
+  const N=32,data=new Uint8Array(N*N*N*2),lumps=n=>{const p=Float32Array.from({length:n*n*n*3},random);return(x,y,z)=>{x*=n;y*=n;z*=n;const a=floor(x),b=floor(y),c=floor(z);let m=9;
+    for(let k=-1;k<2;k++)for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const q=(((c+k+n)%n)*n*n+((b+j+n)%n)*n+(a+i+n)%n)*3,u=a+i+p[q]-x,v=b+j+p[q+1]-y,w=c+k+p[q+2]-z;m=min(m,u*u+v*v+w*w)}return 1-min(1,Math.sqrt(m))}};
+  const L=[4,8,7,13].map(lumps);let layer=0,ready=false;
+  const u={tV:{value:null},uBox:{value:new T.Vector4()},uC:{value:new T.Vector4()},uS:{value:new T.Vector4()},uE:{value:new T.Vector4()},uK:{value:new T.Vector4()},uSeed:{value:0}},plain='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
+  /* uC: height, ring, thickness and roll of the cap. uS: stem, then width, height and strength of the ground dust. uE: how far it has worn away, heat, thickness of the smoke, brightness of the room. uK: rising of the stem, white ring height, width, strength */
+  const smoke=new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,vertexShader:plain,fragmentShader:`precision highp float;precision highp sampler3D;
+  varying vec2 v;uniform sampler3D tV;uniform vec4 uBox,uC,uS,uE,uK;uniform float uSeed;
+  float sm(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+  float n=0.,low=0.;
+  float field(vec3 p){
+    float r=length(p.xz),y=p.y-uC.x,b=uC.z;vec2 q=vec2(r-uC.y,y*1.1);
+    float R=uC.y+b*.4,d=sm(length(q)-b,(length(vec2(r/R,(y-b*.22)/(b*1.08)))-1.)*min(R,b),.06);
+    float s=uS.x*(.72+1.5*exp(-p.y/.05)+.85*smoothstep(-b*2.4,-b*.2,y));d=sm(d,max(r-s,y),.05);
+    float g=length(vec2(max(r-uS.y,0.)+min(r-uS.y,0.)*.25,(p.y-.02)*1.7))-uS.z;low=smoothstep(.05,-.02,g-d);d=sm(d,g,.05);
+    float A=.105*min(1.,b/.13);if(d>A){n=.5;return d-A*.55;}
+    float w=smoothstep(-b*1.7,-b*.7,y),c=cos(uC.w),z=sin(uC.w);n=0.;
+    vec3 a=vec3(c*q.x-z*q.y,z*q.x+c*q.y,atan(p.x,p.z)*.3)*2.,e=vec3(p.x,p.y-uK.x,p.z)*2.3;
+    if(w>0.){float k=smoothstep(.06,.17,r),m=0.;if(k>0.)m+=k*(texture(tV,a).r*.76+texture(tV,a*2.3+.3).g*.24);if(k<1.){vec3 o=vec3(p.x,q.y-uC.w*.05,p.z)*2.2;m+=(1.-k)*(texture(tV,o).r*.76+texture(tV,o*2.3+.3).g*.24);}n+=w*m;}if(w<1.)n+=(1.-w)*(texture(tV,e).r*.72+texture(tV,e*2.3+.1).g*.28);
+    return d-(n-.42)*A*1.9+uE.x*(.02+.16*(1.-n));}
+  vec3 fire(float t){vec3 c=mix(vec3(.3,.012,.001),vec3(.95,.11,.006),smoothstep(.05,.4,t));c=mix(c,vec3(1.7,.5,.045),smoothstep(.35,.8,t));return mix(c,vec3(3.,2.3,1.3),smoothstep(.75,1.25,t))*smoothstep(0.,.25,t);}
+  void main(){vec2 s=(v-uBox.xy)*uBox.zw;if(abs(s.x)>.66||s.y<-.36||s.y>1.12)discard;
+    vec3 o=vec3(0.,.12,3.4),d=normalize(vec3(s.x,s.y-.45,-3.4)),h=vec3(0.,.45,0.);const float C=.9755,S=.22;
+    o.yz=mat2(C,-S,S,C)*o.yz;d.yz=mat2(C,-S,S,C)*d.yz;o+=h;
+    float t=2.72,T=1.;vec3 col=vec3(0.),lit=vec3(-.52,.7,.49);t+=.02*fract(uSeed+52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+    for(int i=0;i<64;i++){vec3 p=o+d*t;if(t>4.15||T<.03||p.y<-.045)break;
+      float f=field(p),m=n,g=low;if(uK.w>0.){float r=length(p.xz),q=exp(-pow((p.y-uK.y)/.011,2.))*smoothstep(uK.z*.55,uK.z*.8,r)*smoothstep(uK.z*1.15,uK.z,r)*uK.w*.09;col+=T*q*vec3(.95,.93,.9)*uE.w;T*=1.-q;}
+      if(f>0.){t+=clamp(f*.72,uK.w>0.&&abs(p.y-uK.y)<.05?.01:.009,.14);continue;}
+      float a=1.-exp(-min(-f/(.032+.1*uE.x),1.)*uE.z*.021),dif=clamp(.42+.58*(field(p+lit*.05)-f)/.05,0.,1.),up=clamp((p.y-uC.x)/uC.z*.5+.5,0.,1.);
+      vec3 al=mix(mix(vec3(.6,.53,.48),vec3(.74,.6,.45),g),vec3(.86,.83,.8),up*.55);
+      vec3 c=al*mix(vec3(.07,.055,.065),vec3(1.05,.98,.9),dif*(.4+.6*smoothstep(.2,.65,m)))*uE.w;
+      float under=1.-smoothstep(-.9,.35,(p.y-uC.x)/uC.z),in1=smoothstep(uC.y+uC.z,uC.y*.4,length(p.xz)),H=uE.y;
+      c=c*(1.-.86*smoothstep(.04,.5,H))+vec3(1.,.2,.02)*H*(.12+.7*under*(1.-g)+.35*g*smoothstep(.45,.1,length(p.xz)))*al;
+      c+=fire(H*1.85-smoothstep(.22,.72,m)*1.1-.06+under*in1*H*.45-g*.7*(1.15-H));
+      col+=T*a*c;T*=1.-a;t+=.021;}
+    float A=1.-T;if(A<.004)discard;col=1.-exp(-col*1.25);gl_FragColor=vec4(pow(col/max(A,.001),vec3(.62))*A,A);}`});
+  /* laid over the picture, softened a little, with the shock wave racing away and the flash on top */
+  const out=new T.WebGLRenderTarget(2,2,{depthBuffer:false}),w={tMap:{value:out.texture},uPx:{value:new T.Vector2()},uFlash:{value:0},uRing:{value:new T.Vector4()},uAsp:{value:1}};
+  const over=new T.ShaderMaterial({uniforms:w,transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,vertexShader:plain,fragmentShader:`varying vec2 v;uniform sampler2D tMap;uniform vec2 uPx;uniform float uFlash,uAsp;uniform vec4 uRing;
+  void main(){vec4 c=texture2D(tMap,v)*.4;for(int i=0;i<4;i++){float a=float(i)*1.5708+.785;c+=texture2D(tMap,v+vec2(cos(a),sin(a))*uPx*1.1)*.15;}
+    float r=length((v-uRing.xy)*vec2(uAsp,1.12)),k=exp(-pow((r-uRing.z)/(.012+uRing.z*.05),2.))*uRing.w;c=mix(vec4(k*vec3(1.,.97,.92),k*.8),vec4(1.),0.)*(1.-c.a)+c;
+    c=mix(c,vec4(1.,.985,.95,1.),uFlash);gl_FragColor=c;}`});
+  const quad=new T.Mesh(new T.PlaneGeometry(2,2),smoke),flat=new T.Scene(),fcam=new T.OrthographicCamera(-1,1,1,-1,0,1);quad.frustumCulled=false;flat.add(quad);
+  const soft=(x,k)=>1-exp(-max(0,x)/k);let fine1=1,last=0,sum=0,cnt=0;
+  return{life:10.4,
+    /* one layer of billows at a time; when they are all there, the drawing program is made ready too */
+    grow(){if(ready)return true;if(layer<N){for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=((layer*N+y)*N+x)*2,p=[(x+.5)/N,(y+.5)/N,(layer+.5)/N];data[i]=255*clamp(L[0](...p)*.66+L[1](...p)*.34,0,1);data[i+1]=255*clamp(L[2](...p)*.6+L[3](...p)*.4,0,1)}layer++;return false}
+      const t=new T.Data3DTexture(data,N,N,N);t.format=T.RGFormat;t.type=T.UnsignedByteType;t.minFilter=t.magFilter=T.LinearFilter;t.wrapS=t.wrapT=t.wrapR=T.RepeatWrapping;t.unpackAlignment=1;t.needsUpdate=true;u.tV.value=t;
+      out.setSize(8,8);const was=gl.getRenderTarget();gl.setRenderTarget(out);quad.material=smoke;gl.render(flat,fcam);gl.setRenderTarget(was);return ready=true},
+    /* t: seconds since the blast. from: where it went off, in shares of the screen */
+    draw(t,from,flash,bright){
+      while(!this.grow());
+      /* a phone that cannot keep up gets a coarser picture */
+      const now=performance.now(),gap=now-last;last=now;if(gap>4&&gap<160){sum+=gap;if(++cnt===10){if(sum/cnt>42)fine1=max(.5,fine1*.8);sum=cnt=0}}
+      const S=min(roomW*1.14,roomH*.8),k=fine1*min(1,560/max(W,H)),q=exp(-t/.55),cx=roomX/W,by=1-(roomY+roomH*.5-S*.19)/H;out.setSize(max(8,W*k|0),max(8,H*k|0));
+      const b=.168*soft(t+.03,.17)*(1-.08*smooth(1,4,t)),y=.15+.635*soft(t-.12,2)+.006*t,fade=smooth(6.2,10.2,t);
+      u.uBox.value.set(lerp(cx,from[0],q),lerp(by,from[1]-.15*S/H,q),W/S,H/S);u.uC.value.set(y,.015+.185*soft(t,1.75)+.005*t,b,-3.4*soft(t,3.2)-.12*t);
+      u.uS.value.set(.052*smooth(.1,1.6,t)+.002*t,.05+.31*soft(t,1.5),.015+.07*soft(t,1.1),1);u.uE.value.set(fade+.08*smooth(3,7,t),t<.35?1:exp(-(t-.35)/1.75),240*exp(-5.4*fade),bright);
+      u.uK.value.set(.2*t-.008*t*t,y*.6,.1+.17*soft(t-1.1,1.5),smooth(1.1,2,t)*(1-smooth(3.6,5.4,t)));u.uSeed.value=calm.matches?0:random();
+      w.uPx.value.set(1/out.width,1/out.height);w.uAsp.value=W/H;w.uFlash.value=flash;w.uRing.value.set(u.uBox.value.x,u.uBox.value.y+.03,t*.95,.55*exp(-t*3.2)*smooth(0,.05,t));
+      gl.setRenderTarget(out);gl.setClearColor('#000',0);gl.clear();quad.material=smoke;gl.render(flat,fcam);gl.setRenderTarget(null);quad.material=over;gl.render(flat,fcam)}};
+}
+
+/* ================= liquid metal =================
+   A film on the table that runs wherever it stands higher. Thick parts run much faster than thin ones, so it ends in a puddle with a round edge. The paint is carried along */
+function Melt(material,parent){
+  const N=84,S=5.3,dx=S/(N-1),h=new Float32Array(N*N),fx=new Float32Array(N*N),fy=new Float32Array(N*N),grip=new Float32Array(N*N),mask=new Float32Array(N*N),pu=new Float32Array(N*N),pv=new Float32Array(N*N),sx=new Float32Array(N*N),sy=new Float32Array(N*N),a=new Float32Array(N*N),b=new Float32Array(N*N);
+  const g=new T.PlaneGeometry(S,S,N-1,N-1),P=g.attributes.position,Q=g.attributes.normal,X=new T.BufferAttribute(new Float32Array(N*N*2),2);g.setAttribute('aS',X);for(const t of[P,Q,X])t.setUsage(T.DynamicDrawUsage);
+  const mesh=part(g,material,parent),at=(x,y)=>{const i=round((x+S/2)/dx),j=round((S/2-y)/dx);return i<0||j<0||i>=N||j>=N?0:h[j*N+i]};mesh.frustumCulled=false;mesh.visible=false;
+  const clear=()=>{h.fill(0);const f=[1,2,3].map(()=>[random()*9,random()*9,1.1+random()*.8]);for(let j=0,i=0;j<N;j++)for(let k=0;k<N;k++,i++){const x=pu[i]=P.array[i*3]=k*dx-S/2,y=pv[i]=P.array[i*3+1]=S/2-j*dx;grip[i]=exp(1.05*f.reduce((s,[p,q,w])=>s+sin(x*w*1.3+p+1.7*sin(y*w+q)),0)-.2)*(.03+.97*smooth(2.25,1.55,hypot(x,y)))}mesh.visible=false};
+  clear();
+  return{mesh,at,clear,
+    /* where the solid thing stands: 0 outside, 1 inside */
+    shape(inside){for(let i=0;i<N*N;i++){let s=0;for(const[u,v]of[[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3]])s+=inside(P.array[i*3]+u*dx,P.array[i*3+1]+v*dx)?.25:0;mask[i]=s}},
+    pour(d){for(let i=0;i<N*N;i++)h[i]+=mask[i]*d;mesh.visible=true},
+    /* run: how liquid it is, 0 to 1 */
+    flow(dt,run){
+      const top=1.25*run,n=Math.ceil(dt*top*4.6/(dx*dx)),e=dt/n/dx;sx.fill(0);sy.fill(0);
+      for(let s=0;s<n;s++){
+        for(let j=1;j<N-1;j++)for(let i=j*N+1,z=j*N+N-1;i<z;i++){const p=h[i],q=h[i+1],r=h[i+N];
+          if(p+q>1e-4){const m=p>q?p:q;fx[i]=min(top,115*run*m*m*m*grip[i])*(p-q)/dx}else fx[i]=0;
+          if(p+r>1e-4){const m=p>r?p:r;fy[i]=min(top,115*run*m*m*m*grip[i])*(p-r)/dx}else fy[i]=0}
+        for(let j=2;j<N-1;j++)for(let i=j*N+2,z=j*N+N-1;i<z;i++)h[i]=max(0,h[i]+e*(fx[i-1]-fx[i]+fy[i-N]-fy[i]));
+        for(let i=0;i<N*N;i++){sx[i]+=fx[i];sy[i]+=fy[i]}}
+      /* the paint goes where the metal goes */
+      const k=dt/(n||1)/dx;a.set(pu);b.set(pv);for(let j=2;j<N-2;j++)for(let i=j*N+2,z=j*N+N-2;i<z;i++){const H=h[i];if(H<.004)continue;const x=clamp(sx[i]*k/H,-.9,.9),y=clamp(sy[i]*k/H,-.9,.9),i1=x>0?i-1:i+1,j1=y>0?i-N:i+N,u=abs(x),v=abs(y);pu[i]=a[i]+(a[i1]-a[i])*u+(a[j1]-a[i])*v;pv[i]=b[i]+(b[i1]-b[i])*u+(b[j1]-b[i])*v}},
+    lay(){
+      /* smoothed twice, then given a round rim that dips under the table */
+      a.set(h);b.set(h);for(let s=0;s<2;s++){for(let j=1;j<N-1;j++)for(let i=j*N+1,z=j*N+N-1;i<z;i++)b[i]=(a[i]*4+(a[i-1]+a[i+1]+a[i-N]+a[i+N])*2+a[i-N-1]+a[i-N+1]+a[i+N-1]+a[i+N+1])/16;a.set(b)}
+      for(let i=0;i<N*N;i++){const v=a[i];b[i]=v<.0005?-.05:.2*(v/.2)**.55-.05}
+      for(let j=1;j<N-1;j++)for(let i=j*N+1,z=j*N+N-1;i<z;i++){const x=(b[i-1]-b[i+1])/(2*dx),y=(b[i+N]-b[i-N])/(2*dx),l=1/Math.sqrt(x*x+y*y+1);Q.array[i*3]=x*l;Q.array[i*3+1]=y*l;Q.array[i*3+2]=l}
+      for(let i=0;i<N*N;i++){P.array[i*3+2]=b[i];X.array[i*2]=pu[i];X.array[i*2+1]=pv[i]}P.needsUpdate=Q.needsUpdate=X.needsUpdate=true}};
+}
+
 /* ================= spinner ================= */
 function Spin(){
   const group=new T.Group(),rotor=new T.Group(),Z=.72;group.add(rotor);rotor.position.z=Z;
@@ -1500,10 +1609,14 @@ function Spin(){
       /* the brushed-metal highlight can divide by zero at grazing angles: never let that reach the screen */
       .replace('#include <opaque_fragment>','{float l=dot(outgoingLight,vec3(1.));if(isnan(l)||isinf(l)||!(l<1e4))outgoingLight=diffuseColor.rgb*.45+totalEmissiveRadiance;}\n#include <opaque_fragment>')};
     m.customProgramCacheKey=()=>'heat'+id;return m};
+  /* close to melting, the arms hang down. The shadow has to know */
+  const softU={value:0},sag=(m,turn)=>{const old=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{old.call(m,s,r);s.uniforms.uSoft=softU;
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uSoft;').replace('#include <begin_vertex>','#include <begin_vertex>\n{float q=dot(position.xy,position.xy);transformed.z-=uSoft*q*(.125+.03*sin(position.x*4.+position.y*3.));}');
+    if(turn)s.vertexShader=s.vertexShader.replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal.xy+=.25*uSoft*position.xy*objectNormal.z;')};return m};
   const TH=.42,bodyG=slab(shape,TH,B,48,7,.13,true);bodyG.translate(0,0,-TH/2);
   const bp=bodyG.attributes.position.array;bodyG.setAttribute('uv',new T.BufferAttribute(new Float32Array(bp.length/3*2).map((_,i)=>bp[(i>>1)*3+(i&1)]),2));
   bodyG.setAttribute('aS',bodyG.attributes.uv);const ink=inkwell();
-  const body=mat({color:'#ff1f4b',metalness:1,roughness:.55,roughnessMap:brushed,bumpMap:brushed,bumpScale:.35,anisotropy:.7,clearcoat:.5,clearcoatRoughness:.1});part(bodyG,skinned(heated(body,'body',`float d=length(vL)-.565;${lobes.map(l=>`d=min(d,length(vL-${l})-.43);`).join('')}float t=uHeat*.64*exp(-max(d,0.)*mix(11.,6.5,uHeat));`),ink,4.2,'spin'),rotor);
+  const body=mat({color:'#ff1f4b',metalness:1,roughness:.55,roughnessMap:brushed,bumpMap:brushed,bumpScale:.35,anisotropy:.7,clearcoat:.5,clearcoatRoughness:.1});const slabM=part(bodyG,skinned(sag(heated(body,'body',`float d=length(vL)-.565;${lobes.map(l=>`d=min(d,length(vL-${l})-.43);`).join('')}float t=uHeat*.64*exp(-max(d,0.)*mix(11.,6.5,uHeat));`),true),ink,4.2,'spin'),rotor);slabM.customDepthMaterial=sag(new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}));
   const goldM=()=>mat({color:'#ffcb62',metalness:1,roughness:.22}),gold=heated(goldM(),'gold','float t=uHeat*mix(.5,.8,smoothstep(.03,.17,length(vL)));'),capM=heated(goldM(),'cap','float t=uHeat*mix(.2,.62,smoothstep(.1,.37,length(vL)));'),
     dark=heated(mat({color:'#23202a',metalness:.8,roughness:.45}),'plate','float t=uHeat*.3;'),race=heated(steel.clone(),'race','float t=uHeat*.78;'),bead=heated(chrome.clone(),'ball','float t=uHeat;');
   const ball=new T.SphereGeometry(1,22,16),cage=new T.Group();
@@ -1512,10 +1625,12 @@ function Spin(){
     part(turned([[R-w+.01,-.03],[R-w+.01,-.02],[r+w-.01,-.02],[r+w-.01,-.03]],.002),dark,parent);
     const b=new T.InstancedMesh(ball,bead,n),q=new T.Matrix4(),s=gap*.47;for(let i=0;i<n;i++){const a=i/n*TAU;b.setMatrixAt(i,q.makeScale(s,s,s).setPosition(cos(a)*m,sin(a)*m,.045))}b.castShadow=b.receiveShadow=true;balls.add(b)};
   bearing(rotor,.565,.3,.045,11,cage);group.add(cage);cage.position.z=Z;
-  for(let k=0;k<3;k++){const a=PI/2+k*TAU/3,g=new T.Group();g.position.set(cos(a)*L,sin(a)*L,0);rotor.add(g);bearing(g,.43,.17,.04,8,g);
+  const arms=[];for(let k=0;k<3;k++){const a=PI/2+k*TAU/3,g=new T.Group();g.position.set(cos(a)*L,sin(a)*L,0);rotor.add(g);arms.push(g);bearing(g,.43,.17,.04,8,g);
     part(turned([[.17,-.17],[.17,.17],[.13,.185],[0,.15]],.02),gold,g)}
   /* finger cap: stays still while everything turns around it */
-  const CAPR=.36;part(turned([[.3,-.2],[.3,.17],[CAPR,.2],[CAPR,.33],[.315,.36],[.29,.345],[0,.27]],.025),capM,group,0,0,Z);
+  const CAPR=.36,knob=part(turned([[.3,-.2],[.3,.17],[CAPR,.2],[CAPR,.33],[.315,.36],[.29,.345],[0,.27]],.025),capM,group,0,0,Z);
+  /* what a fire leaves behind: a puddle in the colour of the spinner. A dark skin forms on it as it cools */
+  const poolM=mat({color:'#ff1f4b',metalness:1,roughness:.26,clearcoat:.2,clearcoatRoughness:.12}),pool=Melt(skinned(heated(poolM,'pool','float n=dn(vL*1.9+3.)*.55+dn(vL*5.3)*.3+dn(vL*15.)*.15,t=uHeat*1.04-smoothstep(1.,.5,uHeat)*.5*smoothstep(.3,.68,n);diffuseColor.rgb*=1.-.3*smoothstep(.5,.75,n);roughnessFactor+=.2*smoothstep(.45,.7,n);{vec2 w=vL*3.4+2.*n;float a=dn(w)+.5*dn(w*2.7);normal=normalize(normal+vec3(a-dn(w+vec2(.2,0.))-.5*dn(w*2.7+vec2(.5,0.)),a-dn(w+vec2(0.,.2))-.5*dn(w*2.7+vec2(0.,.5)),0.)*(.03+.13*smoothstep(.7,.15,uHeat))*smoothstep(.3,.7,n));}'),ink,4.2,'pool'),rotor);
   /* motion blur, as a camera sees it: each frame is smeared around the axle, then averaged with the frames before it */
   const half={type:T.HalfFloatType},rt=new T.WebGLRenderTarget(2,2,{...half,samples:4}),past=new T.WebGLRenderTarget(2,2,{...half,depthBuffer:false}),plain='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const u={tMap:{value:rt.texture},uInv:{value:new T.Matrix4()},uVP:{value:new T.Matrix4()},uCam:{value:V()},uZ:{value:Z+TH/2},uBlur:{value:0},uCap:{value:V()},uAsp:{value:1},uSeed:{value:0},uMix:{value:1},uMax:{value:6}};
@@ -1581,33 +1696,37 @@ function Spin(){
   const lit=m=>{m.onBeforeCompile=s=>{s.uniforms.uWarm=warmU;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uWarm;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vec3(1.,.36,.08)*uWarm*(.12+max(0.,normal.y*.8+normal.z*.25));')};m.customProgramCacheKey=()=>'warm';return m};
   const up=g=>g.rotateX(-PI/2),eRed=lit(mat({color:'#e3142b',roughness:.24,clearcoat:1,clearcoatRoughness:.06})),eBlk=lit(mat({color:'#1b1a20',roughness:.5})),eSteel=lit(steel.clone()),eWhite=lit(mat({color:'#fffaf0',roughness:.45,clearcoat:.4}));
   const bodyR=.31;
-  ep(up(turned([[0,-.62],[.25,-.62],[bodyR,-.54],[bodyR,.3],[.27,.46],[.16,.56],[.1,.58],[.1,.62]],.07,64)),eRed);
+  const can=ep(up(turned([[0,-.62],[.25,-.62],[bodyR,-.54],[bodyR,.3],[.27,.46],[.16,.56],[.1,.58],[.1,.62]],.07,64)),eRed);
   ep(up(turned([[0,-.66],[.325,-.66],[.325,-.5],[.3,-.5]],.02,64)),eBlk);
   ep(up(turned([[.105,.56],[.13,.56],[.13,.68],[.1,.7],[.1,.78],[0,.78]],.014,40)),eSteel);
   /* label: a white band with a flame on it, wrapped around the front */
   const lc=document.createElement('canvas');lc.width=512;lc.height=360;{const x=lc.getContext('2d');x.fillStyle='#fffaf0';x.fillRect(0,0,512,360);x.fillStyle='#e3142b';x.fillRect(0,0,512,34);x.fillRect(0,326,512,34);
     const fl=(k,c,dy)=>{x.fillStyle=c;x.beginPath();x.moveTo(256,66*k+180*(1-k)+dy);x.bezierCurveTo(256+30*k,120*k+180*(1-k)+dy,256+92*k,150*k+180*(1-k)+dy,256+84*k,226*k+180*(1-k)+dy);x.bezierCurveTo(256+78*k,300*k+180*(1-k)+dy,256-78*k,300*k+180*(1-k)+dy,256-84*k,226*k+180*(1-k)+dy);x.bezierCurveTo(256-86*k,186*k+180*(1-k)+dy,256-50*k,176*k+180*(1-k)+dy,256-46*k,136*k+180*(1-k)+dy);x.bezierCurveTo(256-20*k,150*k+180*(1-k)+dy,256+4*k,110*k+180*(1-k)+dy,256,66*k+180*(1-k)+dy);x.fill()};fl(1,'#ff6a13',0);fl(.55,'#ffd23b',34)}
-  const lt=new T.CanvasTexture(lc);lt.colorSpace=T.SRGBColorSpace;lt.anisotropy=8;const lg=new T.CylinderGeometry(bodyR+.004,bodyR+.004,.5,48,1,true,-.95,1.9);ep(lg,lit(mat({map:lt,roughness:.4,clearcoat:.5,clearcoatRoughness:.15})),0,-.1,0);
+  const lt=new T.CanvasTexture(lc);lt.colorSpace=T.SRGBColorSpace;lt.anisotropy=8;const lg=new T.CylinderGeometry(bodyR+.004,bodyR+.004,.5,48,1,true,-.95,1.9),band=ep(lg,lit(mat({map:lt,roughness:.4,clearcoat:.5,clearcoatRoughness:.15})),0,-.1,0);
   /* carry handle, squeeze lever, gauge */
   const hs=(w,h,x,y,a)=>{const g=slab(rr(w,h,.04),.13,.022,8,3);g.translate(0,0,-.065);const m=ep(g,eBlk,x,y,0);m.rotation.z=a;return m};
   const arm=new T.Group();arm.position.set(.06,.8,0);ext.add(arm);hs(.56,.085,-.22,.72,.12);
   {const g=slab(rr(.62,.085,.04),.13,.022,8,3);g.translate(-.28,.03,-.065);ep(g,eRed,0,0,0,arm)}
-  const gz=new T.Group();gz.position.set(.02,.66,.13);ext.add(gz);ep(turned([[.095,-.02],[.095,.03],[.08,.045],[.07,.03],[0,.03]],.008,40),eSteel,0,0,0,gz);ep(new T.CircleGeometry(.07,32),eWhite,0,0,.032,gz);ep(new T.RingGeometry(.045,.066,24,1,.5,1.5),lit(mat({color:'#12a94c',roughness:.5})),0,0,.035,gz);ep(new T.PlaneGeometry(.012,.06),eBlk,.012,.022,.037,gz).rotation.z=-.5;
+  const gz=new T.Group();gz.position.set(.02,.66,.13);ext.add(gz);ep(turned([[.095,-.02],[.095,.03],[.08,.045],[.07,.03],[0,.03]],.008,40),eSteel,0,0,0,gz);ep(new T.CircleGeometry(.07,32),eWhite,0,0,.032,gz);ep(new T.RingGeometry(.045,.066,24,1,.5,1.5),lit(mat({color:'#12a94c',roughness:.5})),0,0,.035,gz);ep(new T.RingGeometry(.045,.066,24,1,-1.1,1.5),lit(mat({color:'#e3142b',roughness:.5})),0,0,.035,gz);const pin1=new T.Group();gz.add(pin1);ep(new T.PlaneGeometry(.012,.06),eBlk,0,.026,.037,pin1);pin1.rotation.z=-.4;
   /* hose and horn: the horn points along NOZ */
   const NOZ=.62,nx=sin(NOZ),ny=cos(NOZ),hose=new T.CatmullRomCurve3([V(.1,.64,0),V(.27,.66,.05),V(.42,.56,.1),V(.46,.62,.1),V(.46+nx*.14,.62+ny*.14,.1)]);
   ep(new T.TubeGeometry(hose,40,.042,14),eBlk);
   const horn=up(turned([[.045,0],[.055,.02],[.06,.1],[.13,.38],[.135,.4],[.115,.4],[.05,.12],[0,.12]],.008,40)).rotateZ(-NOZ);ep(horn,eBlk,.46+nx*.1,.62+ny*.1,.1);
   const TIP=V(.46+nx*.52,.62+ny*.52,.1),tip=V(),home=V(1.15,-2.95,.33),eS={x:0,y:0,z:0,a:0,vx:0,vy:0,va:0};
-  let held=null,spray=0,burn=0,lit0=0,dust=0,emitF=0,emitS=0,emitP=0,emitE=0,clock=0,idle=0,kb=false,flick=1;
+  let held=null,spray=0,burn=0,lit0=0,dust=0,emitF=0,emitS=0,emitP=0,emitE=0,clock=0,kb=false,flick=1;
+  /* seconds: on fire, melting, spraying without a break, since the blast, old spinner going, new one falling (height and speed) */
+  let burnT=0,melt=0,sprayT=0,blast=0,going=0,fall=0,fallV=0,was=0,poured=0,gloom=0,glare=0,cloudy=null;const BURN=30,SPRAY_MAX=30,tilts=[[.5,-.12],[-.2,.12],[.16,.52]],slide=[[.02,.16,.17],[.2,-.08,.08],[-.02,.2,.18]],bang=[.5,.5];
+  /* the pressure shows: the needle climbs into the red, the can swells and starts to glow */
+  const press1=p=>{const fat=1+.24*p*p*(1+.06*sin(clock*31));for(const m of[can,band])m.scale.set(fat,1,fat);eRed.emissive.setRGB(1,.12,.02).multiplyScalar(.75*p*p*(.75+.25*sin(clock*19)));pin1.rotation.z=lerp(-.4,-2.6,p)+(p>.5?rnd()*.15*p:0)};
   const aimA=(x,y)=>atan2(Z*.3-y,-x)-(PI/2-NOZ);
 
   let airy=false;
   /* everything that burns, sprays or drifts, one step at a time */
   const blaze=(dt,rub)=>{
-    clock+=dt;au.uT.value=clock%200;flick=calm.matches?1:.86+.14*sin(clock*17)+.1*sin(clock*29.3+1);
-    /* catch fire after staying white-hot for a moment; keep burning until sprayed, or until left alone for a long time */
-    lit0=heat>.88&&!spray?lit0+dt:0;
-    if(!burn&&lit0>.7){burn=.02;idle=0;st.fires++;save();play('whoomp',{vol:1,wet:.4});buzz([30,40,60]);for(let i=0;i<26;i++){const a=random()*TAU;puff(SPARK,cos(a)*1.2,sin(a)*1.2,Z+.4,cos(a)*4,sin(a)*4+2,3,.5+random()*.7,.05,.02,1,{drag:2.2,up:2})}}
+    clock+=dt;au.uT.value=clock%200;const press=smooth(12,SPRAY_MAX,sprayT);press1(press);flick=calm.matches?1:.86+.14*sin(clock*17)+.1*sin(clock*29.3+1);
+    /* catch fire after staying white-hot for a moment; keep burning until sprayed, or until it has all melted */
+    lit0=heat>.88&&!spray&&!melt?lit0+dt:0;
+    if(!burn&&lit0>.7){burn=.02;burnT=0;st.fires++;save();play('whoomp',{vol:1,wet:.4});buzz([30,40,60]);for(let i=0;i<26;i++){const a=random()*TAU;puff(SPARK,cos(a)*1.2,sin(a)*1.2,Z+.4,cos(a)*4,sin(a)*4+2,3,.5+random()*.7,.05,.02,1,{drag:2.2,up:2})}}
     /* extinguisher: springs to the finger, lifted off the table and turned so the horn faces the spinner */
     const on=held||kb;let tx=home.x,ty=home.y,tz=.33,ta=.62;
     if(held){held.t+=dt;const h=at(held.x,held.y,1.75);tx=h.x-held.ox*.6;ty=h.y-held.oy*.6+.35;tz=1.75}else if(kb){const wide=W/H>1.15;tx=wide?2.9:.7;ty=wide?-.5:-2.75;tz=1.5}
@@ -1615,7 +1734,7 @@ function Spin(){
     for(const[p,v,t,k,c]of[['x','vx',tx,on?420:150,on?36:21],['y','vy',ty,on?420:150,on?36:21]]){eS[v]+=((t-eS[p])*k-eS[v]*c)*dt;eS[p]+=eS[v]*dt}
     eS.va+=(wrap(ta-eS.a)*(on?260:130)-eS.va*(on?27:20))*dt;eS.a+=eS.va*dt;eS.z+=(tz-eS.z)*min(1,dt*(on?13:9));
     const ready=on&&eS.z>1.05&&abs(wrap(ta-eS.a))<.5,want=ready?1:0;spray+=(want-spray)*min(1,dt*(want?14:18));if(spray<.01&&!want)spray=0;
-    const shake=spray&&!calm.matches?spray*.012:0;ext.rotation.set(0,0,eS.a+(random()-.5)*shake*2);arm.rotation.z=.36-.26*spray;
+    const shake=spray&&!calm.matches?spray*(.012+.05*press*press):0;ext.rotation.set(0,0,eS.a+(random()-.5)*shake*2);arm.rotation.z=.36-.26*spray;
     ext.position.set(eS.x,eS.y,eS.z);ext.updateMatrixWorld();tip.copy(TIP).applyMatrix4(ext.matrixWorld);
     const ax=-tip.x,ay=Z*.3-tip.y,ad=hypot(ax,ay)||1,hit=spray*smooth(4.6,3.2,ad);
     if(spray>.05){emitP+=dt*105*spray;while(emitP>1){emitP--;const w=(random()-.5)*.34,c=cos(w),q=sin(w),ux=(ax*c-ay*q)/ad,uy=(ax*q+ay*c)/ad,v=7.6+random()*2.6;puff(SPRAY,tip.x,tip.y,tip.z,ux*v,uy*v,-.9+random()*.8,.62+random()*.45,.09,.62+random()*.34,.5,{drag:2.9,spin:(random()-.5)*3})}}
@@ -1623,11 +1742,10 @@ function Spin(){
     /* powder flung off again by spinning */
     if(dust>.05&&rub>14&&!spray&&random()<dt*46*dust){const a=random()*TAU,R=1.5+random()*.3,v=2+rub*.02,sg=sign(om);puff(SPRAY,cos(a)*R,sin(a)*R,Z+.2,-sin(a)*v*sg+cos(a),cos(a)*v*sg+sin(a),.4,.5+random()*.4,.05,.26,.32,{drag:2.4})}
     if(burn>0){
-      idle=rub>2||on?0:idle+dt;
-      burn=clamp(burn+dt*(hit>.2?-hit*.34:idle>40?-.15:.75*(1-burn)+.05),0,1);
+      burn=clamp(burn+dt*(hit>.2?-hit*.34:melt>3?-.2:.75*(1-burn)+.05),0,1);
       if(burn<.03&&hit>.2||burn<=0){burn=0;lit0=0;play('steam',{vol:.7,wet:.4});buzz(30);heat=min(heat,.72);for(let i=0;i<20;i++){const a=random()*TAU,R=random()*1.7;puff(SMOKE,cos(a)*R,sin(a)*R,Z+.4,cos(a)*.5,.7+random(),.8,1.6+random()*1.3,.4,1.25,.34,{drag:.8,up:.5,tone:.85,spin:(random()-.5)*.8})}}
     }
-    const swirl=clamp(om*.055,-3.4,3.4),spot=()=>{const l=random()<.24,k=(random()*3|0),a=ang+PI/2+k*TAU/3,b=random()*TAU,R=l?0:1.25,q=Math.sqrt(random())*(l?.7:.58),x=cos(a)*R+cos(b)*q,y=sin(a)*R+sin(b)*q;return[x,y]};
+    const swirl=clamp(om*.055,-3.4,3.4),spot=()=>{if(melt>1){for(let i=0;i<12;i++){const x=rnd()*2.3,y=rnd()*2.3,c=cos(ang),s=sin(ang);if(pool.at(x,y)>.03)return[c*x-s*y,s*x+c*y]}return[rnd()*.8,rnd()*.8]}const l=random()<.24,k=(random()*3|0),a=ang+PI/2+k*TAU/3,b=random()*TAU,R=l?0:1.25,q=Math.sqrt(random())*(l?.7:.58),x=cos(a)*R+cos(b)*q,y=sin(a)*R+sin(b)*q;return[x,y]};
     if(burn>0){
       /* a few big soft glows, then many licking tongues that lean with the spin */
       emitF+=dt*(28+68*burn);while(emitF>1){emitF--;const[x,y]=spot(),R=hypot(x,y)||1,vx=-y/R*swirl+(random()-.5)*.7-x*.35,vy=x/R*swirl+1.7+random()*1.5,big=.34+random()*.34;puff(FLAME,x,y-.05,Z+.25+random()*.25,vx,vy,.9+random()*.7,.42+random()*.4,big*.55*(.5+.5*burn),big*(.55+.6*burn),.95,{drag:.9,up:2.4,rot:atan2(vy+.4,vx)-PI/2,spin:(random()-.5)*1.2,tall:1.5+random()*.55})}
@@ -1637,43 +1755,80 @@ function Spin(){
     /* first wisps of smoke before it catches, dark smoke while it burns, a little after it is out */
     const sm=burn>0?9*burn:smooth(.72,.9,heat)*7+(dust>.3&&heat>.12?5*heat:0);emitS+=dt*sm;while(emitS>1){emitS--;const[x,y]=spot();puff(SMOKE,x*.8,y*.8+(burn>0?.7:0),Z+.7,(random()-.5)*.5,1.1+random()*.7,.8,1.3+random()*1.1,.22,.85+random()*.4,burn>0?.3:.2,{drag:.35,up:.5,tone:burn>0?.08:.55,spin:(random()-.5)*.9})}
     drift(dt);au.uFire.value=burn;warmU.value=(burn*flick*1.5+heat*heat*.35)/max(self.ev,.12)*.55;
-    hum('fire',burn>0?.1+.5*burn:0);hum('hiss',spray>.02?spray*.5:0);
-    const msg=burn>0?(on?'Keep spraying!':'Fire! Grab the extinguisher'):'';if(msg!==fireNow){fireNow=msg;stat()}
+    hum('fire',burn>0?.1+.5*burn:0);hum('hiss',spray>.02?spray*(.5+.3*press):0,1+.7*press);
+    const msg=press>.7?'Let go! It’s about to blow!':press>.2?'The extinguisher is shaking!':melt?melt>1.2?'It melted! Tap it for a new one':'It’s melting!':burn>0?on?'Keep spraying!':burnT>BURN*.66?'It’s going soft! Put it out!':'Fire! Grab the extinguisher':'';if(msg!==fireNow){fireNow=msg;stat()}
   };
+  /* ---- what happens when a fire burns too long, or an extinguisher sprays too long ---- */
+  const lobe=[0,1,2].map(k=>[cos(PI/2+k*TAU/3)*L,sin(PI/2+k*TAU/3)*L]);let shaped=false;
+  const inside=(x,y)=>{const r=hypot(x,y);if(r>1.95||r<.56)return false;for(const[a,b]of lobe){const d=hypot(x-a,y-b);if(d<.43)return false;if(d<rl)return true}
+    let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[a,b]=pts[i],[d,e]=pts[j];if(b>y!==e>y&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+  const reveal=v=>{rotor.visible=cage.visible=knob.visible=ext.visible=v};
+  /* everything about the spinner as it was when it was new */
+  const mend=()=>{melt=going=poured=burnT=burn=lit0=dust=om=0;dustU.value=softU.value=0;ang=.35;grab=null;pool.clear();slabM.visible=true};
+  const steam=(n,t,v)=>{for(let i=0;i<n;i++){const a=random()*TAU,R=random()*1.7;puff(SMOKE,cos(a)*R,sin(a)*R,.5,cos(a)*v,sin(a)*v+.5,.9,.7+random()*.8,.5,1.5,.5,{drag:1.4,up:.6,tone:t,spin:rnd()*.6})}};
+  /* the puddle goes up in steam and a new spinner drops in from above */
+  const renew=()=>{going=.001;play('steam',{vol:.6,wet:.3});buzz(18);steam(22,.95,1.2)},drop=()=>{mend();self.warm(0);fall=5.5;fallV=0};
+  const detonate=()=>{const p=pin(eS.x,eS.y,eS.z);bang[0]=clamp(p[0]/W,.1,.9);bang[1]=clamp(1-p[1]/H,.2,.8);cloudy||=Mushroom();blast=.001;held=null;kb=false;spray=sprayT=0;st.booms++;save();hum('hiss',0);hum('fire',0);play('boom',{vol:1.5,wet:.15});buzz([500,60,400,60,300,80,200,100,120]);fireNow='Boom!';stat()};
+  const ordeal=(dt,real)=>{
+    if(blast){const t=blast+=dt;
+      if(t>.06&&rotor.visible){reveal(false);bits.length=0;mend();press1(0);if(!calm.matches)for(let i=0;i<90;i++){const a=random()*TAU,v=3+random()*7;puff(SPARK,cos(a)*.3,sin(a)*.3-1.2,.6,cos(a)*v,sin(a)*v+1.5,2+random()*3,1+random()*1.8,.05+random()*.04,.012,1,{drag:1.1,up:-1.5})}}
+      gloom=.94*smooth(.04,.45,t)*(1-smooth(7,9.8,t));glare=2.4*exp(-t/1.6)*smooth(0,.05,t);self.glow[1]=-1.1;
+      if(!calm.matches){const k=.05*exp(-t/.6)+.007*exp(-t/2.2);sway.x+=rnd()*k;sway.y+=rnd()*k}
+      if(t>cloudy.life){blast=gloom=glare=self.glow[1]=0;reveal(true);drop();eS.x=home.x;eS.y=home.y;eS.z=5;eS.a=.62;eS.vx=eS.vy=eS.va=0}
+      return}
+    /* the fire: spraying stops the clock, putting it out sets it back */
+    if(burn>0&&!melt){if(spray<.3)burnT+=real}else if(!melt)burnT=0;
+    if(burnT>4&&!shaped){shaped=true;pool.shape(inside);/* lies under the table for now, so the phone can get its picture ready */pool.lay();pool.mesh.visible=true}
+    const s=melt?1:smooth(BURN*.5,BURN,burnT);softU.value+=(s-softU.value)*min(1,dt*(s>softU.value?3:.7));if(softU.value<.002&&!s)softU.value=0;
+    if(burnT>=BURN&&!melt&&!going){melt=.001;grab=null;st.melts++;save();play('melt',{vol:1.1,wet:.25});buzz([60,50,60,50,200])}
+    if(melt){melt+=dt;om*=exp(-dt*3.4);const f=smooth(.25,1.9,melt),run=melt<2?1:smooth(.3,.8,heat);if(f>poured){pool.pour((f-poured)*TH*.74);poured=f}if(melt>.25&&run>0&&!going){pool.flow(dt,run);pool.lay()}}
+    if(going&&(going+=dt)>.3)drop();
+    if(fall){fallV+=46*dt;fall-=fallV*dt;if(fall<=0){if(fallV>5){play('clank',{vol:min(1,fallV/18),wet:.25});buzz(fallV>12?28:10);fall=.0001;fallV*=-.34}else fall=fallV=0}}
+    /* the extinguisher: letting go lets the pressure out. The cloud and its sound are made ready well before they are needed */
+    sprayT=held||kb?sprayT+(spray>.5?real:0):0;if(sprayT>8)(cloudy||=Mushroom()).grow();if(sprayT>20&&st.sound)sound('boom');if(sprayT>=SPRAY_MAX)detonate()};
+  /* how the parts stand, from whole to melted: the body sinks into its puddle and the steel rings stay behind in it */
+  const pose=()=>{const g=smooth(0,1.1,melt),k=smooth(.2,1.4,melt),s=1-smooth(.25,1.9,melt),o=going?max(.01,1-smooth(0,.28,going)):1,rz=lerp(Z,.17,g),w=softU.value;
+    rotor.position.z=cage.position.z=rz+fall;for(const m of[rotor,cage,knob])m.scale.setScalar(o);
+    arms.forEach((m,i)=>{const[x,y]=lobe[i],d=1+slide[i][0]*smooth(.4,4,melt),e=slide[i][1]*smooth(.6,5,melt);m.position.set(x*d-y*e,y*d+x*e,lerp(-.195*w,slide[i][2],g));m.rotation.x=lerp(-y/L*.31*w,tilts[i][0],k);m.rotation.y=lerp(x/L*.31*w,tilts[i][1],k)});
+    knob.position.z=lerp(Z,.215,smooth(.1,1.2,melt))+fall;knob.rotation.set(.1*k,-.06*k,0);
+    slabM.visible=s>.14;slabM.scale.set(1+.1*(1-s),1+.1*(1-s),max(.02,s));slabM.position.z=melt?lerp(0,TH/2*s-rz,smooth(0,1,melt)):0;pool.mesh.position.z=-rz/o;
+    const q=melt?2:1.5;self.ao=[q,q,1.5,blast?0:(melt?.3:.22)*(1-min(1,fall*.4))]};
   let ang=.35,om=0,grab=null,lastK=0,tickAt=0,txtAt=0,cageA=0,fresh=true,heat=0,primed=false;const MAX=150;
   const angle=p=>{const h=at(p.x,p.y,Z+TH/2);return atan2(h.y,h.x)};
   const self={group,fit:[4.35,4.5],z:.5,pitch:.34,bg:['#3b9df0','#06294a'],ao:[1.5,1.5,1.5,.22],span:4,mid:[0,-.75],target:rt,glow:[0,0,2.5,0],glowC:C('#ff5a12'),ev:1,
-    warm(h){heat=heatU.value=h;const k=smooth(.04,.85,h),e=self.ev=1-.84*k;gain.value=1/e;u.uMax.value=6/e;self.glow[3]=(k*k*.6+burn*.75*flick)/e;self.glow[2]=2.5+burn*.9;self.glowC.setRGB(1,.09+.13*k+burn*.06,.004);show.uniforms.uBloom.value=h?min(1,h*2):0;
+    warm(h){heat=heatU.value=h;const k=smooth(.04,.85,h),e=self.ev=1-.84*max(k,gloom);gain.value=1/e;u.uMax.value=6/e;self.glow[3]=(k*k*.6+burn*.75*flick+glare)/e;self.glow[2]=2.5+burn*.9+glare*1.5;self.glowC.setRGB(1,.09+.13*k+burn*.06+(blast?.27:0),.004);show.uniforms.uBloom.value=h?min(1,h*2):0;
       /* the room dims as the metal glows, so the page's text switches to light */
       const lit=e<(self.hot?.66:.58);if(lit!==self.hot){self.hot=lit;if(toy===self)theme()}},hot:false,
     down(p){
-      const e=at(p.x,p.y,.4),c=cos(-eS.a),q=sin(-eS.a),dx=e.x-eS.x,dy=e.y-eS.y,lx=c*dx-q*dy,ly=q*dx+c*dy;
+      if(blast)return;const e=at(p.x,p.y,.4),c=cos(-eS.a),q=sin(-eS.a),dx=e.x-eS.x,dy=e.y-eS.y,lx=c*dx-q*dy,ly=q*dx+c*dy;
       if(!held&&!kb&&abs(lx-.06)<.62&&ly>-.95&&ly<1.35){held={id:p.id,x:p.x,y:p.y,ox:dx,oy:dy,t:0};play('clank',{vol:.8,wet:.2});buzz(12);return}
+      if(melt||going||fall){const h=at(p.x,p.y,.15);if(melt>.9&&!going&&hypot(h.x,h.y)<2.5)renew();return}
       if(grab)return;grab={id:p.id,a:angle(p),t:p.t,t0:p.t,v:0,old:om};om=0;snap(700,.2);buzz(6)},
     move(p){if(held?.id===p.id){held.x=p.x;held.y=p.y;return}if(grab?.id!==p.id)return;const a=angle(p),d=wrap(a-grab.a),dt=(p.t-grab.t)/1000;ang+=d;grab.a=a;if(dt>0){grab.v=grab.v*.35+d/dt*.65;grab.t=p.t}},
     up(p){if(held?.id===p.id){held=null;return}if(grab?.id!==p.id)return;const g=grab;grab=null;let v=p.t-g.t>90?0:g.v*1.5;
       /* quick flicks the same way build up speed */
       if(p.t-g.t0<320&&abs(v)>2&&v*g.old>0)v+=g.old*.9;
       om=clamp(v,-MAX,MAX);if(abs(om)>4)buzz(18)},
-    key(e,el){if(el?.id==='a-ext'){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!kb&&!held){kb=true;play('clank',{vol:.8,wet:.2})}wake()}return}
-      const s={ArrowLeft:-1,ArrowRight:1,' ':1,Enter:1}[e.key];if(!s)return;e.preventDefault();om=clamp(om+s*16,-MAX,MAX);wake()},
+    key(e,el){if(el?.id==='a-ext'){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!kb&&!held&&!blast&&!e.repeat){kb=true;play('clank',{vol:.8,wet:.2})}wake()}return}
+      const s={ArrowLeft:-1,ArrowRight:1,' ':1,Enter:1}[e.key];if(!s)return;e.preventDefault();if(blast||melt||going||fall){if(melt>.9&&!going&&!blast&&!e.repeat)renew();wake();return}om=clamp(om+s*16,-MAX,MAX);wake()},
     keyup(e,el){if(el?.id==='a-ext'){kb=false;wake()}},
     anchor:el=>el?.id==='a-ext'?[eS.x,eS.y,.33,.95]:[0,0,Z,1.95],
     resize(){const s=gl.getDrawingBufferSize(new T.Vector2());rt.setSize(s.x,s.y);past.setSize(s.x,s.y);lo.forEach((t,i)=>{const k=i<2?4:16;t.setSize(max(1,s.x/k|0),max(1,s.y/k|0))});this.settle()},settle(){fresh=true;
       /* the extinguisher waits in the free space: below the spinner, or beside it on a wide screen */
       const wide=W/H>1.15,b=wide?at((W+(self.edge||0))*.5+min(W*.3,H*.62),H*.62,.33):at(W*.7,(pin(0,-2,Z)[1]+lerp($('tabs').getBoundingClientRect().top,H-$('pull').offsetHeight-8,tuck))/2+8,.33);home.set(b.x,b.y,.33);self.mid=wide?[1.3,-.2]:[0,-.75];self.span=wide?4.4:4;if(toy===self)fitShadow(self.span,...self.mid);if(!held&&!kb){eS.x=home.x;eS.y=home.y;eS.z=.33;eS.a=.62}},
-    leave(){om=0;grab=held=null;kb=false;rpmNow=0;burn=lit0=dust=spray=0;fireNow='';bits.length=0;dustU.value=0;hum('fire',0);hum('hiss',0);self.warm(0);eS.x=home.x;eS.y=home.y;eS.z=.33;eS.a=.62;eS.vx=eS.vy=eS.va=0},
+    leave(){mend();fall=fallV=blast=sprayT=gloom=glare=self.glow[1]=0;reveal(true);press1(0);pose();grab=held=null;kb=false;rpmNow=0;burn=lit0=dust=spray=0;fireNow='';bits.length=0;dustU.value=0;hum('fire',0);hum('hiss',0);self.warm(0);eS.x=home.x;eS.y=home.y;eS.z=.33;eS.a=.62;eS.vx=eS.vy=eS.va=0},
     step(dt,now){
+      const real=clamp((now-was)/1e3,dt,1.2);was=now;ordeal(dt,real);
       if(!grab){ang+=om*dt;st.turns+=abs(om)*dt/TAU;const dr=(abs(om)*.055+.9)*dt;om=abs(om)<=dr?0:om-sign(om)*dr}
       const s=grab?min(abs(grab.v),MAX):abs(om);rotor.rotation.z=ang;cage.rotation.z=cageA+=grab?0:om*dt*.4;
       u.uBlur.value=grab?0:min(TAU/3,s*.0185);u.uMix.value=grab||fresh?1:lerp(1,.16,smooth(12,75,s));
       /* the hotter end is only reached by staying fast for a while; it cools over several seconds */
-      const rub=grab?(now-grab.t<90?min(abs(grab.v),MAX):0):abs(om),aim=1.15*(rub/MAX)**.6;let h=min(1,heat+(aim-heat)*(1-exp(-dt/(aim>heat?6:5))));if(burn>0)h=max(h,min(heat+dt*.5,.62+.36*burn));h-=min(h,dt*spray*(burn>.02?.16:.5));if(h<.03&&aim<h)h=0;if(h!==heat||burn>0)self.warm(h);
-      blaze(dt,rub);
+      const rub=grab?(now-grab.t<90?min(abs(grab.v),MAX):0):abs(om),aim=1.15*(rub/MAX)**.6;let h=min(1,heat+(aim-heat)*(1-exp(-dt/(aim>heat?6:5))));if(burn>0)h=max(h,min(heat+dt*.5,.62+.36*burn));h-=min(h,dt*spray*(burn>.02?.16:.5));if(h<.03&&aim<h)h=0;if(going)h=min(h,heat*(1-dt*9));if(h!==heat||burn>0||blast||gloom)self.warm(h);
+      if(blast)drift(dt);else blaze(dt,rub);pose();
       const k=floor(ang/(TAU/3));if(k!==lastK){lastK=k;if(now-tickAt>45){const q=min(abs(om),60);tickAt=now;snap(1800+q*35,.05+q/400,.018)}}
       const rpm=round(abs(om)*60/TAU);if(rpm>st.best){st.best=rpm;save()}
       if(rpm!==rpmNow&&(now-txtAt>90||!rpm)){txtAt=now;rpmNow=rpm;stat()}
-      return!!(om||grab||heat||burn||held||kb||spray>.01||bits.length||abs(eS.vx)+abs(eS.vy)+abs(eS.va)>.01||hypot(eS.x-home.x,eS.y-home.y)>.01);
+      return!!(om||grab||heat||blast||going||fall||softU.value&&!melt||melt&&melt<14||burn||held||kb||spray>.01||bits.length||abs(eS.vx)+abs(eS.vy)+abs(eS.va)>.01||hypot(eS.x-home.x,eS.y-home.y)>.01);
     },
     render(){
       u.uVP.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);u.uInv.value.copy(u.uVP.value).invert();u.uCam.value.copy(cam.position);u.uAsp.value=W/H;u.uSeed.value=random();
@@ -1686,18 +1841,19 @@ function Spin(){
       /* sharp things on top: the extinguisher, then flames, smoke and spray */
       ext.position.set(eS.x,eS.y,eS.z);
       gl.clearDepth();gl.shadowMap.autoUpdate=false;cam.layers.set(1);gl.render(scene,cam);cam.layers.set(0);gl.shadowMap.autoUpdate=true;
+      if(blast)cloudy.draw(blast,bang,calm.matches?.6*smooth(0,.35,blast)*exp(-max(0,blast-.35)/.6):blast<.1?1:exp(-(blast-.1)/.34),isNight()?.82:1);
       if(bits.length||!airy){airy=true;au.uRoom.value=clamp(self.ev*(isNight()?.55:1),.2,1);pour();gl.render(air,cam)}
       gl.autoClear=true;fresh=false;
     }};
   /* paint goes on where the finger is over the body, even while it spins: a still finger draws a ring */
-  const onBody=p=>{const h=at(p.x,p.y,Z+TH/2),r=hypot(h.x,h.y);return r<1.98?[r,atan2(h.y,h.x)]:null};
+  const onBody=p=>{const h=at(p.x,p.y,Z+TH/2),r=hypot(h.x,h.y);return r<1.98&&!melt&&!going&&!blast?[r,atan2(h.y,h.x)]:null};
   return outfit('spin',self,{ink,span:4.2,slim:true,brush:.17,show:'#ff1f4b',gap:9,hint:'Draw on it, even while it spins',off:()=>true,where(p){const b=onBody(p);return b&&[cos(b[1]-ang)*b[0],sin(b[1]-ang)*b[0]]},
     trail(h,p){if(p)h.b=onBody(p)||h.b;const b=h.b;if(!b){if(!om)return[];const w=h.at,r=hypot(...w);h.b=[r,atan2(w[1],w[0])+(h.an??ang)];h.r=r;h.a=atan2(w[1],w[0]);h.go=0;return[]}
       const a=b[1]-ang;if(h.a===undefined){h.r=b[0];h.a=a;h.go=0;return[[cos(a)*b[0],sin(a)*b[0]]]}
       /* once a ring is closed there is nothing left to colour in it */
       const da=a-h.a+(om?0:wrap(a-h.a)-(a-h.a)),dr=b[0]-h.r;if(abs(dr)>.015)h.go=0;else if(h.go>TAU*1.1){h.a=a;return[]}const turn=clamp(da,-TAU*1.1,TAU*1.1),n=max(1,Math.ceil(abs(turn)/.16)),l=[];if(abs(turn)*b[0]+abs(dr)<.012)return l;
       for(let i=1;i<=n;i++){const r=h.r+dr*i/n,q=a-turn*(1-i/n);l.push([cos(q)*r,sin(q)*r])}h.go+=abs(turn);h.a=a;h.r=b[0];return l},
-    color(c){body.color.set(c||'#ff1f4b')},finish:polisher([[body,{roughness:[.55,.2],bumpScale:[.35,.03],anisotropy:[.7,.15],clearcoat:[.5,1],clearcoatRoughness:[.1,.02]}]]),settle(){self.settle()}});
+    color(c){body.color.set(c||'#ff1f4b');poolM.color.set(c||'#ff1f4b')},finish:polisher([[poolM,{roughness:[.26,.12]}],[body,{roughness:[.55,.2],bumpScale:[.35,.03],anisotropy:[.7,.15],clearcoat:[.5,1],clearcoatRoughness:[.1,.02]}]]),settle(){self.settle()}});
 }
 
 /* ================= switches ================= */
