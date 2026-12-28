@@ -4591,7 +4591,7 @@ const{Wood,Pottery}=(()=>{
   let squash=1;const before={};
   /* the tools that carry a colour are drawn again in the new one */
   function recolor(){for(const n in COLOR)if(COLOR[n].hue){delete pics[n];const i=el('w-list').querySelector(`[data-i=${n}] img`);if(i)i.removeAttribute('src')}paintSoon()}
-  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||toy!==self)return;const s=b.dataset;
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||toy!==self)return;const s=b.dataset;/* whatever the button changes is drawn right away */wake(400);
     if(b.id==='w-gal'){tapped();gallery()}else if(b.id==='w-edit'){tapped();edit4()}else if(b.id==='w-del')delete4();
     else if(s.b){tapped();if(s.b===act.id&&on===act){open=!open;st.shelf=open;save();menu()}else go(s.b);wake(600)}
     else if(s.g){tapped();groupOf[act.id]=+s.g;menu();el('w-groups').children[+s.g].focus({preventScroll:true})}
