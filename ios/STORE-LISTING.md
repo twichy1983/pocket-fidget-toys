@@ -31,8 +31,8 @@ Thirteen 3D fidget toys to play with, all in one place.
 • Jelly: poke it, drag it and let it snap back
 • Butter: a slow-rising foam stick to squeeze
 • Choco: snap off squares, then chop, grate, peel or melt them
-• Globe: 15 snow globes full of glitter to shake
-• Glitter: a whole screen of it. Push it, blow it, rake it, or tilt your phone and watch it slide
+• Globe: 15 snow globes full of glitter to shake. Turn off the lights and they glow in the dark
+• Glitter: a whole screen of it. Push it, blow it, rake it, or tilt your phone and watch it slide. Paint a picture under it, or pick glitter that glows in the dark
 • Keys: a keyboard where every key sounds different
 • Piano: from three octaves up to all 88 keys
 • Slime: mix 45 ingredients into 30 kinds of slime, then stretch, squish and press it

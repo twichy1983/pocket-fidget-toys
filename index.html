@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="Fidget toys">
-<meta name="claude:search" content="A one-screen fidget toy app for a phone, with thirteen realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face that stretches to every edge of the screen and swaps with the app's very first flat cartoon jelly, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land) and tinted glass, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color over a background of any color, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, a piano in three sizes, with 13, 44 or all 88 keys, a sustain pedal and a strip for sliding along it, a slime lab with 45 ingredients to stir into 30 kinds of slime, a wood shop with three benches: building with wooden blocks, nails, screws, a drill, a saw and glue; a lathe that turns, hollows, sands and waxes a spinning piece of wood into bowls, cups, plates and goblets; and hand carving with gouges, a V tool, chisels, a knife, a rasp and a wood burner; in fourteen woods from pine to purpleheart and curly maple, all of which can be stained and painted, with a brush and a blower to clean up, and a gallery that keeps finished pieces to turn round and look at or to work on again, and a pottery studio with a spinning wheel, sixteen colors of clay to pull into bowls, mugs, vases and pitchers with hands, ribs, sponges, trimming loops, carvers, combs and stamps, handles and spouts, tints and paints, 22 glazes to dip, pour or brush on, a large floor squeegee for the wet mess, an electric, gas, wood or raku kiln to fire them in, and a gallery of its own. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. A gear menu holds sound, a share link, a QR code, an analytics page with play time and records for every toy, and a home screen shortcut. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
+<meta name="claude:search" content="A one-screen fidget toy app for a phone, with thirteen realistic 3D touch toys: a silicone pop-it in 21 shapes that can be recolored, painted and switched between matte and gloss, a brushed-metal fidget spinner with motion blur, a speed readout and bearings that heat up, glow and finally catch fire at high speed, with a small fire extinguisher to pick up and spray it with, a plate of clicky switches like a fidget cube, a translucent soft-body jelly with a face that stretches to every edge of the screen and swaps with the app's very first flat cartoon jelly, a slow-rise foam butter stick that keeps its dents and slowly puffs back up, a chocolate bar to snap, chop, grate, shave into curls, melt with a kitchen torch and brush clean, a snow globe full of glitter to shake and turn over, with 15 scenes to choose from (a winter cottage, spring, summer, fall, winter, SAHS high school, Timber Ridge middle school, Christmas, haunted house, castle, city, ocean, space, birthday cake, candy land), tinted glass and a mode where it all glows in the dark, and a screen filled edge to edge with loose glitter that slides and piles up on the low side when the phone tilts and is pushed around by a finger or by mini tools: a leaf blower, a rake, a push broom, a shovel and a bulldozer, in any color or glowing in the dark, over a background of any color that can be painted on, a computer keyboard where all 68 keys make a different sound (snow, chocolate, honey, slime, rock candy, twelve Cherry MX switches and more), or one chosen sound on every key, a piano in three sizes, with 13, 44 or all 88 keys, a sustain pedal and a strip for sliding along it, a slime lab with 45 ingredients to stir into 30 kinds of slime, a wood shop with three benches: building with wooden blocks, nails, screws, a drill, a saw and glue; a lathe that turns, hollows, sands and waxes a spinning piece of wood into bowls, cups, plates and goblets; and hand carving with gouges, a V tool, chisels, a knife, a rasp and a wood burner; in fourteen woods from pine to purpleheart and curly maple, all of which can be stained and painted, with a brush and a blower to clean up, and a gallery that keeps finished pieces to turn round and look at or to work on again, and a pottery studio with a spinning wheel, sixteen colors of clay to pull into bowls, mugs, vases and pitchers with hands, ribs, sponges, trimming loops, carvers, combs and stamps, handles and spouts, tints and paints, 22 glazes to dip, pour or brush on, a large floor squeegee for the wet mess, an electric, gas, wood or raku kiln to fire them in, and a gallery of its own. On a computer, the real keyboard plays both. The spinner, switches, jelly, butter, chocolate, keyboard and piano can also be recolored, painted and switched between matte and gloss. A gear menu holds sound, a share link, a QR code, an analytics page with play time and records for every toy, and a home screen shortcut. Studio-lit objects on bright flat colours, with sounds and vibration. Also known as a fidget toy, stress toy or sensory game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#2a2530);--on:light-dark(#fff,#1d1a26);
@@ -100,7 +100,7 @@ body.wide[data-toy=choco] #tools{left:var(--side,50%);top:auto;bottom:var(--low,
 #shapes,#inks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 #shapes button,#inks>*{height:var(--cell,48px);border-radius:16px;display:grid;place-content:center;position:relative;transition:background .15s,color .15s}
 #shapes svg{width:36px;height:36px;fill:currentColor;display:block}
-#shapes button[aria-pressed=true],#tabs button[aria-expanded=true],#modes button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+#shapes button[aria-pressed=true],#tabs button[aria-expanded=true],#t-glow[aria-pressed=true],#modes button[aria-pressed=true]{background:var(--ink);color:var(--on)}
 #modes{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:4px}#modes button{height:44px;border-radius:20px}
 #inks i{display:block;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1.500px #8887}
 #inks [aria-pressed=true] i,#mix.on i{box-shadow:inset 0 0 0 1.500px #8887,0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
@@ -122,8 +122,14 @@ body[data-toy=globe].tray #motion{visibility:hidden}body[data-toy=globe].ask #mo
 #kit>*{pointer-events:auto}#hands,#floor{width:100%;padding:4px;border-radius:28px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}#floor{grid-template-columns:repeat(7,minmax(0,1fr));padding:6px;border-radius:26px}#floor[hidden]{display:none}
 #hands button{height:48px;border-radius:24px;display:grid;place-content:center;transition:background .15s,color .15s}#hands button[aria-pressed=true]{background:var(--ink);color:var(--on)}#hands canvas{position:static;width:46px;height:46px;filter:drop-shadow(0 1px 1px #0004)}#hands svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #floor>*{height:var(--cell,46px);display:grid;place-content:center;position:relative;border-radius:16px}#floor i,#floorB i{display:block;width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1.500px #8887}#floor [data-f=""] i,#floorB i{background:var(--glit,conic-gradient(from 200deg,#ffc93c,#ff8a5c,#ff4f9a,#ff3fd2,#a95bff,#4f86ff,#1fd6f0,#ffc93c))}
-#floor #which{grid-column:1/-1;height:44px;margin-bottom:6px;place-content:stretch;grid-template-columns:repeat(2,1fr)}#which button{border-radius:20px;transition:background .15s,color .15s}#which button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+#floor #which{grid-column:1/-1;height:44px;margin-bottom:6px;place-content:stretch;grid-template-columns:repeat(3,1fr)}#which button{border-radius:20px;transition:background .15s,color .15s}#which button[aria-pressed=true]{background:var(--ink);color:var(--on)}
 #floor [aria-pressed=true] i,#fmix.on i{box-shadow:inset 0 0 0 1.500px #8887,0 0 0 3px var(--paper),0 0 0 6px var(--ink)}#fmix{cursor:pointer}#fmix i{background:conic-gradient(from 90deg,#e8154f,#ff6a0a,#ffc60a,#12a94c,#0a6fe6,#6a34d8,#e8154f)}#fmix svg{position:absolute;inset:0;margin:auto;width:18px;height:18px;stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none;filter:drop-shadow(0 0 1px #0008)}#fmix input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#fmix:focus-within{outline:3px solid var(--ink);outline-offset:-3px}
+/* under the colours: a dark strip with the ones that glow, or the brushes */
+#floor>svg,#floor button>svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}#floor [data-f=""] svg,#floor[data-tab=paint] [data-f=""] i,#floor #glows,#floor #pens{display:none}#floor[data-tab=paint] [data-f=""] svg{display:block}#floor[data-tab=paint] [data-f=""][aria-pressed=true]{background:var(--ink);color:var(--on)}
+#floor[data-tab=glit] #glows,#floor[data-tab=paint] #pens{display:grid;grid-column:1/-1;margin-top:6px;place-content:stretch;grid-template-columns:repeat(7,minmax(0,1fr))}#glows>*,#pens>*{display:grid;place-content:center;border-radius:18px}
+#floor #glows{background:#14121c;color:#fff6e8;border-radius:20px}#glows b{font-size:15px;font-weight:600;padding-left:6px;color:#b8ff9c;text-shadow:0 0 9px #5dff2e}#floor #glows i{box-shadow:none;background:radial-gradient(circle,#fffc 0 8%,var(--c) 34%,color-mix(in srgb,var(--c) 40%,transparent) 50%,transparent 70%)}#floor #glows [aria-pressed=true] i{box-shadow:inset 0 0 0 2.500px #fff6e8}#floor #glows .all{background:radial-gradient(circle,transparent 34%,#14121c 70%),conic-gradient(from 200deg,#ffc93c,#ff8a5c,#ff4f9a,#ff3fd2,#a95bff,#4f86ff,#1fd6f0,#ffc93c)}
+#lampB:disabled,#unpaint:disabled,#wipe:disabled{opacity:.3;cursor:default}#lampB[aria-pressed=true] svg{fill:#ffd23c}#pens [data-p] i{box-shadow:none;background:currentColor}#pens [data-p="0"] i{width:9px;height:9px}#pens [data-p="1"] i{width:17px;height:17px}#pens [data-p="2"] i{width:29px;height:29px}#pens [aria-pressed=true]{background:color-mix(in srgb,var(--ink) 16%,transparent)}#floor #pens [aria-pressed=true] i{box-shadow:none}#wipe{grid-column:span 3}
+body.dim[data-toy=glitter]{background:#0b0a12}body.dim[data-toy=globe]{background:#04100f}
 #floorB{display:none;width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;margin-left:auto;flex:none;place-content:center;transition:transform .15s}body[data-toy=glitter] header{gap:10px}#floorB:active{transform:scale(.92)}#gear{flex:none}body[data-toy=glitter] #floorB{display:grid}#floorB i{width:28px;height:28px}
 #still{display:none;gap:8px}body[data-toy=glitter]:not(.ask,.moves,.paint) #still{display:flex}#still button{height:48px;padding:0 18px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;white-space:nowrap;display:flex;align-items:center;gap:8px}#still svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--r,0deg));transition:transform .2s}
 body[data-toy=glitter] header>div{background:var(--paper);border-radius:24px;padding:9px 18px 8px;margin-left:-4px;box-shadow:0 2px 6px #0002,0 10px 24px #0002}
@@ -183,7 +189,7 @@ body[data-toy=slime] header>div{min-width:0}body[data-toy=slime] #stat{white-spa
 @media(max-width:360px){#sounds button{font-size:12px;padding:3px 5px;gap:5px}#sounds i{width:10px;height:10px}#globes button{font-size:10px;letter-spacing:-.3px}#globes [data-g=ridge]{font-size:9.500px;letter-spacing:-.4px}}
 @media(max-height:700px){#tools,#kit{--cell:42px}#globes{--globe-cell:60px}#globes img{width:40px;height:40px}}
 @media(max-height:620px){:root{--nav:86px}nav svg{width:20px;height:20px}nav button{font-size:12px}}
-@media(max-width:350px){#cuts button{font-size:12px}#tabs button{gap:5px;font-size:15px}body[data-toy=choco] h1{font-size:26px}}
+@media(max-width:350px){#cuts button{font-size:12px}#which button{font-size:15px}#tabs button{gap:5px;font-size:15px}body[data-toy=choco] h1{font-size:26px}}
 @media(orientation:landscape) and (max-height:500px){
 #motion{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none}#kit{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:min(330px,48vw);justify-items:start;--cell:40px}#tools{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:max-content;--cell:40px}#tray{width:min(316px,46vw)}body:not([data-toy=glitter]) #tools{justify-items:start}#tabs{width:316px}#globes{--globe-cell:58px}#globes img{width:38px;height:38px}
 body[data-toy=globe].ask #motion{bottom:calc(14px + var(--bar,58px))}#globes button{font-size:10.500px;letter-spacing:-.2px}#globes [data-g=ridge]{font-size:9.800px;letter-spacing:-.4px}body[data-toy=choco] #tools{transform:translateX(-50%);justify-items:center}
@@ -267,7 +273,9 @@ body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.min
 <div id="kit">
   <div id="feel" role="group" aria-label="Tilt, toolbar and vibration"><button id="gyroB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 5.500h7a1.500 1.500 0 0 1 1.500 1.500v10a1.500 1.500 0 0 1-1.500 1.500h-7A1.500 1.500 0 0 1 7 17V7a1.500 1.500 0 0 1 1.500-1.500zM3.500 14.500a9 9 0 0 1 0-5M20.500 9.500a9 9 0 0 1 0 5"/><path class="no" d="M4 3l16 18"/></svg><b>Tilt on</b></button><button id="stayB" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6M10 4v5.500L7.500 13v1.500h9V13L14 9.500V4M12 14.500V20"/><path class="no" d="M4 3l16 18"/></svg><b>Toolbar hides</b></button><button id="buzzB" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.500h6a1.500 1.500 0 0 1 1.500 1.500v12a1.500 1.500 0 0 1-1.500 1.500H9A1.500 1.500 0 0 1 7.500 18V6A1.500 1.500 0 0 1 9 4.500zM4.500 8.500L3 10.200l1.500 1.800L3 13.800l1.500 1.700M19.500 8.500l1.500 1.700-1.500 1.800 1.500 1.800-1.500 1.700"/><path class="no" d="M4 3l16 18"/></svg><b>Vibration on</b></button></div>
   <div id="still"><button id="toss">Shake it up</button><button id="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.500 12.500L12 19l6.500-6.500"/></svg>Tip it</button></div>
-  <div id="floor" role="group" aria-label="Colors" hidden><div id="which"><button data-w="glit" aria-pressed="true">Glitter</button><button data-w="floor" aria-pressed="false">Background</button></div><button data-f="" aria-label="Glitter, as it was"><i></i></button><button data-f="#e8154f" aria-label="Red"><i style="background:#e8154f"></i></button><button data-f="#ff6a0a" aria-label="Orange"><i style="background:#ff6a0a"></i></button><button data-f="#ffc60a" aria-label="Yellow"><i style="background:#ffc60a"></i></button><button data-f="#12a94c" aria-label="Green"><i style="background:#12a94c"></i></button><button data-f="#12b8b0" aria-label="Teal"><i style="background:#12b8b0"></i></button><button data-f="#0a6fe6" aria-label="Blue"><i style="background:#0a6fe6"></i></button><button data-f="#6a34d8" aria-label="Purple"><i style="background:#6a34d8"></i></button><button data-f="#ff5fa8" aria-label="Pink"><i style="background:#ff5fa8"></i></button><button data-f="#8a5230" aria-label="Brown"><i style="background:#8a5230"></i></button><button data-f="#8fd3ff" aria-label="Sky blue"><i style="background:#8fd3ff"></i></button><button data-f="#f7f4ee" aria-label="White"><i style="background:#f7f4ee"></i></button><button data-f="#26222e" aria-label="Black"><i style="background:#26222e"></i></button><label id="fmix"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input type="color" value="#b9f27c" aria-label="Pick any color"></label></div>
+  <div id="floor" role="group" aria-label="Colors" hidden><div id="which"><button data-w="glit" aria-pressed="true">Glitter</button><button data-w="floor" aria-pressed="false">Background</button><button data-w="paint" aria-pressed="false">Paint</button></div><button data-f="" aria-label="Glitter, as it was"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.500l7 7-9.500 9.500H7L3 16a1.500 1.500 0 0 1 0-2z"/><path d="M9 8.500l7 7M11.500 20H21"/></svg></button><button data-f="#e8154f" aria-label="Red"><i style="background:#e8154f"></i></button><button data-f="#ff6a0a" aria-label="Orange"><i style="background:#ff6a0a"></i></button><button data-f="#ffc60a" aria-label="Yellow"><i style="background:#ffc60a"></i></button><button data-f="#12a94c" aria-label="Green"><i style="background:#12a94c"></i></button><button data-f="#12b8b0" aria-label="Teal"><i style="background:#12b8b0"></i></button><button data-f="#0a6fe6" aria-label="Blue"><i style="background:#0a6fe6"></i></button><button data-f="#6a34d8" aria-label="Purple"><i style="background:#6a34d8"></i></button><button data-f="#ff5fa8" aria-label="Pink"><i style="background:#ff5fa8"></i></button><button data-f="#8a5230" aria-label="Brown"><i style="background:#8a5230"></i></button><button data-f="#8fd3ff" aria-label="Sky blue"><i style="background:#8fd3ff"></i></button><button data-f="#f7f4ee" aria-label="White"><i style="background:#f7f4ee"></i></button><button data-f="#26222e" aria-label="Black"><i style="background:#26222e"></i></button><label id="fmix"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><input type="color" value="#b9f27c" aria-label="Pick any color"></label>
+    <div id="glows" role="group" aria-label="Glow in the dark"><b aria-hidden="true">Glow</b><button data-gl="#5dff2e" aria-label="Glow in the dark green"><i style="--c:#5dff2e"></i></button><button data-gl="#22dcff" aria-label="Glow in the dark blue"><i style="--c:#22dcff"></i></button><button data-gl="#ff4fc0" aria-label="Glow in the dark pink"><i style="--c:#ff4fc0"></i></button><button data-gl="#ff8a1f" aria-label="Glow in the dark orange"><i style="--c:#ff8a1f"></i></button><button data-gl="" aria-label="Glow in the dark, every color"><i class="all"></i></button><button id="lampB" aria-label="Lights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500h6M10 20.500h4M8.500 14.500a6 6 0 1 1 7 0c-.6.500-.8 1-.8 1.800H9.300c0-.8-.2-1.300-.8-1.800z"/></svg></button></div>
+    <div id="pens" role="group" aria-label="Brush"><button data-p="0" aria-label="Thin brush"><i></i></button><button data-p="1" aria-label="Medium brush"><i></i></button><button data-p="2" aria-label="Thick brush"><i></i></button><button id="unpaint" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500L4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 0 1 0 11H9"/></svg></button><button id="wipe">Wipe clean</button></div></div>
   <div id="hands" role="group" aria-label="Tool"><button data-h="finger" aria-label="Finger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12.500V5a1.800 1.800 0 0 1 3.600 0v5.500l5 1.100a2.600 2.600 0 0 1 2 2.900l-.5 3.500a4 4 0 0 1-4 3.500h-2.600a4 4 0 0 1-3.300-1.700L5 15.200a1.700 1.700 0 0 1 2.500-2.200z"/></svg></button><button data-h="blower" aria-label="Leaf blower"><canvas width="8" height="8"></canvas></button><button data-h="rake" aria-label="Rake"><canvas width="8" height="8"></canvas></button><button data-h="broom" aria-label="Push broom"><canvas width="8" height="8"></canvas></button><button data-h="shovel" aria-label="Shovel"><canvas width="8" height="8"></canvas></button><button data-h="dozer" aria-label="Bulldozer"><canvas width="8" height="8"></canvas></button></div>
 </div>
 <div id="lab">
@@ -301,7 +309,7 @@ body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.min
     <div id="pianos" hidden><div role="group" aria-label="Piano size"><button data-p="partial">Partial <small></small></button><button data-p="half">Half <small>44 keys</small></button><button data-p="full">Full <small>88 keys</small></button></div><div id="octaves" role="group" aria-label="Octave"><button data-o="0">Low</button><button data-o="1">Middle</button><button data-o="2">High</button></div></div>
     <div id="colors" hidden><div id="modes" role="group" aria-label="How to color"><button id="c-rain">Rainbow</button><button id="c-one">One color</button><button id="c-draw">Paint</button></div><div id="inks" role="group" aria-label="Color"></div></div>
   </div>
-  <div id="tabs"><button id="t-shape" aria-expanded="false" aria-controls="shapes"><span></span>Shape</button><button id="t-color" aria-expanded="false" aria-controls="colors"><i></i>Color</button><button id="t-finish" aria-pressed="false" aria-label="Gloss finish"><i></i><b></b></button></div>
+  <div id="tabs"><button id="t-shape" aria-expanded="false" aria-controls="shapes"><span></span>Shape</button><button id="t-color" aria-expanded="false" aria-controls="colors"><i></i>Color</button><button id="t-finish" aria-pressed="false" aria-label="Gloss finish"><i></i><b></b></button><button id="t-glow" aria-pressed="false" aria-label="Glow in the dark" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.600A8.500 8.500 0 0 1 9.400 4a8.500 8.500 0 1 0 10.600 10.600z"/><path d="M17.500 3l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></svg>Glow</button></div>
 </div>
 <nav aria-label="Toys"><i></i>
   <button data-t="pop"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="4.500"/><circle cx="17" cy="7" r="4.500"/><circle cx="7" cy="17" r="4.500"/><path fill-rule="evenodd" d="M17 12.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5a2.500 2.500 0 0 1 0-5z"/></svg>Pop</button>
@@ -329,7 +337,7 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,melts:0,booms:0,pokes:0,bars:0,notes:0,gyro:true,stay:false,rumble:true,mini:false,hand:'finger',floor:'',glit:'',finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,melts:0,booms:0,pokes:0,bars:0,notes:0,gyro:true,stay:false,rumble:true,mini:false,hand:'finger',floor:'',glit:'',glow:false,lit:false,pen:1,globeGlow:false,finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[]},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 if(st.mini)document.body.classList.add('mini');
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
@@ -1236,12 +1244,12 @@ const pin=(x,y,z)=>{const v=V(x,y,z).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*H
 const INKS=['#e8154f','#ff6a0a','#ffc60a','#12a94c','#12b8b0','#0a6fe6','#6a34d8','#ff5fa8','#8a5230','#f7f4ee','#26222e'],NAMED=['Red','Orange','Yellow','Green','Teal','Blue','Purple','Pink','Brown','White','Black'];
 const tapped=()=>{snap(1200,.3);buzz(8)};
 $('inks').innerHTML=INKS.map((c,i)=>`<button data-c="${c}" aria-label="${NAMED[i]}"><i style="background:${c}"></i></button>`).join('')+`<label id="mix"><i></i><input type="color" value="${st.mix||'#7de0ff'}" aria-label="Pick any color"></label><button id="rub" aria-label="Eraser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.500l7 7-9.500 9.500H7L3 16a1.500 1.500 0 0 1 0-2z"/><path d="M9 8.500l7 7M11.500 20H21"/></svg></button><button id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500L4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 0 1 0 11H9"/></svg></button>`;
-for(const id of['t-shape','t-color','t-finish','c-rain','c-one','c-draw','shapes','globes','sounds','pianos','inks'])$(id).onclick=e=>toy?.ui?.[id]?.(e);
+for(const id of['t-shape','t-color','t-finish','t-glow','c-rain','c-one','c-draw','shapes','globes','sounds','pianos','inks'])$(id).onclick=e=>toy?.ui?.[id]?.(e);
 {const i=$('mix').querySelector('input');i.oninput=e=>toy?.ui?.mix?.(e);i.onclick=e=>toy?.ui?.mixed?.(e)}
-function menuBar(open,{shape='',orig='Original',one='One color',paint=true,finish=true,flip=false},alone=false){
+function menuBar(open,{shape='',orig='Original',one='One color',paint=true,finish=true,flip=false,glow=null},alone=false){
   $('tray').hidden=!open;document.body.classList.toggle('tray',!!open);$('shapes').hidden=open!=='shape'||shape!=='Shape';$('globes').hidden=open!=='shape'||shape!=='Globe';$('sounds').hidden=open!=='shape'||shape!=='Sound';$('pianos').hidden=open!=='shape'||shape!=='Size';$('colors').hidden=open!=='color';
   $('t-shape').hidden=!shape;if(shape)$('t-shape').lastChild.data=shape;$('t-shape').removeAttribute('aria-label');$('t-shape').querySelector('span').removeAttribute('style');$('t-shape').setAttribute('aria-controls',shape==='Globe'?'globes':shape==='Sound'?'sounds':shape==='Size'?'pianos':'shapes');$('t-shape').setAttribute('aria-expanded',open==='shape');if(flip)for(const a of['aria-controls','aria-expanded'])$('t-shape').removeAttribute(a);$('t-color').setAttribute('aria-expanded',open==='color');
-  $('t-color').hidden=alone;$('t-finish').hidden=!finish||alone;$('tools').classList.toggle('one',alone);$('c-rain').textContent=orig;$('c-one').textContent=one;$('c-draw').hidden=$('rub').hidden=$('undo').hidden=!paint;$('tools').classList.toggle('two',!alone&&(!shape||!finish));$('colors').classList.toggle('plain',!paint)}
+  $('t-color').hidden=alone;$('t-finish').hidden=!finish||alone;$('t-glow').hidden=!glow||alone;if(glow)$('t-glow').setAttribute('aria-pressed',glow());$('tools').classList.toggle('one',alone);$('c-rain').textContent=orig;$('c-one').textContent=one;$('c-draw').hidden=$('rub').hidden=$('undo').hidden=!paint;$('tools').classList.toggle('two',!alone&&(!shape||!finish&&!glow));$('colors').classList.toggle('plain',!paint)}
 /* which colour is picked */
 function menuInks(mode,rub,now,tint,undo){let known=false;for(const b of $('inks').querySelectorAll('[data-c]')){const on=b.dataset.c===now;known=known||on;b.setAttribute('aria-pressed',on)}
   $('mix').classList.toggle('on',!!now&&!known);$('mix').querySelector('i').style.background=now&&!known?now:'';
@@ -1288,7 +1296,7 @@ function outfit(id,self,o){
     toolNow=drawing()?rub?'Rub the paint off':o.hint||'Draw on it with your finger':open==='shape'?o.title():'';stat()}
   self.menu=menu;self.shut=()=>{if(open){open='';menu();wake()}};
   const pick=(c,live)=>{if(mode==='paint'){st.brush=c;rub=false;save();menu()}else{st.solid=c;fill(c,live)}},go=t=>{open=open===t?'':t;if(open)o.opened?.();tapped();menu();wake()};
-  ui['t-shape']=()=>go('shape');ui['t-color']=()=>go('color');ui['t-finish']=()=>{st.sheen={...st.sheen,[id]:glossy()?'matte':'gloss'};save();tapped();menu();wake()};
+  ui['t-shape']=()=>go('shape');ui['t-color']=()=>go('color');ui['t-finish']=()=>{st.sheen={...st.sheen,[id]:glossy()?'matte':'gloss'};save();tapped();menu();wake()};ui['t-glow']=()=>{o.glowing(!o.glow());tapped();menu();wake(900)};
   ui['c-rain']=()=>{tapped();mode='fill';if(tint||painted)fill(null);else menu()};ui['c-one']=()=>{tapped();mode='fill';if(!tint)pick(st.solid||'#0a6fe6');else menu()};ui['c-draw']=()=>{tapped();mode='paint';menu()};
   ui.inks=e=>{const b=e.target.closest('button');if(!b)return;tapped();if(b.id==='undo'){if(acts.length){acts.pop();redo();keep();menu()}}else if(b.id==='rub'){mode='paint';rub=true;menu()}else pick(b.dataset.c)};
   ui.mix=e=>{st.mix=e.target.value;pick(e.target.value,true)};ui.mixed=e=>{if(mode==='paint'&&(brush()!==e.target.value||rub))pick(e.target.value)};if(o.globes)ui.globes=o.globes;if(o.sounds)ui.sounds=o.sounds;if(o.pianos)ui.pianos=o.pianos;
@@ -2754,7 +2762,7 @@ function Globe(){
   const R=1.45,HC=2.05,RI=R-.04;inn.position.z=HC;
 
   /* ---- a ball of water is a strong lens: everything inside is drawn where the bent light makes it appear ---- */
-  const lu={uBV:{value:V()},uBR:{value:R}};
+  const lu={uBV:{value:V()},uBR:{value:R},uNk:{value:0},uEm:{value:1},uCh:{value:0},uGc:{value:C('#6dff3c')}},NIGHT='\nuniform float uNk,uEm,uCh;uniform vec3 uGc;';
   const LENS=`uniform vec3 uBV;uniform float uBR;
   float bent(float b,float s){float si=b/uBR,st=si/1.33,ci=sqrt(max(1.-si*si,0.)),ct=sqrt(1.-st*st);return b-(si*ct-ci*st)/(ci*ct+si*st)*(ci*uBR-s);}
   vec2 seek(float r,float s){float a=0.,c=uBR,b=0.;for(int i=0;i<10;i++){b=(a+c)*.5;if(bent(b,s)<r)a=b;else c=b;}return vec2(b,r-bent(b,s));}
@@ -3084,16 +3092,18 @@ function Globe(){
         for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++){const x=(a+.5)*HS-1.4,y=(b+.5)*HS-1.4,u=((y1-y2)*(x-x2)+(x2-x1)*(y-y2))/d,v=((y2-y0)*(x-x2)+(x0-x2)*(y-y2))/d;if(u<-.001||v<-.001||u+v>1.001)continue;const z=u*z0+v*z1+(1-u-v)*z2+.004,k=b*hn+a;if(z>top[k])top[k]=z}}}
     const o=built[id]={geo:geom(cP,cN,cK),lamps:geom(gP,gN,gK),signs,top};cP=cN=cK=gP=gN=gK=signs=[];return o}
 
-  const lit=(k,e)=>s=>{s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance+='+e+';')},none=new T.BufferGeometry();
+  /* in the dark, whatever is white shines green, as glow-in-the-dark plastic does, and the other colours keep to themselves */
+  const PLASTIC='vec3 plastic(vec3 c){float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b));return mix(c*.9,(uGc*.8+vec3(.10,.20,.12))*m*1.5,smoothstep(.45,.85,n/max(m,.001))*smoothstep(.15,.6,m));}\n';
+  const lit=(k,e)=>s=>{s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>'+NIGHT+PLASTIC).replace('#include <emissivemap_fragment>','totalEmissiveRadiance+='+e+';')},none=new T.BufferGeometry();
   const inside=(g,m,shadow)=>{const o=part(g,m,inn);o.renderOrder=2;o.castShadow=shadow;o.frustumCulled=false;return o};
-  const toyland=inside(none,wet(new T.MeshStandardMaterial({vertexColors:true,roughness:.7}),'s',lit('s','vColor*.2')),true),lamps=inside(none,wet(new T.MeshStandardMaterial({color:'#000',vertexColors:true}),'w',lit('w','vColor*1.7')),false);let boards=[];
+  const toyland=inside(none,wet(new T.MeshStandardMaterial({vertexColors:true,roughness:.7}),'s',lit('s','vColor*.2+uNk*uEm*(.07+.25*max(normal.y*.75+normal.z*.65,0.))*(1.+.5*uCh)*plastic(vColor)')),true),lamps=inside(none,wet(new T.MeshStandardMaterial({color:'#000',vertexColors:true}),'w',lit('w','vColor*mix(1.7,1.15*uEm,uNk)')),false);let boards=[];
 
   /* ---- the water itself: what the table and the room look like through it ---- */
   const bu={uC:{value:V()},uR:lu.uBR,uTab:{value:tableM.color},uFoot:{value:new T.Vector3()}};
   const water=new T.Mesh(new T.SphereGeometry(R,64,48),new T.MeshStandardMaterial({color:'#000',side:T.BackSide,depthWrite:false}));water.renderOrder=1;inn.add(water);
-  water.material.onBeforeCompile=s=>{Object.assign(s.uniforms,bu);
+  water.material.onBeforeCompile=s=>{Object.assign(s.uniforms,bu,lu);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vW;uniform vec3 uC,uTab,uFoot;uniform float uR;')
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>'+NIGHT+'\nvarying vec3 vW;uniform vec3 uC,uTab,uFoot;uniform float uR;')
     .replace('#include <opaque_fragment>',`{vec3 d=normalize(vW-cameraPosition),q=cameraPosition-uC;float B=dot(q,d);vec3 p=cameraPosition+d*(-B-sqrt(max(B*B-dot(q,q)+uR*uR,0.))),n=(p-uC)/uR;float c=clamp(-dot(d,n),0.,1.);
       vec3 r=refract(d,n,1./1.33),p2=p-r*2.*dot(p-uC,r),e=refract(r,(uC-p2)/uR,1.33);if(dot(e,e)<.1)e=r;
       vec3 up=vec3(0.);
@@ -3104,17 +3114,19 @@ function Globe(){
       vec3 tab=uTab*mix(1.06,.74,smoothstep(1.,11.,l))*(1.-.5*uFoot.z*exp(-max(f-1.1,0.)*1.7));
       vec3 w=mix(tab*.98,up*.8+uTab*.25,smoothstep(-.06,.03,e.z));
       /* the water holds a little light of its own, and the glass is darker where it is seen edge on */
-      w=mix(w,uTab*.55+vec3(.03,.05,.06),.22);w*=mix(.5,1.,smoothstep(.0,.42,c));w+=(uTab*.5+.12)*.35*exp(-pow((c-.12)/.07,2.));outgoingLight=w;}
+      w=mix(w,uTab*.55+vec3(.03,.05,.06),.22);w*=mix(.5,1.,smoothstep(.0,.42,c));w+=(uTab*.5+.12)*.35*exp(-pow((c-.12)/.07,2.));
+      /* in the dark the water shines a little with the glitter in it */
+      w+=uGc*uNk*uEm*(1.+2.4*uCh)*(.011*c+.016*exp(-pow((c-.12)/.09,2.)));outgoingLight=w;}
       #include <opaque_fragment>`)};
   water.material.customProgramCacheKey=()=>'globewater';
   const glass=new T.Mesh(new T.SphereGeometry(R,96,72),mat({color:'#000',roughness:.02,ior:1.5,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));glass.renderOrder=5;inn.add(glass);
   /* coloured glass: it takes some of the other colours out of whatever is behind it, most where it is seen edge on */
-  const stain=new T.Mesh(glass.geometry,new T.ShaderMaterial({uniforms:{uC:{value:C()}},transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.DstColorFactor,blendDst:T.ZeroFactor,
+  const stain=new T.Mesh(glass.geometry,new T.ShaderMaterial({uniforms:{uC:{value:C()},uNk:lu.uNk},transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.DstColorFactor,blendDst:T.ZeroFactor,
     vertexShader:'varying vec3 vN,vE;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vN=normalMatrix*normal;vE=-p.xyz;gl_Position=projectionMatrix*p;}',
     fragmentShader:'uniform vec3 uC;varying vec3 vN,vE;void main(){float c=max(dot(normalize(vN),normalize(vE)),0.);gl_FragColor=vec4(mix(vec3(1.),uC,mix(.85,.3,pow(c,.7))),1.);}'}));stain.renderOrder=4;stain.visible=false;inn.add(stain);
   /* and it has a little of its own colour as well, so yellow stays yellow over a green table */
   const veil=new T.Mesh(glass.geometry,new T.ShaderMaterial({uniforms:stain.material.uniforms,transparent:true,depthWrite:false,vertexShader:stain.material.vertexShader,
-    fragmentShader:'uniform vec3 uC;varying vec3 vN,vE;void main(){float c=max(dot(normalize(vN),normalize(vE)),0.);gl_FragColor=vec4(uC,mix(.62,.2,pow(c,.6)));}'}));veil.renderOrder=4.5;stain.add(veil);
+    fragmentShader:'uniform vec3 uC;uniform float uNk;varying vec3 vN,vE;void main(){float c=max(dot(normalize(vN),normalize(vE)),0.);gl_FragColor=vec4(uC*(1.-.8*uNk),mix(.62,.2,pow(c,.6))*(1.-.45*uNk));}'}));veil.renderOrder=4.5;stain.add(veil);
 
   /* ---- glitter: thousands of tiny foil hexagons that tumble as they fall ---- */
   const N=7200,pos=new Float32Array(N*4),axis=new Float32Array(N*4),kind=new Float32Array(N*3),tint=new Float32Array(N*3),lie=new Float32Array(N),fall=new Float32Array(N),spin=new Float32Array(N),seed=new Float32Array(N),on=new Uint8Array(N);
@@ -3130,22 +3142,24 @@ function Globe(){
   const dots=new T.BufferGeometry(),live=[];
   for(const[n,a,k,dyn]of[['aP',pos,4,1],['aA',axis,4],['aB',kind,3],['aT',tint,3],['aL',lie,1,1]])for(const[o,A]of[[hex,T.InstancedBufferAttribute],[dots,T.BufferAttribute]]){const b=new A(a,k);if(dyn){b.setUsage(T.DynamicDrawUsage);live.push(b)}if(n==='aT')tinted.push(b);o.setAttribute(n,b)}
   dots.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));
+  const SHINE='\nvec3 shine(vec3 t){float m=max(t.r,max(t.g,t.b)),n=min(t.r,min(t.g,t.b));return mix(uGc,pow(t/m,vec3(1.7)),smoothstep(.3,.75,(m-n)/m));}\n';
   const foil=wet(new T.MeshStandardMaterial({metalness:1,roughness:.24,side:T.DoubleSide}),'f',s=>{
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vT,vB;\n'+FLAKE).replace('#include <beginnormal_vertex>','vec3 objectNormal=facing();')
-    .replace('#include <begin_vertex>','vT=aT;vB=aB;vec3 t1=normalize(cross(objectNormal,aA.yzx+vec3(.1,.23,.05))),t2=cross(objectNormal,t1);vec3 transformed=aP.xyz+(t1*position.x+t2*position.y)*aA.w*seen((modelViewMatrix*vec4(aP.xyz,1.)).xyz);');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vT,vB;')
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vT,vB;varying float vL;\n'+FLAKE).replace('#include <beginnormal_vertex>','vec3 objectNormal=facing();')
+    .replace('#include <begin_vertex>','vT=aT;vB=aB;vL=aL;vec3 t1=normalize(cross(objectNormal,aA.yzx+vec3(.1,.23,.05))),t2=cross(objectNormal,t1);vec3 transformed=aP.xyz+(t1*position.x+t2*position.y)*aA.w*seen((modelViewMatrix*vec4(aP.xyz,1.)).xyz);');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>'+NIGHT+SHINE+'varying vec3 vT,vB;varying float vL;')
     /* holographic foil: the colour slides along the rainbow as a flake turns */
     .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-      float qv=abs(dot(normal,normalize(vViewPosition)));vec3 holo=.62+.38*cos(6.2832*(qv*1.7+vB.x+vec3(0.,.33,.67)));diffuseColor.rgb=mix(vT,vT*holo*1.45,vB.y);totalEmissiveRadiance+=diffuseColor.rgb*(.05+.1*qv);`)});
+      float qv=abs(dot(normal,normalize(vViewPosition)));vec3 holo=.62+.38*cos(6.2832*(qv*1.7+vB.x+vec3(0.,.33,.67)));diffuseColor.rgb=mix(vT,vT*holo*1.45,vB.y);totalEmissiveRadiance+=diffuseColor.rgb*(.05+.1*qv)+shine(vT)*uNk*uEm*(.55+.6*qv)*(.20+.55*vB.x*vB.x+(.25+.8*vB.x)*uCh)*(1.-.15*vL);`)});
   const flakes=new T.Mesh(hex,foil);flakes.renderOrder=3;flakes.frustumCulled=false;flakes.receiveShadow=false;inn.add(flakes);
-  /* a flake that catches a lamp flashes */
+  /* a flake that catches a lamp flashes. In the dark, some of them have a soft shine around them instead */
   const gu={uL:{value:[[-3.6,5,8.4],[-2,8.5,8],[-11,0,6],[10,-2,7],[2,-11,5]].map(a=>V(...a).normalize())},uPx:{value:1},...lu};
   const glint=new T.Points(dots,new T.ShaderMaterial({uniforms:gu,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-    vertexShader:LENS+FLAKE+`uniform vec3 uL[5];uniform float uPx;varying vec4 vC;
+    vertexShader:LENS+FLAKE+NIGHT+SHINE+`uniform vec3 uL[5];uniform float uPx;varying vec4 vC;varying float vG;
     void main(){vec3 c=(modelViewMatrix*vec4(aP.xyz,1.)).xyz,v=normalize(-c),n=normalize(mat3(modelViewMatrix)*facing());n*=dot(n,v)<0.?-1.:1.;vec3 r=reflect(-v,n);float f=0.;
-      for(int i=0;i<5;i++)f+=pow(max(dot(r,mat3(viewMatrix)*uL[i]),0.),230.);f=min(f*1.2,1.)*seen(c);vC=vec4(mix(vec3(1.),aT,.35),f);
+      for(int i=0;i<5;i++)f+=pow(max(dot(r,mat3(viewMatrix)*uL[i]),0.),230.);f=min(f*1.2,1.)*seen(c)*(1.-.9*uNk);vC=vec4(mix(vec3(1.),aT,.35),f);vG=0.;
+      float g=uNk*step(aB.x,.24)*(.14+.5*uCh)*(1.-.3*aL)*seen(c);if(g>.03){vec3 ax=normalize(-uBV),q=c-uBV;float s=dot(q,ax);g*=1.-.85*smoothstep(.72,.97,seek(length(q-ax*s),s).x/uBR);vG=1.;vC=vec4(sqrt(shine(aT)),g*.42);gl_Position=thru(c);gl_PointSize=uPx*(.12+6.*aA.w)*uBR/1.45/gl_Position.w;return;}
       if(f<.06){gl_Position=vec4(9.,9.,9.,1.);gl_PointSize=0.;}else{gl_Position=thru(c);gl_PointSize=uPx*(.13+9.*aA.w)*(.3+.7*f)*uBR/1.45/gl_Position.w;}}`,
-    fragmentShader:`varying vec4 vC;void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(p),a=exp(-r*r*26.)*1.3+exp(-r*r*5.)*.22,s=exp(-abs(p.x)*26.)*exp(-abs(p.y)*3.2)+exp(-abs(p.y)*26.)*exp(-abs(p.x)*3.2);
+    fragmentShader:`varying vec4 vC;varying float vG;void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(p);if(vG>.5){gl_FragColor=vec4(vC.rgb*vC.a*(exp(-r*r*4.5)*.5+exp(-r*r*50.)*.8)*(1.-smoothstep(.7,1.,r)),1.);return;}float a=exp(-r*r*26.)*1.3+exp(-r*r*5.)*.22,s=exp(-abs(p.x)*26.)*exp(-abs(p.y)*3.2)+exp(-abs(p.y)*26.)*exp(-abs(p.x)*3.2);
       gl_FragColor=vec4(vC.rgb*(a+s*.75)*vC.a*smoothstep(1.,.6,r),1.);}`}));glint.renderOrder=6;glint.frustumCulled=false;inn.add(glint);
 
   /* ---- what the glitter can land on: the height of the scene at every spot ---- */
@@ -3158,7 +3172,7 @@ function Globe(){
   let cell,CN,U0=0,U1=0,U2=0;
   /* put a scene in the ball. Later changes happen in a swirl of glitter */
   let scene3='';function fillBall(id,swirl){const s=SCENES[id],b=build(id);if(scene3)for(const g of[toyland.geometry,lamps.geometry])g.dispose();for(const o of boards){inn.remove(o);o.geometry.dispose();o.material.map.dispose();o.material.dispose()}
-    scene3=id;toyland.geometry=b.geo;lamps.geometry=b.lamps;top=b.top;boards=b.signs.map(([g,t])=>inside(g,wet(new T.MeshStandardMaterial({map:t,roughness:.6}),'b',lit('b','diffuseColor.rgb*.3')),false));lacquer.color.set(s.base);plaque(s.on);
+    scene3=id;toyland.geometry=b.geo;lamps.geometry=b.lamps;top=b.top;boards=b.signs.map(([g,t])=>inside(g,wet(new T.MeshStandardMaterial({map:t,roughness:.6}),'b',lit('b','diffuseColor.rgb*mix(.3,.2*uEm,uNk)')),false));lacquer.color.set(s.base);plaque(s.on);
     const f=s.foil.map(c=>C(c));for(let i=0;i<N;i++){const c=f[hue[i]];tint[i*3]=c.r;tint[i*3+1]=c.g;tint[i*3+2]=c.b}for(const a of tinted)a.needsUpdate=true;
     wetc.fill(0);const w=ball3.filter(c=>Zc[c]>over(X[c],Y[c])+CS*.1);for(const c of w)wetc[c]=1;cell=new Uint16Array(w);CN=cell.length;
     for(const a of[ux,uy,uz,vx,vy,vz,pr])a.fill(0);if(!swirl)return;
@@ -3229,7 +3243,7 @@ function Globe(){
 
   const count=()=>{st.shakes++;globeNow='';stat();save();played()};
   const q0=new T.Quaternion(),q1=new T.Quaternion(),qd=new T.Quaternion(),eu=new T.Euler(0,0,0,'YXZ'),W0=V(),W1=V(),dW=V(),E=V(0,0,-1),c0=[0,HC],v0=[0,0],av=[0,0];let fresh=true,quiet=0;
-  const self={group,fit:[3.5,4.25],z:1.72,pitch:1.16,bg:['#1c9a92','#06302f'],bounce:'#b9c4b4',ao:[1.16,1.16,1.16,.55],at:[0,0],span:4.5,mid:[.6,-.9],
+  const self={group,fit:[3.5,4.25],z:1.72,pitch:1.16,bg:['#1c9a92','#06302f'],bounce:'#b9c4b4',ao:[1.16,1.16,1.16,.55],at:[0,0],span:4.5,mid:[.6,-.9],dim:!!st.globeGlow,glow:[0,0,2.6,0],glowC:'#3dff5a',
     tilt,asked(ok){globeNow=ok?'Now shake your phone':'No motion access here, so drag the globe'},
     down(p){if(hold||script)return;phone.again();const[x,z]=wall(p.x,p.y),dx=x-S.x,dz=z-S.z,c=cos(S.th),s=sin(S.th),lx=dx*c-dz*s,lz=dx*s+dz*c,ball=hypot(lx,lz-HC);
       if(ball>R+.22&&!(abs(lx)<1.5&&lz>-.3&&lz<1))return;const base=lz<.86&&ball>R-.12;
@@ -3258,8 +3272,11 @@ function Globe(){
       /* little plips of water against the glass, as often as it is thrown about, over a soft wash */
       const el=clamp((now-heard)/1e3,.004,.4);heard=now;plip+=jerk*.9+jl*5;if(plip>9&&now-plipAt>55&&toy===self){const v=clamp(plip/34,.12,.85);plipAt=now+random()*60;plip=0;play('plip',{vol:v,rate:.9+random()*.22,pan:S.x*.25,wet:.12});if(v>.5)buzz(6)}plip*=exp(-dt*5);
       const loud=min(1,rough*.55+W1.length()*.03);slosh+=(loud-slosh)*(1-exp(-el/(loud>slosh?.05:.25)));if(slosh<.02&&loud<.02)slosh=0;if(toy===self)hum('slosh',slosh&&slosh**.8*.34,.92+slosh*.2);
+      /* the lights go down or come back, and glitter that is thrown about shines brighter */
+      const nk=lu.uNk.value,to=this.dim?1:0,nk1=abs(to-nk)<.006?to:nk+(to-nk)*(calm.matches?1:1-exp(-dt*6));lu.uNk.value=nk1;const ch=this.dim?min(1,churn*.95):0,c1=lu.uCh.value;lu.uCh.value=c1+(ch-c1)*(1-exp(-dt*(ch>c1?9:1.6)));self.ev=lerp(1,.48,nk1);lu.uEm.value=1/max(.03,expo.v*self.ev);
+      this.glow[0]=S.x;this.glow[3]=nk1*(.05+.13*lu.uCh.value)*lu.uEm.value*(bgT.r>.5?1:1/.35);
       const up=min(1,off*.8);this.ao[3]=.55*(1-up);this.at[0]=S.x;bu.uFoot.value.set(S.x,0,1-up);
-      return!!hold||quiet<.3||slosh>0||abs(S.x)+abs(S.vx)+abs(S.w)+abs(wrap(S.th))+abs(S.vp)+abs(S.vn)>.012||off>.004;
+      return!!hold||quiet<.3||slosh>0||nk1!==to||this.dim&&lu.uCh.value>.012||abs(S.x)+abs(S.vx)+abs(S.w)+abs(wrap(S.th))+abs(S.vp)+abs(S.vn)>.012||off>.004;
     },
     render(){group.updateMatrixWorld(true);cam.updateMatrixWorld();const k=group.scale.x;bu.uC.value.setFromMatrixPosition(inn.matrixWorld);lu.uBR.value=R*k;lu.uBV.value.copy(bu.uC.value).applyMatrix4(cam.matrixWorldInverse);
       gu.uPx.value=gl.getDrawingBufferSize(ndc).y*cam.projectionMatrix.elements[5]*.5;const c=bu.uC.value;wu.uBall.value.set(c.x,c.y,c.z,R*k);gl.render(scene,cam)}};
@@ -3267,9 +3284,9 @@ function Globe(){
   function knockOn(p,f){const r=aimRay(p.x,p.y),lx=f.lx,lz=f.lz-HC;play(f.base?'tock':'tink',{vol:f.base?.35:.62,rate:.97+random()*.06,pan:S.x*.2,wet:.2});buzz(8);S.vp+=lx*1.1;S.w-=lx*.55;S.vn-=.5;
     const d=r.direction.clone().applyQuaternion(qd.copy(g.quaternion).invert()),o=[lx*.8,-.55,clamp(lz,-.6,1.1)*.8];for(let s=0;s<CN;s++){const c=cell[s],w=2.1*exp(-((X[c]-o[0])**2+(Y[c]-o[1])**2+(Zc[c]-o[2])**2)/.16);ux[c]+=d.x*w;uy[c]+=d.y*w;uz[c]+=(d.z+.5)*w}quiet=0;speed=1;wake()}
   fillBall(SCENES[st.globe]?st.globe:'cottage');
-  const pic=k=>`<img src="data:image/webp;base64,${SNAPS[k]||''}" alt="" draggable="false">`,list=$('globes');
+  let noteG=0;const pic=k=>`<img src="data:image/webp;base64,${SNAPS[k]||''}" alt="" draggable="false">`,list=$('globes');
   function marks(){for(const b of list.children)b.setAttribute('aria-pressed',b.dataset.g===scene3)}
-  return outfit('globe',self,{shape:'Globe',orig:'Clear',one:'Colored',paint:false,finish:false,show:'#e3f7f4',title:()=>SCENES[scene3].n,extra:()=>document.body.classList.contains('ask')&&$('tray').hidden?58:0,
+  return outfit('globe',self,{shape:'Globe',orig:'Clear',one:'Colored',paint:false,finish:false,glow:()=>!!st.globeGlow,glowing(v){st.globeGlow=self.dim=v;save();theme();globeNow=v?'Lights out! Shake it up':'';clearTimeout(noteG);noteG=setTimeout(()=>{globeNow='';if(toy===self)stat()},3800)},show:'#e3f7f4',title:()=>SCENES[scene3].n,extra:()=>document.body.classList.contains('ask')&&$('tray').hidden?58:0,
     opened(){if(!list.children.length)list.innerHTML=Object.keys(SCENES).map(k=>`<button data-g="${k}">${pic(k)}${SCENES[k].s||SCENES[k].n}</button>`).join('');marks()},
     picture(){const t=$('t-shape');if(t.dataset.s!=='globe-'+scene3){t.dataset.s='globe-'+scene3;t.querySelector('span').innerHTML=pic(scene3)}},
     globes(e){const b=e.target.closest('button');if(!b||b.dataset.g===scene3)return;fillBall(b.dataset.g,true);st.globe=scene3;save();tapped();play('plip',{vol:.5,wet:.15});marks();self.menu();wake(600)},
@@ -3282,7 +3299,7 @@ function Globe(){
 function Glitter(){
   const group=new T.Group(),N=30000,HZ=10,M=12,RF=32,CELL=5,GAP=2,FAR=900,U=40,CAP=1500;
   const P=new Float32Array(N*4),VX=new Float32Array(N),VY=new Float32Array(N),VZ=new Float32Array(N),Q=new Float32Array(N),SD=new Float32Array(N),RO=new Float32Array(N),air=new Uint8Array(N),mv=new Uint8Array(N);
-  const aS=new Float32Array(N*4),aK=new Uint8Array(N*4),aB=new Float32Array(N),LX=new Float32Array(N),LY=new Float32Array(N),FK=new Float32Array(N),FA=new Float32Array(N);
+  const aS=new Float32Array(N*4),aK=new Uint8Array(N*4),aB=new Float32Array(N),LX=new Float32Array(N),LY=new Float32Array(N),FK=new Float32Array(N),FA=new Float32Array(N),GW=new Float32Array(N);
   let S=1,VW=390,VH=844,DW=0,DH=0,GX=0,GY=0,H0,H1,SX,SY,SL,RG,bytes,many=N;
 
   /* soft bands of colour across the screen, with a few stray flakes of silver and gold everywhere */
@@ -3291,9 +3308,9 @@ function Glitter(){
   const ramp=f=>{f=clamp(f,0,1)*6;const i=min(5,f|0);return tc.copy(RAMP[i]).lerp(RAMP[i+1],f-i)};
 
   /* ---- drawing ---- */
-  const un={uD:{value:new T.Vector2()},uV:{value:new T.Vector2()},uT:{value:new T.Vector2()},uH:{value:null},uE:{value:1},uPx:{value:1},uB:{value:null},uR:{value:RAMP},uBg:{value:C()},uBk:{value:0},uSm:{value:null},uSM:{value:new T.Matrix4()},uSk:{value:0}};
-  const LIT=`precision highp float;\n#include <packing>\nuniform vec2 uD,uV,uT;uniform highp sampler2D uH;uniform float uE,uSk;uniform sampler2D uSm;uniform mat4 uSM;const float M=${M.toFixed(1)};
-  float hgt(vec2 p){return texture2D(uH,p/uD).r*${HZ.toFixed(1)};}
+  const un={uD:{value:new T.Vector2()},uV:{value:new T.Vector2()},uT:{value:new T.Vector2()},uH:{value:null},uE:{value:1},uPx:{value:1},uB:{value:null},uR:{value:RAMP},uBg:{value:C()},uBk:{value:0},uSm:{value:null},uSM:{value:new T.Matrix4()},uSk:{value:0},uDk:{value:0},uGo:{value:0},uSo:{value:0},uSh:{value:1},uPt:{value:noInk},uPk:{value:0}};
+  const LIT=`precision highp float;\n#include <packing>\nuniform vec2 uD,uV,uT;uniform highp sampler2D uH;uniform float uE,uSk,uDk,uGo,uSo,uSh;uniform sampler2D uSm;uniform mat4 uSM;const float M=${M.toFixed(1)};
+  float hgt(vec2 p){return texture2D(uH,p/uD).r*uSh*${HZ.toFixed(1)};}
   /* the shadow of the tool in use */
   float under(vec3 p){if(uSk<=0.)return 1.;vec3 s=(uSM*vec4(p,1.)).xyz;if(s.x<0.||s.y<0.||s.x>1.||s.y>1.||s.z>1.)return 1.;float a=0.;for(int i=0;i<8;i++){float t=float(i)*2.4,r=sqrt((float(i)+.5)/8.)*.015;a+=step(unpackRGBAToDepth(texture2D(uSm,s.xy+vec2(cos(t),sin(t))*r)),s.z-.005);}return 1.-uSk*a/8.;}
   vec2 slope(vec2 p){return vec2(hgt(p+vec2(5.,0.))-hgt(p-vec2(5.,0.)),hgt(p+vec2(0.,5.))-hgt(p-vec2(0.,5.)))*.1;}
@@ -3305,10 +3322,11 @@ function Glitter(){
   /* light on the heaps: the side facing the window is brighter, and heaps throw a soft shadow */
   float relief(vec2 p,float z,vec2 g){vec3 n=normalize(vec3(-g*1.7,1.));float l=.40+.955*max(dot(n,vec3(-.40,.52,.755)),0.),s=0.;vec2 d=vec2(-.61,.79)*6.;
     for(int i=1;i<4;i++){float k=float(i);s=max(s,(hgt(p+d*k)-z-k*3.6)/(2.+k*1.6));}return l*(1.-.58*clamp(s,0.,1.));}
-  vec3 film(vec3 c){c*=uE;c=c/(1.+max(max(c.r,c.g),c.b)*.30);float m=max(c.r,max(c.g,c.b));c=mix(c,vec3(m),smoothstep(1.1,3.6,m)*.7);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+  /* c is lit by the room, and next to nothing is left of that with the lights out; e is its own light */
+  vec3 film(vec3 c,vec3 e){c=c*uE*mix(vec3(1.),vec3(.006,.008,.016),uDk)+e;c=c/(1.+max(max(c.r,c.g),c.b)*.30);float m=max(c.r,max(c.g,c.b));c=mix(c,vec3(m),smoothstep(1.1,3.6,m)*.7);return pow(clamp(c,0.,1.),vec3(1./2.2));}
   vec3 eye(vec2 p){return normalize(vec3((uV*.5+M-p)/620.,1.));}\n`;
   /* one flake: lying at its own angle, tumbling about its own axis, leaning with the heap it is on */
-  const FLAKE=`attribute vec4 aP,aS;attribute vec4 aK;attribute float aB;varying vec4 vC;
+  const FLAKE=`attribute vec4 aP,aS;attribute vec4 aK;attribute float aB,aG;varying vec4 vC;
   vec3 n0,t1,t2;vec2 gr;float hh;
   vec3 spun(vec3 v,vec3 k,float s,float c){return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c);}
   void lay(){hh=hgt(aP.xy);gr=slope(aP.xy);float st=sin(aS.y),lo=1.-smoothstep(2.,14.,aP.z-hh);n0=vec3(st*cos(aS.x),st*sin(aS.x),cos(aS.y));t1=vec3(cos(aS.z),sin(aS.z),0.);t1=normalize(t1-n0*dot(n0,t1));t2=cross(n0,t1);
@@ -3317,19 +3335,23 @@ function Glitter(){
   vec4 onto(vec3 w){float d=${FAR}.-min(w.z,400.);return vec4((w.xy-M-uV*.5)*(${FAR}./d)/(uV*.5),3.133333-1984./d,1.);}\n`;
   const inst=new T.InstancedBufferGeometry();inst.setAttribute('position',new T.Float32BufferAttribute([0,1,2,3,4,5].flatMap(i=>[cos(i*PI/3),sin(i*PI/3),0]),3));inst.setIndex([0,1,2,0,2,3,0,3,4,0,4,5]);inst.instanceCount=N;
   const dots=new T.BufferGeometry(),live=[];
-  for(const[n,a,k,dyn]of[['aP',P,4,1],['aS',aS,4],['aK',aK,4,0,1],['aB',aB,1]])for(const[o,A]of[[inst,T.InstancedBufferAttribute],[dots,T.BufferAttribute]]){const b=new A(a,k,k===4&&a===aK);if(dyn){b.setUsage(T.DynamicDrawUsage);live.push(b)}o.setAttribute(n,b)}
+  const warm=[];for(const[n,a,k,dyn]of[['aP',P,4,live],['aS',aS,4],['aK',aK,4],['aB',aB,1],['aG',GW,1,warm]])for(const[o,A]of[[inst,T.InstancedBufferAttribute],[dots,T.BufferAttribute]]){const b=new A(a,k,a===aK);if(dyn){b.setUsage(T.DynamicDrawUsage);dyn.push(b)}o.setAttribute(n,b)}
   dots.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));
   const flakes=new T.Mesh(inst,new T.ShaderMaterial({uniforms:un,side:T.DoubleSide,toneMapped:false,
-    vertexShader:LIT+FLAKE+`void main(){lay();vec3 w=vec3(aP.xyz)+(t1*position.x+t2*position.y)*aS.w;gl_Position=onto(w);gl_Position.z=onto(vec3(w.xy,mix(aP.z,w.z,.18))).z;
+    vertexShader:LIT+FLAKE+`void main(){lay();vec3 w=vec3(aP.xyz)+(t1*position.x+t2*position.y)*aS.w*uSh;gl_Position=onto(w);gl_Position.z=onto(vec3(w.xy,mix(aP.z,w.z,.18))).z;
       vec3 v=eye(w.xy),r=turned(reflect(-v,n0));float up=dot(n0,v),deep=max(hh-aP.z,0.),ao=mix(.34,1.,exp(-deep*.17)),l=relief(aP.xy,max(aP.z,0.),gr)*ao*under(vec3(aP.xy,aP.z))*(1.+.24*smoothstep(14.,34.,hh));
-      vec3 c=aK.rgb*aK.rgb;c*=mix(vec3(1.),.62+.66*cos(6.2832*(up*2.1+aB*.16+vec3(0.,.33,.67))),aK.a);
-      float f=lamps(r);c=c*room(r)*l*1.32+mix(c,vec3(1.),.6)*f*6.*ao;vC=vec4(film(c),1.);}`,
+      /* flakes that glow are pale by day. In the dark each has its own strength, heaps are brighter than a thin layer, and what is stirred lights up (aG) */
+      vec3 k2=aK.rgb*aK.rgb,c=mix(k2,mix(k2,vec3(.70,.78,.62),.72),uGo*(1.-.92*uDk));c*=mix(vec3(1.),.62+.66*cos(6.2832*(up*2.1+aB*.16+vec3(0.,.33,.67))),aK.a);
+      float f=lamps(r),q=fract(aB*3.7);c=c*room(r)*l*1.32+mix(c,vec3(1.),.6)*f*6.*ao;vec3 e=vec3(0.);
+      if(uGo*uDk>0.)e=mix(k2,vec3(dot(k2,vec3(.4,.5,.1))),.02+.20*aG*q)*uGo*uDk*(.5+.5*up)*mix(.3,1.,exp(-deep*.12))*((.045+.36*q*q*q*q)*(1.+.9*uSo)*(.45+.55*smoothstep(1.,14.,hh))+aG*(.62+2.4*q*q));
+      vC=vec4(film(c,e),1.);}`,
     fragmentShader:'varying vec4 vC;void main(){gl_FragColor=vC;}'}));
-  /* the flakes that catch a lamp flash like tiny stars */
+  /* the flakes that catch a lamp flash like tiny stars. In the dark, some of those that glow have a soft shine around them */
   const stars=new T.Points(dots,new T.ShaderMaterial({uniforms:un,transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false,
-    vertexShader:LIT+FLAKE+`uniform float uPx;void main(){lay();vec3 v=eye(aP.xy),r=turned(reflect(-v,n0));float f=min(lamps(r),1.)*(1.-smoothstep(1.,7.,hh-aP.z))*smoothstep(1.6,3.,aS.w);
+    vertexShader:LIT+FLAKE+`uniform float uPx;varying float vG;void main(){lay();vec3 v=eye(aP.xy),r=turned(reflect(-v,n0));float top=(1.-smoothstep(1.,7.,hh-aP.z))*uSh,f=min(lamps(r),1.)*top*smoothstep(1.6,3.,aS.w)*(1.-.97*uDk),g=uGo*uDk>0.?uGo*uDk*top*step(fract(aB*5.3),.2)*step(2.4,aS.w)*(.16+.84*aG):0.;vG=0.;
+      if(g>.05){vG=1.;gl_Position=onto(aP.xyz);gl_PointSize=uPx*(22.+aS.w*3.);vC=vec4(aK.rgb,g*.85);return;}
       if(f<.12){gl_Position=vec4(9.,9.,9.,1.);gl_PointSize=0.;}else{gl_Position=onto(aP.xyz);gl_PointSize=uPx*(10.+aS.w*7.5)*(.30+.70*f);}vC=vec4(mix(vec3(1.),aK.rgb,.4),f*uE);}`,
-    fragmentShader:`varying vec4 vC;void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(p),a=exp(-r*r*34.)*1.2+exp(-r*r*6.)*.24,s=exp(-abs(p.x)*34.)*exp(-abs(p.y)*2.8)+exp(-abs(p.y)*34.)*exp(-abs(p.x)*2.8);gl_FragColor=vec4(vC.rgb*(a+s*.8)*vC.a*(1.-smoothstep(.6,1.,r)),1.);}`}));
+    fragmentShader:`varying vec4 vC;varying float vG;void main(){vec2 p=gl_PointCoord*2.-1.;float r=length(p);if(vG>.5){gl_FragColor=vec4(vC.rgb*vC.a*(exp(-r*r*4.5)*.55+exp(-r*r*60.)*.9)*(1.-smoothstep(.7,1.,r)),1.);return;}float a=exp(-r*r*34.)*1.2+exp(-r*r*6.)*.24,s=exp(-abs(p.x)*34.)*exp(-abs(p.y)*2.8)+exp(-abs(p.y)*34.)*exp(-abs(p.x)*2.8);gl_FragColor=vec4(vC.rgb*(a+s*.8)*vC.a*(1.-smoothstep(.6,1.,r)),1.);}`}));
   /* the deep layer underneath: a tile of packed flakes, drawn once as directions and depths, and lit again every frame */
   const TILE=320,bake=new T.WebGLRenderTarget(1024,1024,{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping,generateMipmaps:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter});un.uB.value=bake.texture;
   function pack(){const n=21000,a=new Float32Array(n*4),b=new Float32Array(n*4),g=new T.InstancedBufferGeometry();g.setAttribute('position',inst.attributes.position);g.setIndex(inst.index);g.instanceCount=n;
@@ -3340,27 +3362,32 @@ function Glitter(){
     const o=new T.Mesh(g,m),old=gl.getRenderTarget(),auto=gl.autoClear;o.frustumCulled=false;gl.setRenderTarget(bake);gl.autoClear=false;gl.clear();for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){m.uniforms.uO.value.set(i*TILE,j*TILE);gl.render(o,ocam)}gl.autoClear=auto;gl.setRenderTarget(old);g.dispose();m.dispose()}
   const ocam=new T.OrthographicCamera(-1,1,1,-1,0,1),bed=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:un,depthWrite:false,depthTest:false,toneMapped:false,
     vertexShader:'uniform vec2 uV;varying vec2 vP;void main(){vP=(position.xy*.5+.5)*uV+'+M.toFixed(1)+';gl_Position=vec4(position.xy,.999,1.);}',
-    fragmentShader:LIT+`uniform sampler2D uB;uniform vec3 uR[7],uBg;uniform float uBk;varying vec2 vP;
+    fragmentShader:LIT+`uniform sampler2D uB,uPt;uniform vec3 uR[7],uBg;uniform float uBk,uPk;varying vec2 vP;
       vec3 band(float f){f=clamp(f,0.,1.)*6.;vec3 c=uR[0];for(int i=1;i<7;i++)c=mix(c,uR[i],clamp(f-float(i-1),0.,1.));return c;}
+      float spot(vec2 q){vec2 a=q/uD*6.28318;return .5+.5*(.62*sin(a.y+.9*sin(a.x+.6)+2.5)+.3*sin(a.x+1.2*sin(a.y)+.4)+.16*sin(2.*a.y-a.x+1.))/.92;}
+      /* the light that glowing heaps throw on the tray next to them */
+      vec3 shed(){if(uGo*uDk<=0.)return vec3(0.);float s=0.;for(int i=0;i<6;i++){float a=float(i)*1.0472;s+=hgt(vP+vec2(cos(a),sin(a))*(i>2?22.:11.));}return sqrt(band(spot(vP)))*uGo*uDk*.20*smoothstep(1.,60.,s);}
       /* a plain coloured tray: exactly the chosen colour where it is bare, shaded by the heaps around it and dark under the glitter */
-      vec3 plain(float h){float s=0.;vec2 d=vec2(-.61,.79)*5.;for(int i=1;i<5;i++){float k=float(i);s=max(s,(hgt(vP+d*k)-k*2.6)/(2.5+k*2.));}
+      vec3 plain(float h,vec3 col){float s=0.;vec2 d=vec2(-.61,.79)*5.;for(int i=1;i<5;i++){float k=float(i);s=max(s,(hgt(vP+d*k)-k*2.6)/(2.5+k*2.));}
         vec3 r=turned(reflect(-eye(vP),vec3(0.,0.,1.)));float sheen=smoothstep(.80,1.,dot(r,vec3(-.36,.52,.775)))*.05,gr=fract(sin(dot(floor(vP*1.5),vec2(12.9898,78.233)))*43758.5453)-.5;
-        return clamp(uBg*(1.+gr*.03)+sheen,0.,1.)*(1.-.36*clamp(s,0.,1.))*mix(1.,.3,smoothstep(5.,10.5,h))*mix(1.,.2,smoothstep(8.,17.,h));}
-      void main(){float h0=hgt(vP),sh=under(vec3(vP,0.));if(uBk>=1.){gl_FragColor=vec4(plain(h0)*mix(.45,1.,sh),1.);return;}
-        vec2 q=vP;vec4 t=texture2D(uB,q/${TILE}.);vec2 xy=t.xy*2.-1.,g=slope(vP)*smoothstep(1.,6.,h0);vec3 n=normalize(vec3(xy-g,sqrt(max(1.-dot(xy,xy),.05))));vec2 a=q/uD*6.28318;
-        float f=.5+.5*(.62*sin(a.y+.9*sin(a.x+.6)+2.5)+.3*sin(a.x+1.2*sin(a.y)+.4)+.16*sin(2.*a.y-a.x+1.))/.92;vec3 c=band(f+(t.z-.5)*.2);float ba=1.-smoothstep(.5,4.,h0);c=mix(c,vec3(.8,.82,.9),step(.93,t.z)*(1.-ba));c=pow(c,vec3(2.3))*mix(.75+.5*fract(t.z*7.),1.,ba*.6);
-        vec3 r=turned(reflect(-eye(vP),n));float h=hgt(vP),l=relief(vP,0.,g)*mix(.95,.42,smoothstep(1.,9.,h))*t.w*sh;gl_FragColor=vec4(film(c*mix(room(r),.56,ba*.62)*mix(l,.98*sh*mix(t.w,1.,.6),ba*.6)*1.05+mix(c,vec3(1.),.6)*lamps(r)*5.*t.w*t.w*sh*exp(-h*.32)*(1.-ba*.6)),1.);if(uBk>0.)gl_FragColor.rgb=mix(gl_FragColor.rgb,plain(h0)*mix(.45,1.,sh),uBk);}`}));
+        return clamp(col*(1.+gr*.03)+sheen,0.,1.)*(1.-.36*clamp(s,0.,1.))*mix(1.,.3,smoothstep(5.,10.5,h))*mix(1.,.2,smoothstep(8.,17.,h))*mix(vec3(1.),vec3(.19,.21,.27),uDk)+shed();}
+      void main(){float h0=hgt(vP),sh=under(vec3(vP,0.));
+        /* paint lies on top of the tray, whatever colour that is. The sheet keeps its shape and its middle when the screen changes */
+        vec4 pt=uPk>0.?texture2D(uPt,(vP-M-uV*.5)/1024.+.5):vec4(0.);float on=uBk*(1.-pt.a)+pt.a;vec3 cover=on>0.?plain(h0,(uBg*uBk*(1.-pt.a)+pt.rgb)/on)*mix(.45,1.,sh):vec3(0.);if(on>=.996){gl_FragColor=vec4(cover,1.);return;}
+        vec2 q=vP;vec4 t=texture2D(uB,q/${TILE}.);vec2 xy=t.xy*2.-1.,g=slope(vP)*smoothstep(1.,6.,h0);vec3 n=normalize(vec3(xy-g,sqrt(max(1.-dot(xy,xy),.05))));
+        vec3 c=band(spot(vP)+(t.z-.5)*.2),k2=c;float ba=1.-smoothstep(.5,4.,h0);c=mix(c,vec3(.8,.82,.9),step(.93,t.z)*(1.-ba));c=pow(c,vec3(2.3))*mix(.75+.5*fract(t.z*7.),1.,ba*.6);c=mix(c,mix(c,vec3(.42,.47,.37),.72),uGo*(1.-.92*uDk));
+        vec3 r=turned(reflect(-eye(vP),n));float h=hgt(vP),l=relief(vP,0.,g)*mix(.95,.42,smoothstep(1.,9.,h))*t.w*sh;gl_FragColor=vec4(film(c*mix(room(r),.56,ba*.62)*mix(l,.98*sh*mix(t.w,1.,.6),ba*.6)*1.05+mix(c,vec3(1.),.6)*lamps(r)*5.*t.w*t.w*sh*exp(-h*.32)*(1.-ba*.6),k2*uGo*uDk*t.w*(.004+.05*fract(t.z*7.)*(1.-ba))*(1.+.9*uSo)),1.);gl_FragColor.rgb=mix(gl_FragColor.rgb+shed()*.5,cover,on);}`}));
   bed.renderOrder=0;flakes.renderOrder=1;stars.renderOrder=2;for(const o of[bed,flakes,stars]){o.frustumCulled=false;group.add(o)}
 
   /* ---- laying it out ---- */
   function place1(i){const x=((i*.7548776662)%1+rnd()*.004+1)%1*DW,y=((i*.5698402910)%1+rnd()*.004+1)%1*DH;P[i*4]=x;P[i*4+1]=y;
     FK[i]=random()<.86?clamp(field(x,y)+(rnd()+rnd())*.075,0,1):-1-(random()*4|0);FA[i]=random()<.22?150:random()*46;dye(i)}
   /* each flake remembers its place in the colours, so the glitter can change colour where it lies */
-  function dye(i){const f=FK[i],k=i*4,c=f<0?tc.copy(STRAY[-1-f]):ramp(f);aK[k]=Math.sqrt(c.r)*255;aK[k+1]=Math.sqrt(c.g)*255;aK[k+2]=Math.sqrt(c.b)*255;aK[k+3]=FA[i]*(st.glit?.3:1)}
+  function dye(i){const f=FK[i],k=i*4,c=f<0?tc.copy(STRAY[-1-f]):ramp(f);aK[k]=Math.sqrt(c.r)*255;aK[k+1]=Math.sqrt(c.g)*255;aK[k+2]=Math.sqrt(c.b)*255;aK[k+3]=FA[i]*(st.glow?.12:st.glit?.3:1)}
   const RAMP0=RAMP.map(c=>c.clone()),STRAY0=STRAY.map(c=>c.clone());
   /* one colour of glitter is really a handful of shades of it, with some pale and some dark flakes in between */
-  function mixGlit(){const on=st.glit,c=C(on||'#fff'),q={};c.getHSL(q,T.SRGBColorSpace);const l=clamp(q.l,.17,.84);RAMP.forEach((r,i)=>{if(!on)r.copy(RAMP0[i]);else{const[a,b]=[[.13,-.03],[.05,-.015],[0,0],[-.07,.012],[-.03,.024],[.04,.012],[.12,-.01]][i];r.setHSL((q.h+b+1)%1,q.s,l+a,T.SRGBColorSpace)}});
-    STRAY.forEach((r,i)=>{if(on)r.copy(c).lerp(tc.set(i===2?'#000':'#fff'),[.8,.35,.5,.6][i]);else r.copy(STRAY0[i])})}
+  function mixGlit(){const on=st.glit,c=C(on||'#fff'),q={};c.getHSL(q,T.SRGBColorSpace);const l=clamp(q.l,.17,.84);RAMP.forEach((r,i)=>{if(!on)r.copy(RAMP0[i]);else{const[a,b]=[[.13,-.03],[.05,-.015],[0,0],[-.07,.012],[-.03,.024],[.04,.012],[.12,-.01]][i];r.setHSL((q.h+b+1)%1,q.s,l+a*(st.glow?.45:1),T.SRGBColorSpace)}});
+    STRAY.forEach((r,i)=>{if(on)r.copy(c).lerp(tc.set(i===2?'#000':'#fff'),(st.glow?[.3,.1,.6,.18]:[.8,.35,.5,.6])[i]);else r.copy(STRAY0[i])})}
   for(let i=0;i<N;i++){const u=random(),k=i*4;Q[i]=random();SD[i]=random();aB[i]=random()*TAU;P[k+3]=0;const r=u<.62?1.9+random()*.7:u<.94?2.9+random()*.8:4.6+random()*1.2;
     aS[k]=random()*TAU;aS[k+1]=min(.8,abs(rnd()+rnd()+rnd())*.3);aS[k+2]=random()*TAU;aS[k+3]=r;RO[i]=(random()<.5?-1:1)*(.5+random())/r}
   function layout(){const s=clamp(Math.sqrt(W*H/329160),.6,3.2),vw=W/s,vh=H/s,w=vw+2*M,h=vh+2*M;if(abs(w-DW)<.5&&abs(h-DH)<.5&&s===S)return;const ow=DW,oh=DH;S=s;VW=vw;VH=vh;DW=w;DH=h;
@@ -3551,15 +3578,43 @@ function Glitter(){
   function choose(n,first){n=HANDS[n]?n:'finger';const old=tool;spill();grip=null;for(const l of LOOPS)hum(l,0);if(old){old.g.visible=false;old.v=old.p=old.eng=0}tool=kit[n]||null;st.hand=n;document.querySelectorAll('#hands button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.h===n));
     if(tool){const t=tool;t.x=old?clamp(old.x,60,DW-60):M+VW/2;t.y=old?clamp(old.y,60,DH-60):M+VH*.56;t.a=PI/2;t.z=70;t.size=.72;t.tilt=.1;t.gx=undefined;t.g.visible=true;t.mx=t.my=t.v=t.p=t.eng=0}
     if(!first){save();say(HANDS[n],4200);still=0;wake(500)}}
-  $('hands').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.h;choose(n===st.hand?'finger':n);play('tick',{vol:.3,rate:.8,wet:.1});buzz(8)};
-  const openFloor=v=>{$('floor').hidden=!v;$('floorB').setAttribute('aria-expanded',!!v);document.body.classList.toggle('paint',!!v)};
-  let which='glit';const hex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'';
-  function setColor(w,c,first){st[w]=hex(c);if(w==='glit'){mixGlit();if(!first){for(let i=0;i<N;i++)dye(i);inst.attributes.aK.needsUpdate=dots.attributes.aK.needsUpdate=true}}else if(st.floor)floorC.set(st.floor).convertLinearToSRGB();colors();if(!first){save();still=0;wake(500)}}
-  function colors(){const now=st[which];let known=!now;for(const b of $('floor').querySelectorAll('[data-f]')){const on=b.dataset.f===now;known=known||on;b.setAttribute('aria-pressed',on)}for(const b of $('which').children)b.setAttribute('aria-pressed',b.dataset.w===which);
-    $('floor').querySelector('[data-f=""]').setAttribute('aria-label',which==='glit'?'Original colors':'Glitter, as it was');$('floor').style.setProperty('--glit',which==='floor'?st.glit:'');$('fmix').classList.toggle('on',!known);$('fmix').querySelector('i').style.background=known?'':now;
-    $('floorB').querySelector('i').style.background=st.floor&&st.glit?`linear-gradient(135deg,${st.glit} 50%,${st.floor} 50%)`:st.floor||st.glit}
+  $('hands').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=b.dataset.h,was=art;if(art)openFloor(false);choose(n===st.hand&&!was?'finger':n);play('tick',{vol:.3,rate:.8,wet:.1});buzz(8)};
+  const openFloor=v=>{$('floor').hidden=!v;easel();$('floorB').setAttribute('aria-expanded',!!v);document.body.classList.toggle('paint',!!v)};
+  let which='glit';const CONE='conic-gradient(from 200deg,#ffc93c,#ff8a5c,#ff4f9a,#ff3fd2,#a95bff,#4f86ff,#1fd6f0,#ffc93c)',hex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'';
+  function setColor(w,c,first,glow){if(w==='paint'){rub=!c;if(c)st.brush=c;colors();save();return}st[w]=hex(c);if(w==='glit'){if(!first){if(glow&&!st.glow)st.lit=false;st.glow=!!glow}un.uGo.value=st.glow?1:0;dusk();mixGlit();if(!first){for(let i=0;i<N;i++)dye(i);inst.attributes.aK.needsUpdate=dots.attributes.aK.needsUpdate=true}}else if(st.floor)floorC.set(st.floor).convertLinearToSRGB();colors();if(!first){save();still=0;wake(500)}}
+  /* with glitter that glows, the lights go out. The bulb puts them back on, and so does painting, to see what is painted */
+  function dusk(){const d=!!(st.glow&&!st.lit&&!art);if(d===!!self.dim)return;self.dim=d;still=0;if(toy===self){theme();wake(900)}}
+  function colors(){const F1=$('floor'),glows=which==='glit'&&st.glow,now=which==='paint'?rub?'':st.brush||'#ff5fa8':glows?null:st[which];F1.dataset.tab=which;let known=!now;for(const b of F1.querySelectorAll('[data-gl]'))b.setAttribute('aria-pressed',!!st.glow&&b.dataset.gl===st.glit);for(const b of F1.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',+b.dataset.p===st.pen);
+    $('lampB').disabled=!st.glow;$('lampB').setAttribute('aria-pressed',!st.glow||st.lit);$('unpaint').disabled=!acts.length;$('wipe').disabled=!painted;for(const b of $('floor').querySelectorAll('[data-f]')){const on=b.dataset.f===now;known=known||on;b.setAttribute('aria-pressed',on)}for(const b of $('which').children)b.setAttribute('aria-pressed',b.dataset.w===which);
+    $('floor').querySelector('[data-f=""]').setAttribute('aria-label',which==='glit'?'Original colors':which==='paint'?'Eraser':'Glitter, as it was');$('floor').style.setProperty('--glit',which==='floor'?st.glit:'');$('fmix').classList.toggle('on',!known);$('fmix').querySelector('i').style.background=known?'':now;
+    $('floorB').querySelector('i').style.background=st.glow?`radial-gradient(circle,#0000 36%,#14121c 72%),${st.glit||CONE}`:st.floor&&st.glit?`linear-gradient(135deg,${st.glit} 50%,${st.floor} 50%)`:st.floor||st.glit}
   $('floorB').onclick=()=>{openFloor($('floor').hidden);play('tick',{vol:.3,rate:.8,wet:.1});buzz(6)};
-  $('floor').onclick=e=>{const b=e.target.closest('[data-f],[data-w]');if(!b)return;if(b.dataset.w){which=b.dataset.w;colors()}else setColor(which,b.dataset.f);play('tick',{vol:.3,rate:1,wet:.1});buzz(6)};$('fmix').querySelector('input').oninput=e=>setColor(which,e.target.value);
+  $('floor').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.w){which=d.w;colors();easel()}else if(d.gl!==undefined){const was=st.glow;setColor('glit',d.gl,false,true);if(!was)say('Lights out! Stir it up',4200)}else if(d.p!==undefined){st.pen=+d.p;save();colors()}else if(b.id==='lampB'){st.lit=!st.lit;save();dusk();colors();say(st.lit?'It soaks up the light':'Lights out! Stir it up',3200)}else if(b.id==='unpaint'){acts.pop();redraw();keep()}else if(b.id==='wipe'){remember({clear:true});redraw();keep()}else setColor(which,d.f);play('tick',{vol:.3,rate:1,wet:.1});buzz(6)};$('fmix').querySelector('input').oninput=e=>setColor(which,e.target.value);
+  /* ---- painting the tray. The glitter steps aside while that goes on, and comes back to lie over the picture ---- */
+  const PX=1536,PK=PX/1024,SLOT=KEY+'-paint-toy-glitter',WIDE=[4.5,11,27],pens=new Map();let art=false,rub=false,paper=null,film=null,acts=[],under=null,painted=false,saveP=0;
+  const blank=()=>{const x=Object.assign(document.createElement('canvas'),{width:PX,height:PX}).getContext('2d');x.setTransform(PK,0,0,-PK,PX/2,PX/2);x.lineCap=x.lineJoin='round';return x};
+  const lay=(x,c)=>{x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(c,0,0,PX,PX);x.restore()};
+  /* a line is a chain of smooth curves, each from half way before a point to half way after it. The last one runs on to the end */
+  function curve(x,s,i,end){const p=s.p,a=p[i],b=p[i-1]||a,c=p[i-2]||b;x.globalCompositeOperation=s.c?'source-over':'destination-out';x.strokeStyle=s.c||'#000';x.lineWidth=s.r*2;x.beginPath();if(end){x.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);x.lineTo(a[0]+.01,a[1])}else{x.moveTo((b[0]+c[0])/2,(b[1]+c[1])/2);x.quadraticCurveTo(b[0],b[1],(a[0]+b[0])/2+.01,(a[1]+b[1])/2)}x.stroke();x.globalCompositeOperation='source-over'}
+  const stroke=(x,s)=>{for(let i=0;i<s.p.length;i++)curve(x,s,i);curve(x,s,s.p.length-1,true)};
+  function ready(){if(paper)return;paper=blank();film=new T.CanvasTexture(paper.canvas);film.generateMipmaps=false;film.minFilter=T.LinearFilter;film.premultiplyAlpha=true;un.uPt.value=film}
+  const inked=v=>{painted=v;un.uPk.value=v?1:0;if(film)film.needsUpdate=true;wake(300)};
+  /* everything done is kept as a list, so it can be undone */
+  function redraw(){ready();paper.clearRect(-512,-512,1024,1024);let v=!!under;if(under)lay(paper,under);for(const a of acts)if(a.clear){paper.clearRect(-512,-512,1024,1024);v=false}else{stroke(paper,a);v=v||!!a.c}inked(v);colors()}
+  function remember(a){acts.push(a);if(acts.length<=60)return;const b=acts.shift();if(b.clear)under=null;else{const x=blank();if(under)lay(x,under);stroke(x,b);under=x.canvas}}
+  function keep(){clearTimeout(saveP);saveP=setTimeout(flush,700)}
+  function flush(){if(!saveP)return;clearTimeout(saveP);saveP=0;try{localStorage.removeItem(SLOT)}catch{}if(!painted)return;for(const n of[1,.5])try{const c=document.createElement('canvas');c.width=c.height=PX*n;c.getContext('2d').drawImage(paper.canvas,0,0,PX*n,PX*n);localStorage.setItem(SLOT,c.toDataURL());return}catch{}}
+  addEventListener('pagehide',flush);
+  const onPaper=p=>[p.x/S-VW/2,(H-p.y)/S-VH/2];
+  function draw1(p){const s=pens.get(p.id),a=onPaper(p),l=s.p[s.p.length-1];if(l&&hypot(a[0]-l[0],a[1]-l[1])<1.4)return;ready();s.p.push(a);curve(paper,s,s.p.length-1);inked(painted||!!s.c)}
+  function lift(id){const s=pens.get(id);if(!s)return;pens.delete(id);curve(paper,s,s.p.length-1,true);inked(painted);remember(s);buzz(6);save();keep();colors()}
+  function easel(){const v=which==='paint'&&!$('floor').hidden;if(v===art)return;art=v;still=0;dusk();if(v){spill();fingers.clear();grip=null;if(slip)rest();for(const l of LOOPS)hum(l,0);say('Draw on it with your finger',4200)}else{for(const id of[...pens.keys()])lift(id);if(painted)say('Move the glitter to see it',4200)}wake(700)}
+  addEventListener('keydown',e=>{if(toy!==self||!art||document.querySelector('dialog[open]')||!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey||e.key.toLowerCase()!=='z')return;e.preventDefault();if(acts.length){acts.pop();redraw();keep()}});
+  {let u=null;try{u=localStorage.getItem(SLOT)}catch{}if(u){const m=new Image;m.onload=()=>{const x=blank();lay(x,m);under=x.canvas;redraw()};m.src=u}}
+  /* ---- glowing: whatever is stirred lights up, and fades again where it comes to rest ---- */
+  let ember=0;function shine(dt){if(!st.glow||un.uDk.value<.02){if(ember){ember=0;GW.fill(0);for(const b of warm)b.needsUpdate=true}return false}if(still>=.25&&!ember)return false;
+    const d=exp(-dt*.5),r=1-exp(-dt*18);let m=0;for(let i=0;i<many;i++){let g=GW[i]*d;const k=air[i]===2?.4:air[i]?.9:mv[i]?min(1,Math.sqrt(VX[i]*VX[i]+VY[i]*VY[i])*.0036):0;if(k>g)g+=(k-g)*r;GW[i]=g;if(g>m)m=g}ember=m>.02?m:0;for(const b of warm)b.needsUpdate=true;return true}
+  const glowL=new T.HemisphereLight('#000','#fff',0);bench.add(glowL);
   /* the buttons show the real models: each is drawn once on black and once on white, which gives a clean cut-out */
   function portraits(){const n=min(round(46*clamp(devicePixelRatio||1,1,3)),gl.domElement.width,gl.domElement.height),r=gl.getPixelRatio(),c=new T.PerspectiveCamera(20,1,60,2600),was=tool?.k,x=Object.assign(document.createElement('canvas'),{width:n,height:n}).getContext('2d',{willReadFrequently:true}),bx=new T.Box3(),ct=V(),sz=V(),old=sun.shadow.camera.right;
     Object.assign(sun.shadow.camera,{left:-110,right:110,top:110,bottom:-110});sun.shadow.camera.updateProjectionMatrix();
@@ -3581,15 +3636,15 @@ function Glitter(){
     stays(){if(!fingers.size&&!grip&&(st.stay||!slip))hide(false);say(st.stay?'Toolbar stays while you tilt':'Toolbar hides while you tilt',2600)},
     /* tilting was switched off: everything stays where it lies */
     level(){slip=jolt=0;shook=false;fakeTip=self.hold=self.rest=null;light.tx=light.ty=0;still=0;if(!fingers.size&&!grip)hide(false)},
-    down(p){if(st.gyro)phone.again();openFloor(false);hide(true);still=0;
+    down(p){if(st.gyro)phone.again();if(art){hide(true);pens.set(p.id,{c:rub?null:st.brush||'#ff5fa8',r:WIDE[st.pen]||11,p:[]});draw1(p);return}openFloor(false);hide(true);still=0;
       if(tool&&!grip){take2(p);return}
       const f={k:.55,age:0,on:true,vx:0,vy:0,sp:0};put(f,p);f.x=f.tx;f.y=f.ty;fingers.set(p.id,f);play('crunch',{vol:.5,rate:.92+random()*.2,pan:p.x/W*1.2-.6,wet:.12});buzz(7)},
-    move(p){if(grip?.id===p.id){put(grip,p);return}const f=fingers.get(p.id);if(f&&!f.gone)put(f,p)},
-    up(p){/* a quick swipe still finishes its stroke */if(grip?.id===p.id)grip.gone=true;const f=fingers.get(p.id);if(f)f.gone=true;if(![...fingers.values()].some(f=>!f.gone)&&(!grip||grip.gone))hide(false);if(far>40){st.push=(st.push||0)+far*S*.0002646;far=0;stat();save()}},
-    leave(){fingers.clear();grip=auto=null;spill();slip=jolt=0;shook=false;fakeTip=self.hold=self.rest=null;openFloor(false);clearTimeout(back);document.body.classList.remove('play');for(const n of LOOPS)hum(n,0);level=0},
+    move(p){if(pens.has(p.id)){draw1(p);return}if(grip?.id===p.id){put(grip,p);return}const f=fingers.get(p.id);if(f&&!f.gone)put(f,p)},
+    up(p){if(pens.has(p.id)){lift(p.id);if(!pens.size)hide(false);return}/* a quick swipe still finishes its stroke */if(grip?.id===p.id)grip.gone=true;const f=fingers.get(p.id);if(f)f.gone=true;if(![...fingers.values()].some(f=>!f.gone)&&(!grip||grip.gone))hide(false);if(far>40){st.push=(st.push||0)+far*S*.0002646;far=0;stat();save()}},
+    leave(){flush();fingers.clear();grip=auto=null;spill();slip=jolt=0;shook=false;fakeTip=self.hold=self.rest=null;openFloor(false);clearTimeout(back);document.body.classList.remove('play');for(const n of LOOPS)hum(n,0);level=0},
     /* moving the phone. Glitter sticks a little: it stays where it is while the phone is held steady, and once the phone turns far enough it lets go,
        slides to whichever side is really the lowest and piles up there */
-    tilt(x,y,z,el){const b=self.rest||(self.rest={x,y,a:x,b:y,c:z}),k=1-exp(-el/.11),m=1-exp(-el/.045),j=hypot(x-b.a,y-b.b,z-b.c);b.x+=(x-b.x)*k;b.y+=(y-b.y)*k;b.a+=(x-b.a)*m;b.b+=(y-b.b)*m;b.c+=(z-b.c)*m;
+    tilt(x,y,z,el){if(art){self.hold=self.rest=null;return}const b=self.rest||(self.rest={x,y,a:x,b:y,c:z}),k=1-exp(-el/.11),m=1-exp(-el/.045),j=hypot(x-b.a,y-b.b,z-b.c);b.x+=(x-b.x)*k;b.y+=(y-b.y)*k;b.a+=(x-b.a)*m;b.b+=(y-b.b)*m;b.c+=(z-b.c)*m;
       jolt=min(1,jolt*exp(-el*.9)+(abs(hypot(x,y,z)-1)>.45?el*5:0));
       const l=light;l.tx=clamp(b.a,-1,1)*.75;l.ty=clamp(b.b+.45,-1,1)*.75;if(hypot(l.tx-l.x,l.ty-l.y)>.02)wake(300);
       if(j>.8){loose=min(1,loose+j*el*5);stirring=min(1.2,stirring+j*el*4);still=0;wake(300);if(j>1.5&&performance.now()-gone>240){gone=performance.now();toss(clamp((j-1)*.45,.2,1));played()}}
@@ -3601,9 +3656,9 @@ function Glitter(){
     toss(){still=0;toss(.95);played()},
     /* without a motion sensor, a button tips the tray instead: down, left, up, right */
     tipOver(){fakeTip=[[0,-1],[-1,0],[0,1],[1,0]][side];side=(side+1)%4;$('tip').style.setProperty('--r',side*90+'deg');slide(fakeTip[0]*.85,fakeTip[1]*.85);played()},
-    key(e){const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)self.toss();return}if(!d)return;e.preventDefault();if(auto)return;
+    key(e){if(art)return;const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)self.toss();return}if(!d)return;e.preventDefault();if(auto)return;
       const l=min(W,H)*.33;auto={id:'k',x:W/2-d[0]*l,y:H/2+d[1]*l,dx:d[0],dy:-d[1],left:l*2,wait:tool?.12:0};self.down(auto);wake()},
-    anchor:()=>[0,0,0,.6],
+    anchor:()=>[0,0,0,.6],get ev(){return self.dim?.24/expo.t:1},
     resize(){layout();still=0},
     step(dt,now){
       if(!DW)layout();if(fresh&&toy===self){fresh=false;still=0;if(!calm.matches)pour()}
@@ -3621,7 +3676,11 @@ function Glitter(){
         if(timed>=0&&toy===self){cost+=performance.now()-t0;if(++timed===60){timed=cost/60>9&&many>12e3?0:-1;if(!timed){many=round(many*.72);inst.instanceCount=many;dots.setDrawRange(0,many)}cost=0}}}
       else{flying=0;flowing=0}
       for(const[id,f]of f0)if((f.age+=dt)>.11&&f.gone)fingers.delete(id);
-      const p2=pose(dt);
+      const p2=pose(dt),ease=(u,to,r)=>{const v=un[u].value;if(v===to)return false;const n=v+(to-v)*(calm.matches?1:1-exp(-dt*r));un[u].value=abs(to-n)<.015?to:n;return true};
+      let more=shine(dt);more=ease('uDk',self.dim?1:0,self.dim?4:8)||more;more=ease('uSh',art?0:1,15)||more;flakes.visible=stars.visible=un.uSh.value>0;un.uSk.value*=un.uSh.value;
+      /* it is brightest just after the lights go out */
+      if(!self.dim)un.uSo.value=st.glow?1:0;else if(un.uSo.value){un.uSo.value=un.uSo.value<.02?0:un.uSo.value*exp(-dt/2.6);more=true}
+      glowL.intensity=st.glow?un.uDk.value*3.4:0;glowL.groundColor.set(st.glit||'#c98bff');
       /* the chosen background fades in */
       {const k=st.floor?1:0,e=min(1,dt*9);un.uBk.value=abs(k-un.uBk.value)<.01?k:un.uBk.value+(k-un.uBk.value)*e;bgT2=un.uBk.value!==k;if(st.floor){const c=un.uBg.value,g=floorC;if(abs(c.r-g.r)+abs(c.g-g.g)+abs(c.b-g.b)>.004){c.lerp(g,un.uBk.value<.05?1:e);bgT2=true}else c.copy(g)}}
       /* light follows the phone, or the finger where there is no motion */
@@ -3629,9 +3688,9 @@ function Glitter(){
       /* sound: a dry scrape while it is pushed or slides, and a patter as it lands */
       const el=clamp((now-heard)/1e3,.004,.4);heard=now;let loud=min(1,run/dt/900)**.6*(run>.01?.3+.7*min(1,sum/(run*70)):0)+clamp((flowing-5)/130,0,.85)*(fingers.size?.5:1)+(tool?.p||0)*min(.5,sum*.0016);loud=min(1,loud);level+=(loud-level)*(1-exp(-el/(loud>level?.03:.12)));if(level<.015&&loud<.015)level=0;
       if(toy===self){voices(level);if(landed>many*.012&&now-tick>130&&!fresh){tick=now;play('sprinkle',{vol:clamp(landed/many*3,.08,.34),rate:1.05+random()*.2,wet:.15});landed=0}if(run>0){tremble+=run;if(tremble>34){tremble=0;buzz(4)}}}landed*=exp(-dt*4);
-      return still<.25||level>0||p2||bgT2||abs(lx-light.x)+abs(ly-light.y)>.003},
+      return still<.25||level>0||p2||bgT2||more||abs(lx-light.x)+abs(ly-light.y)>.003},
     render(){if(!drawn){drawn=true;portraits()}un.uE.value=isNight()?1.02:1.62;un.uPx.value=gl.getDrawingBufferSize(new T.Vector2()).y/VH;gl.render(group,ocam);
-      if(tool){gl.autoClear=false;gl.render(bench,eye);gl.autoClear=true;un.uSm.value=sun.shadow.map.texture;un.uSM.value.copy(sun.shadow.matrix)}}};
+      if(tool&&un.uSh.value>.5){gl.autoClear=false;gl.render(bench,eye);gl.autoClear=true;un.uSm.value=sun.shadow.map.texture;un.uSM.value.copy(sun.shadow.matrix)}}};
   setColor('glit',st.glit,true);let tremble=0;layout();pack();$('tip').onclick=()=>toy.tipOver?.();setColor('floor',st.floor,true);choose(st.hand||'finger',true);return self;
 }
 
