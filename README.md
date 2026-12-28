@@ -20,12 +20,15 @@ Thirteen 3D fidget toys for your phone, in one web page.
 
 The spinner, switches, jelly, butter, chocolate, keyboard and piano can be recolored or painted too, and switched between matte and gloss. Your choices are remembered on your device.
 
+Every toy also hides at least one secret. There are 17 in all, and each one puts the toy back the way it was afterwards. The Secrets page in the menu gives a hint for each one you have not found yet.
+
 The gear at the top right opens a menu:
 
 - **Sound:** on or off.
 - **Share link:** send the app through Messages, Messenger or any other app on your phone.
 - **QR code:** a code a friend can scan to open the toys.
 - **Analytics:** time played overall, by day and for each toy, plus records like the most clicks in a minute, top spinner speed and longest jelly stretch. It is kept on your device only.
+- **Secrets:** how many hidden surprises you have found, with hints for the rest.
 - **Add to home screen:** puts a fidget spinner icon on your phone that opens the app like any other.
 - **Feedback:** send an email with a problem or an idea.
 

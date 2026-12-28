@@ -39,6 +39,8 @@ Thirteen 3D fidget toys to play with, all in one place.
 • Wood: stack, nail, screw, drill and saw wooden blocks, turn bowls and cups on a spinning lathe, or carve wood by hand, then save your best pieces in a gallery
 • Pottery: shape wet clay on a spinning wheel, carve, paint and glaze it, fire it in a kiln, and squeegee the mess off the floor
 
+Every toy also hides a secret or two. There are 17 to find, with a hint for each.
+
 Change the colors, switch between matte and gloss, and see how long you've played and your best scores.
 
 No ads, no account, and it works without internet.
