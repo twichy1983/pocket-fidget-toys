@@ -28,11 +28,11 @@ The gear at the top right opens a menu:
 - **Share link:** send the app through Messages, Messenger or any other app on your phone.
 - **QR code:** a code a friend can scan to open the toys.
 - **Analytics:** time played overall, by day and for each toy, plus records like the most clicks in a minute, top spinner speed and longest jelly stretch. It is kept on your device only.
-- **Secrets:** how many hidden surprises you have found, with hints for the rest.
+- **Secrets:** how many hidden surprises you have found, with hints for the rest. A switch on that page turns them all off.
 - **Add to home screen:** puts a fidget spinner icon on your phone that opens the app like any other.
 - **Feedback:** send an email with a problem or an idea.
 
-The small arrow on the toolbar hides all the bars and tools for more room, and the tab at the edge of the screen brings them back. Whatever tool you were holding stays in use.
+There are two ways to make more room, both on the toy bar. *Hide toys* puts away only the list of toys, so the tools move down and the toy gets the space. *Hide all* puts away the tools too. The strip at the edge of the screen brings them back, and whatever tool you were holding stays in use.
 
 Turn your sound on. Some phones vibrate too.
 

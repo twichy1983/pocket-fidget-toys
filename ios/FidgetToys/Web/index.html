@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:Fredoka;src:url(fredoka.woff2) format('woff2');font-weight:500 600;font-display:block}
 :root{color-scheme:light dark;--ink:light-dark(#1d1a26,#fff6e8);--paper:light-dark(#fffdf8,#2a2530);--on:light-dark(#fff,#1d1a26);
---pop:light-dark(#ffcb3d,#3d2c04);--spin:light-dark(#62b4f5,#082a47);--click:light-dark(#ff8a68,#481a0d);--goo:light-dark(#ffb1c8,#451226);--butter:light-dark(#8adcbd,#0b3427);--choco:light-dark(#b0a0f2,#1e183c);--globe:light-dark(#1c9a92,#06302f);--glitter:light-dark(#ff5fb4,#2a0d2c);--keys:light-dark(#9fd64e,#1f3208);--piano:light-dark(#ff9f38,#3d2003);--slime:light-dark(#54d2da,#08343a);--wood:light-dark(#4a9a5c,#0f2b18);--pottery:light-dark(#6a88e0,#141f4d);--nav:96px}
+--pop:light-dark(#ffcb3d,#3d2c04);--spin:light-dark(#62b4f5,#082a47);--click:light-dark(#ff8a68,#481a0d);--goo:light-dark(#ffb1c8,#451226);--butter:light-dark(#8adcbd,#0b3427);--choco:light-dark(#b0a0f2,#1e183c);--globe:light-dark(#1c9a92,#06302f);--glitter:light-dark(#ff5fb4,#2a0d2c);--keys:light-dark(#9fd64e,#1f3208);--piano:light-dark(#ff9f38,#3d2003);--slime:light-dark(#54d2da,#08343a);--wood:light-dark(#4a9a5c,#0f2b18);--pottery:light-dark(#6a88e0,#141f4d);--navh:96px;--nav:var(--navh)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none}
@@ -27,24 +27,30 @@ h1{font-size:30px;font-weight:600;line-height:1.05;margin:0}
 #again{display:none;height:48px;padding:0 16px;margin-left:auto;margin-right:10px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;white-space:nowrap;transition:transform .15s}
 body[data-toy=choco].used #again{display:block}
 #gear svg{width:28px;height:28px;display:block;margin:auto}
-nav{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 28px),440px);height:var(--nav);padding:6px;border-radius:28px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
-nav i{position:absolute;left:6px;top:6px;width:calc((100% - 12px)/7);height:calc((100% - 12px)/2);border-radius:22px;background:var(--ink);transform:translate(calc(var(--a,0)*100%),calc(var(--b,0)*100%));transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
+nav{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 28px),440px);height:var(--navh);padding:6px;border-radius:28px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+nav i{position:absolute;left:6px;top:6px;width:calc((100% - 12px)/8);height:calc((100% - 12px)/2);border-radius:22px;background:var(--ink);transform:translate(calc(var(--a,0)*100%),calc(var(--b,0)*100%));transition:transform .32s cubic-bezier(.3,1.35,.5,1)}
 nav button{position:relative;border-radius:22px;display:grid;place-content:center;justify-items:center;gap:0;font-size:12.500px;line-height:1.2;transition:color .2s}
 nav button[aria-pressed=true]{color:var(--on)}
 nav svg{width:22px;height:22px;fill:currentColor}
-@media(min-width:700px) and (min-height:501px){:root{--nav:70px}nav{width:728px;border-radius:35px;grid-template-columns:repeat(13,minmax(0,1fr))}nav i{width:calc((100% - 42px)/13);height:58px;border-radius:29px;transform:translateX(calc(var(--n,0)*100%))}nav button{border-radius:29px;gap:1px;font-size:13px;line-height:1.3}nav svg{width:26px;height:26px}}
+@media(min-width:760px) and (min-height:501px){:root{--navh:70px}nav{width:min(calc(100% - 28px),800px);border-radius:35px;padding-right:142px;grid-template-columns:repeat(13,minmax(0,1fr))}nav i{width:calc((100% - 148px)/13);height:58px;border-radius:29px;transform:translateX(calc(var(--n,0)*100%))}nav button{border-radius:29px;gap:1px;font-size:13px;line-height:1.3}nav svg{width:26px;height:26px}}
 /* the menu behind the gear */
 #gear svg.no{display:none;position:absolute;right:-3px;top:-3px;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--ink);color:var(--paper)}#gear{position:relative}#gear.mute svg.no{display:block}
 #more{position:absolute;z-index:5;top:calc(max(14px,env(safe-area-inset-top,0px)) + 56px);right:max(18px,env(safe-area-inset-right,0px));width:240px;padding:6px;border-radius:26px;background:var(--paper);box-shadow:0 2px 6px #0002,0 14px 34px #0004;transform-origin:calc(100% - 24px) 0;animation:drop .16s ease-out}#more[hidden]{display:none}@keyframes drop{from{opacity:0;transform:scale(.92)}}
 #more button{width:100%;height:48px;padding:0 14px;border-radius:20px;display:flex;align-items:center;gap:12px;text-align:left}#more button[hidden]{display:none}#more button:active{background:color-mix(in srgb,var(--ink) 12%,transparent)}
 #more svg,.shut svg,#h-ios svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}#sound[aria-checked=true] .off,#sound[aria-checked=false] .on{display:none}
-#sound b{margin-left:auto;font-weight:500}#sound i{flex:none;width:42px;height:26px;border-radius:13px;background:var(--ink);opacity:.35;position:relative;transition:opacity .15s}#sound i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .18s}#sound[aria-checked=true] i{opacity:1}#sound[aria-checked=true] i:after{transform:translateX(16px)}
+#sound b{margin-left:auto;font-weight:500}:is(#sound,#e-on)>i{flex:none;width:42px;height:26px;border-radius:13px;background:var(--ink);opacity:.35;position:relative;transition:opacity .15s}:is(#sound,#e-on)>i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);transition:transform .18s}:is(#sound,#e-on)[aria-checked=true]>i{opacity:1}:is(#sound,#e-on)[aria-checked=true]>i:after{transform:translateX(16px)}
 @media(hover:hover){#more button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}}
-/* all the bars can be tucked away together: a small tab at the edge of the screen brings them back. Only the strip that moves the piano along stays */
-#tuck{margin:3px;border-radius:19px;background:light-dark(#0000000d,#ffffff14)}@media(min-width:700px) and (min-height:501px){nav{padding-right:36px}#tuck{position:absolute;right:3px;top:6px;bottom:6px;width:32px;margin:0;border-radius:16px;background:none}}@media(max-width:350px){nav button{font-size:11px;letter-spacing:-.1px}}#tuck svg,#pull svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
-#pull{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:92px;height:calc(28px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-radius:16px 16px 0 0;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;place-content:center;visibility:hidden}#pull:before{content:"";position:absolute;inset:-7px -14px 0}
-body.mini #pull{visibility:visible}body.mini nav{transform:translate(-50%,14px);opacity:0;visibility:hidden}nav{transition:transform .26s cubic-bezier(.4,0,.3,1),visibility .26s,opacity .22s}
-body.mini :is(#tools,#kit,#lab,#shop,#motion,#cuts,#floorB){visibility:hidden;opacity:0}body.mini :is(#tools,#kit,#lab,#shop,#motion,#cuts){translate:0 14px}body.mini[data-toy=choco]:not(.wide) :is(#tools,#cuts){translate:0 -14px}body.slide :is(#tools,#kit,#lab,#shop,#motion,#cuts,#floorB){transition:opacity .22s,visibility .26s,translate .26s cubic-bezier(.4,0,.3,1)}
+/* the bars can be tucked away in two steps: only the toys, so that the tools move down and the toy gets their room, or all of them. A strip at the edge of the screen brings them back. Only the strip that moves the piano along always stays */
+#hides{grid-column:6/9;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:2px 2px 2px 3px}#hides button{border-radius:19px;background:light-dark(#0000000d,#ffffff14);white-space:nowrap}
+:is(#hides,#dock,#pull) svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}#hides svg{height:19px}
+@media(min-width:760px) and (min-height:501px){#hides{grid-area:auto;position:absolute;right:4px;top:4px;bottom:4px;width:134px;padding:0}#hides button{border-radius:31px}#hides svg{height:24px}}
+@media(max-width:374px){nav button{font-size:12px}}
+#pull,#dock{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:calc(30px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);border-radius:16px 16px 0 0;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;display:grid;visibility:hidden}
+#pull{width:92px;place-content:center}#pull:before,#dock button:before{content:"";position:absolute;inset:-8px -14px 0}
+#dock{width:252px;grid-template-columns:1fr 1fr}#dock button{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:500;white-space:nowrap}#dock button:before{inset:-8px 0 0}#dock button+button{border-left:1.500px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+body.mini #pull,body.few:not(.mini) #dock{visibility:visible}body:is(.mini,.few) nav{transform:translate(-50%,14px);opacity:0;visibility:hidden}nav{transition:transform .26s cubic-bezier(.4,0,.3,1),visibility .26s,opacity .22s}
+body.few{--nav:calc(28px + env(safe-area-inset-bottom,0px) - max(14px,env(safe-area-inset-bottom,0px)))}
+body.mini :is(#tools,#kit,#lab,#shop,#motion,#cuts,#floorB){visibility:hidden;opacity:0}body.mini :is(#tools,#kit,#lab,#shop,#motion,#cuts){translate:0 14px}body.mini[data-toy=choco]:not(.wide) :is(#tools,#cuts){translate:0 -14px}body.slide :is(#tools,#kit,#lab,#shop,#motion,#cuts,#floorB){transition:opacity .22s,visibility .26s,translate .26s cubic-bezier(.4,0,.3,1),bottom .26s cubic-bezier(.4,0,.3,1)}
 body.mini #strip{--nav:calc(min(14px,env(safe-area-inset-bottom,0px)) + 12px);--bar:0px}body.slide #strip{transition:bottom .26s cubic-bezier(.4,0,.3,1)}
 /* tilt and vibration for the glitter */
 #feel{display:none;gap:8px}body[data-toy=glitter]:not(.paint) #feel{display:flex}#feel button{height:44px;padding:0 16px 0 12px;border-radius:22px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;white-space:nowrap;display:flex;align-items:center;gap:8px}#feel button[hidden]{display:none}#feel b{font-weight:500}
@@ -71,7 +77,7 @@ dialog #a-day{margin-bottom:10px}#a-day{font-size:17px;font-variant-numeric:tabu
 #d-secrets .top{position:sticky;top:0;z-index:1;background:var(--choco)}#d-secrets .hero{background:var(--choco);display:block}
 #e-count{font-size:clamp(64px,19vw,104px);font-weight:600;line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}#e-count small{font-size:.26em;margin-left:.35em}
 #e-dots{display:flex;gap:6px;margin-top:18px;max-width:420px}#e-dots i{flex:1;height:10px;border-radius:5px;background:color-mix(in srgb,var(--ink) 18%,transparent)}#e-dots .on{background:var(--ink)}
-#e-list{list-style:none;padding:10px var(--x) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}#e-list li{display:grid;grid-template-columns:48px 1fr;gap:2px 14px;padding:13px 0;align-content:center;min-height:78px}
+#e-on{width:calc(100% - 2*var(--x));margin:8px var(--x) 0;min-height:72px;padding:10px 0;display:flex;align-items:center;gap:12px;text-align:left;border-bottom:1.500px solid color-mix(in srgb,var(--ink) 14%,transparent)}#e-on span{flex:1;display:grid;gap:1px}#e-on b{font-weight:500}#e-on span b{font-size:19px;font-weight:600}#e-on small{font-size:15px;line-height:1.35;text-wrap:pretty}#e-list{list-style:none;padding:10px var(--x) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}#e-list li{display:grid;grid-template-columns:48px 1fr;gap:2px 14px;padding:13px 0;align-content:center;min-height:78px}
 #e-list h3{font-size:19px;font-weight:600;align-self:end}#e-list p{text-wrap:pretty}#e-list .badge{grid-row:1/3;align-self:center}#e-list .not .badge{background:none!important;border:2.500px dashed color-mix(in srgb,var(--ink) 42%,transparent)}#e-list .not .badge svg{opacity:.55}
 #egg{position:absolute;z-index:6;left:50%;top:calc(max(14px,env(safe-area-inset-top,0px)) + 62px);transform:translate(-50%,-18px) scale(.94);opacity:0;visibility:hidden;transition:transform .34s cubic-bezier(.3,1.5,.5,1),opacity .2s,visibility .34s;width:max-content;max-width:calc(100% - 28px)}
 #egg.on{transform:translate(-50%,0);opacity:1;visibility:visible}
@@ -140,7 +146,7 @@ body.dim[data-toy=glitter]{background:#0b0a12}body.dim[data-toy=globe]{backgroun
 #floorB{display:none;width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #0002;pointer-events:auto;margin-left:auto;flex:none;place-content:center;transition:transform .15s}body[data-toy=glitter] header{gap:10px}#floorB:active{transform:scale(.92)}#gear{flex:none}body[data-toy=glitter] #floorB{display:grid}#floorB i{width:28px;height:28px}
 #still{display:none;gap:8px}body[data-toy=glitter]:not(.ask,.moves,.paint) #still{display:flex}#still button{height:48px;padding:0 18px;border-radius:24px;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002;white-space:nowrap;display:flex;align-items:center;gap:8px}#still svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round;transform:rotate(var(--r,0deg));transition:transform .2s}
 body[data-toy=glitter] header>div{background:var(--paper);border-radius:24px;padding:9px 18px 8px;margin-left:-4px;box-shadow:0 2px 6px #0002,0 10px 24px #0002}
-header,#motion,#kit,#pull{transition:opacity .22s}body.play :is(header,nav,#motion,#kit,#pull){opacity:0}body.play :is(header,nav,#motion,#kit,#kit>*,#gear,#floorB,#pull){pointer-events:none}
+header,#motion,#kit,#pull,#dock{transition:opacity .22s}body.play :is(header,nav,#motion,#kit,#pull,#dock){opacity:0}body.play :is(header,nav,#motion,#kit,#kit>*,#gear,#floorB,#pull,#dock,#dock button){pointer-events:none}
 /* the wood shop: three benches, each with its own shelf of tools */
 #shop{display:none;position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom,0px)) + var(--nav) + 8px);transform:translateX(-50%);width:min(calc(100% - 28px),420px);gap:8px;justify-items:center;pointer-events:none}body:is([data-toy=wood],[data-toy=pottery]) #shop{display:grid}#shop [hidden]{display:none!important}
 #w-tray,#w-tabs,#w-acts button{pointer-events:auto;background:var(--paper);box-shadow:0 2px 6px #0002,0 10px 24px #0002}
@@ -196,26 +202,28 @@ body[data-toy=slime] header>div{min-width:0}body[data-toy=slime] #stat{white-spa
 #globes [data-g=middle]{font-size:10.5px;letter-spacing:-.3px}
 @media(max-width:360px){#sounds button{font-size:12px;padding:3px 5px;gap:5px}#sounds i{width:10px;height:10px}#globes button{font-size:10px;letter-spacing:-.3px}#globes [data-g=middle]{font-size:9.500px;letter-spacing:-.4px}}
 @media(max-height:700px){#tools,#kit{--cell:42px}#globes{--globe-cell:60px}#globes img{width:40px;height:40px}}
-@media(max-height:620px){:root{--nav:86px}nav svg{width:20px;height:20px}nav button{font-size:12px}}
+@media(max-height:620px){:root{--navh:86px}nav svg{width:20px;height:20px}nav button{font-size:12px}}
+@media(max-width:350px) and (min-height:501px){nav{width:calc(100% - 12px);padding:6px 4px}nav i{left:4px;width:calc((100% - 8px)/8)}nav button{font-size:11px;letter-spacing:-.1px}}
 @media(max-width:350px){#cuts button{font-size:12px}#which button{font-size:15px}#tabs button{gap:5px;font-size:15px}body[data-toy=choco] h1{font-size:26px}}
 @media(orientation:landscape) and (max-height:500px){
 #motion{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none}#kit{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:min(330px,48vw);justify-items:start;--cell:40px}#tools{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:max-content;--cell:40px}#tray{width:min(316px,46vw)}body:not([data-toy=glitter]) #tools{justify-items:start}#tabs{width:316px}#globes{--globe-cell:58px}#globes img{width:38px;height:38px}
 body[data-toy=globe].ask #motion{bottom:calc(14px + var(--bar,58px))}#globes button{font-size:10.500px;letter-spacing:-.2px}#globes [data-g=middle]{font-size:9.800px;letter-spacing:-.4px}body[data-toy=choco] #tools{transform:translateX(-50%);justify-items:center}
-nav{left:auto;right:max(14px,env(safe-area-inset-right,0px));bottom:auto;top:50%;transform:translateY(-50%);width:124px;height:min(calc(100% - 20px),352px);padding:6px;grid-template:repeat(7,minmax(0,1fr))/repeat(2,minmax(0,1fr));grid-auto-flow:column}
-nav i{width:calc((100% - 12px)/2);height:calc((100% - 12px)/7);transform:translate(calc(var(--b,0)*100%),calc(var(--a,0)*100%))}header{padding-right:calc(142px + max(14px,env(safe-area-inset-right,0px)))}
+nav{left:auto;right:max(14px,env(safe-area-inset-right,0px));bottom:auto;top:50%;transform:translateY(-50%);width:124px;height:min(calc(100% - 20px),372px);padding:6px;grid-template:repeat(8,minmax(0,1fr))/repeat(2,minmax(0,1fr));grid-auto-flow:column}#hides{grid-area:6/2/9/3;grid-template-columns:none;grid-template-rows:1fr 1fr;padding:3px 0 0 2px}
+nav i{width:calc((100% - 12px)/2);height:calc((100% - 12px)/8);transform:translate(calc(var(--b,0)*100%),calc(var(--a,0)*100%))}header{padding-right:calc(142px + max(14px,env(safe-area-inset-right,0px)))}
 /* the keyboard and the piano need the width, so their bar sits beside the title and its list opens over them */
 body:is([data-toy=keys],[data-toy=piano]) #tools{left:auto;right:calc(206px + max(14px,env(safe-area-inset-right,0px)));bottom:auto;top:14px;justify-items:end;z-index:1}body:is([data-toy=keys],[data-toy=piano]) #tabs{order:-1;width:300px}body:is([data-toy=keys],[data-toy=piano]) #tray{width:300px}#sounds{max-height:calc(100vh - 100px)}
 #strip{left:max(14px,env(safe-area-inset-left,0px));right:calc(152px + max(14px,env(safe-area-inset-right,0px)));bottom:8px;width:auto;height:38px;transform:none}}
 @media(orientation:landscape) and (max-height:500px){#lab{left:max(14px,env(safe-area-inset-left,0px));bottom:14px;transform:none;width:min(316px,42vw);justify-items:start}#l-list{grid-template-rows:auto;grid-auto-columns:calc((100% - 14px)/4)}#l-recipes{max-height:min(150px,calc(100vh - 222px));grid-template-columns:minmax(0,1fr)}#l-tabs{width:100%}#l-tabs button{font-size:15px}#l-acts{position:absolute;left:calc(100% + 14px);bottom:0;flex-direction:column-reverse;align-items:flex-start}}
 /* sideways, the toolbar is tucked away to the right */
-@media(orientation:landscape) and (max-height:500px){#tuck svg,#pull svg{transform:rotate(-90deg)}body.mini nav{transform:translate(14px,-50%)}#more{right:calc(142px + max(14px,env(safe-area-inset-right,0px)));max-height:calc(100% - 84px);overflow-y:auto}#more button{height:44px}
-#pull{left:auto;right:0;top:50%;bottom:auto;transform:translateY(-50%);width:calc(28px + env(safe-area-inset-right,0px));height:92px;padding:0 env(safe-area-inset-right,0px) 0 0;border-radius:16px 0 0 16px}#pull:before{inset:-14px 0 -14px -7px}
-body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.mini #more{right:max(18px,env(safe-area-inset-right,0px))}body.mini #strip{right:calc(38px + env(safe-area-inset-right,0px))}}
+@media(orientation:landscape) and (max-height:500px){:is(#hides,#dock,#pull) svg{transform:rotate(-90deg)}body:is(.mini,.few) nav{transform:translate(14px,-50%)}#more{right:calc(142px + max(14px,env(safe-area-inset-right,0px)));max-height:calc(100% - 84px);overflow-y:auto}#more button{height:44px}
+#pull,#dock{left:auto;right:0;top:50%;bottom:auto;transform:translateY(-50%);width:calc(28px + env(safe-area-inset-right,0px));height:92px;padding:0 env(safe-area-inset-right,0px) 0 0;border-radius:16px 0 0 16px}#pull:before{inset:-14px 0 -14px -7px}#dock{width:calc(62px + env(safe-area-inset-right,0px));height:104px;grid-template:1fr 1fr/1fr}#dock button{flex-direction:column;gap:0;font-size:12px;line-height:1.2}#dock svg{height:19px}#dock button+button{border-left:0;border-top:1.500px solid color-mix(in srgb,var(--ink) 16%,transparent)}#dock button:before{inset:0 0 0 -8px}
+body:is(.mini,.few) header{padding-right:max(18px,env(safe-area-inset-right,0px))}body:is(.mini,.few) #more{right:max(18px,env(safe-area-inset-right,0px))}body.few #strip{right:calc(74px + env(safe-area-inset-right,0px))}body.mini #strip{right:calc(38px + env(safe-area-inset-right,0px))}body.few:is([data-toy=keys],[data-toy=piano]) #tools{right:calc(64px + max(18px,env(safe-area-inset-right,0px)))}}
 /* on a small phone held sideways that bar would cover the line under the title, so it gets shorter */
 @media(orientation:landscape) and (max-height:500px) and (max-width:899px){body[data-toy=goo] #tools:not(.one) #tabs{width:240px}body[data-toy=goo] #tools:not(.one) #tabs button{font-size:13px;gap:4px}body[data-toy=goo] #tools:not(.one) #tabs :is(span,svg,i){width:19px;height:19px}}
-@media(orientation:landscape) and (max-height:500px) and (max-width:739px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:228px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:13px;gap:4px}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:19px;height:19px}}
-@media(orientation:landscape) and (max-height:500px) and (max-width:665px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:130px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:0;gap:0}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:24px;height:24px}}
-@media(prefers-reduced-motion:reduce){#more{animation:none}#old,#pull,#sound i,#sound i:after,nav i,#gear,#again,nav button,#shapes button,#globes button,#inks>*,header,nav,#motion,#kit,#lab,#lab button,#shop,#shop button,#l-go i,#tools,#cuts,#strip,#floorB,#still svg,#hands button{transition:none!important}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:799px){body.wide #cuts{height:88px;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}body:is([data-toy=keys],[data-toy=piano]) #tabs{width:248px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:14px;gap:5px}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:21px;height:21px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:739px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:228px}body.wide[data-toy=keys]:not(.few,.mini) #stat{max-width:196px;text-wrap:balance}body.wide[data-toy=choco] #tools #tabs{width:196px}body.wide[data-toy=choco]{--edge:282px}body.wide[data-toy=choco].few{--edge:206px}body.wide[data-toy=choco] #tray{position:relative;left:min(0px,calc(100vw - var(--edge) - var(--side,0px)))}body.wide[data-toy=choco] #tools #tabs button{font-size:14px;gap:5px}body.wide[data-toy=choco] #tools #tabs :is(span,svg,i){width:21px;height:21px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:13px;gap:4px}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:19px;height:19px}}
+@media(orientation:landscape) and (max-height:500px) and (max-width:665px){body:is([data-toy=keys],[data-toy=piano]) #tabs{width:130px}body:is([data-toy=keys],[data-toy=piano]) #tabs button{font-size:0;gap:0}body:is([data-toy=keys],[data-toy=piano]) #tabs :is(span,svg,i){width:24px;height:24px}body.wide[data-toy=choco] #tools #tabs{width:168px}body.wide[data-toy=choco] #tools #tabs button{font-size:13px;gap:4px}body.wide[data-toy=choco] #tools #tabs :is(span,svg,i){width:19px;height:19px}}
+@media(prefers-reduced-motion:reduce){#more{animation:none}#old,#pull,#dock,#sound i,#sound i:after,#e-on i,#e-on i:after,nav i,#gear,#again,nav button,#shapes button,#globes button,#inks>*,header,nav,#motion,#kit,#lab,#lab button,#shop,#shop button,#l-go i,#tools,#cuts,#strip,#floorB,#still svg,#hands button{transition:none!important}}
 </style>
 </head>
 <body data-toy="pop">
@@ -242,6 +250,7 @@ body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.min
   <p class="fine">These numbers are kept on this device only.</p></dialog>
 <dialog id="d-secrets" class="full" aria-labelledby="e-title"><div class="top"><h2 id="e-title">Secrets</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <section class="hero"><p id="e-count"></p><div id="e-dots" aria-hidden="true"></div></section>
+  <button id="e-on" role="switch" aria-checked="true" aria-labelledby="e-onT" aria-describedby="e-onP"><span><b id="e-onT">Secrets</b><small id="e-onP"></small></span><b></b><i></i></button>
   <ul id="e-list"></ul>
   <p class="fine">Every toy hides at least one. What you find is kept on this device only.</p></dialog>
 <dialog id="d-qr" class="full" aria-labelledby="q-title"><div class="top"><h2 id="q-title">Scan to play</h2><button class="shut" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -333,8 +342,9 @@ body.mini header{padding-right:max(18px,env(safe-area-inset-right,0px))}body.min
   <button data-t="slime"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M8.500 1.500h7a1.200 1.200 0 0 1 0 2.400H15v4.700l5.600 9.600A2.900 2.900 0 0 1 18.100 22.500H5.900a2.900 2.900 0 0 1-2.500-4.300L9 8.600V3.900h-.5a1.200 1.200 0 0 1 0-2.400zM11.200 3.900v5.300L8.900 13.100h6.200L12.800 9.200V3.900zM9 15.700a1.300 1.300 0 1 0 0 2.600a1.300 1.300 0 0 0 0-2.600zM14 17a1.700 1.700 0 1 0 0 3.400a1.700 1.700 0 0 0 0-3.400z"/></svg>Slime</button>
   <button data-t="wood"><svg viewBox="0 0 24 24"><path transform="rotate(38 12 12)" fill-rule="evenodd" d="M5.200 2.500h9.300c3 0 4.800 1.700 5.300 4.700h-5.300v1.300H5.200a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM8.300 10h4.400v10.700a2.200 2.200 0 0 1-4.400 0z"/></svg>Wood</button>
   <button data-t="pottery"><svg viewBox="0 0 24 24"><path d="M8.500 2.500h7v1.800h-.9c0 1.900.8 2.900 2 4.200 1.200 1.200 1.900 2.500 1.900 4.200 0 2.700-1.700 4.500-3.200 5.700H8.700c-1.500-1.200-3.200-3-3.200-5.700 0-1.700.7-3 1.900-4.200 1.200-1.300 2-2.300 2-4.200h-.9zM4.500 19.700h15v1.800h-15z"/></svg>Pottery</button>
-  <button id="tuck" aria-label="Hide the toolbars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button>
+  <div id="hides"><button id="fold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg>Hide toys</button><button id="tuck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.500l6 6 6-6M6 12.500l6 6 6-6"/></svg>Hide all</button></div>
 </nav>
+<div id="dock"><button id="unfold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>Show toys</button><button id="tuck2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.500l6 6 6-6M6 12.500l6 6 6-6"/></svg>Hide all</button></div>
 <button id="pull" aria-label="Show the toolbars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
 <script src="three.min.js"></script>
 <script>
@@ -345,9 +355,9 @@ const wrap=d=>atan2(sin(d),cos(d)),calm=matchMedia('(prefers-reduced-motion: red
 
 /* ---------- saved state ---------- */
 const KEY='fidget-v1';
-let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,melts:0,booms:0,pokes:0,bars:0,notes:0,gyro:true,stay:false,rumble:true,mini:false,hand:'finger',floor:'',glit:'',glow:false,lit:false,pen:1,globeGlow:false,finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[],eggs:{}},saveT;
+let st={toy:'pop',sound:true,pops:0,best:0,clicks:0,stretch:0,squish:0,snaps:0,shakes:0,push:0,typed:0,voice:'',oct:1,piano:'partial',jelly:'',stretch1:0,boards:0,turns:0,fires:0,secret:true,few:false,melts:0,booms:0,pokes:0,bars:0,notes:0,gyro:true,stay:false,rumble:true,mini:false,hand:'finger',floor:'',glit:'',glow:false,lit:false,pen:1,globeGlow:false,finish:'matte',cut:'free',flip:false,shape:'square',looks:{},board:[],eggs:{}},saveT;
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
-if(st.mini)document.body.classList.add('mini');
+if(st.mini)document.body.classList.add('mini');if(st.few)document.body.classList.add('few');
 const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(store,300)};
 addEventListener('pagehide',store);
@@ -1175,7 +1185,7 @@ const SECRETS=[
 /* what somebody had already found before there was a page for it */
 if(st.melts&&!st.eggs.melt)st.eggs.melt=1;if(st.booms&&!st.eggs.cloud)st.eggs.cloud=1;
 const eggs=()=>SECRETS.filter(s=>st.eggs[s.id]).length,icon=t=>document.querySelector(`nav [data-t=${t}] svg`).outerHTML,badge=t=>`<span class="badge" style="background:var(--${t})">${icon(t)}</span>`;
-const eggCount=()=>{$('m-secrets').querySelector('b').textContent=`${eggs()} of ${SECRETS.length}`};eggCount();
+const eggCount=()=>{const on=st.secret,e=$('e-on');$('m-secrets').querySelector('b').textContent=on?`${eggs()} of ${SECRETS.length}`:'Off';e.setAttribute('aria-checked',on);e.children[1].textContent=on?'On':'Off';$('e-onP').textContent=on?'Turn this off and the toys do only the usual things.':'The toys do only the usual things. What you found is kept.'};eggCount();
 function secrets(){const n=eggs();$('e-count').innerHTML=`${n}<small>of ${SECRETS.length} found</small>`;$('e-dots').innerHTML=SECRETS.map((_,i)=>`<i${i<n?' class="on"':''}></i>`).join('');
   $('e-list').innerHTML=SECRETS.map(s=>st.eggs[s.id]?`<li>${badge(s.toy)}<h3>${s.name}</h3><p>${s.did}</p></li>`:`<li class="not">${badge(s.toy)}<h3>???</h3><p>${s.hint}</p></li>`).join('')}
 const openSecrets=()=>{$('egg').classList.remove('on');secrets();sheet('d-secrets');$('d-secrets').scrollTop=0};
@@ -1305,9 +1315,9 @@ function size(){
   if(!toy)return;frameUp();toy.resize?.();wake(300);
 }
 let roomW=1,roomH=1,roomX=0,roomY=0,roomSide=false;
-let tuck=st.mini?1:0;
+let tuck=st.mini?1:0,fold=st.few?1:0;
 function frameUp(){
-  const n=document.querySelector('nav'),q=$('pull'),side=n.offsetHeight>n.offsetWidth,top=side?10+(toy.brow||0):document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10-(toy.low||0):lerp(n.offsetTop-10,H-q.offsetHeight-8,tuck)-(toy.foot||0),right=side?lerp(n.offsetLeft,W-q.offsetWidth,tuck):W,left=side?toy.edge||0:0,k=2*Math.tan(cam.fov*PI/360);
+  const n=document.querySelector('nav'),q=$('pull'),d5=$('dock'),side=n.offsetHeight>n.offsetWidth,top=side?10+(toy.brow||0):document.querySelector('header').getBoundingClientRect().bottom+6+(toy.pad||0),bot=side?H-10-(toy.low||0):lerp(lerp(n.offsetTop-10,H-d5.offsetHeight-8,fold),H-q.offsetHeight-8,tuck)-(toy.foot||0),right=side?lerp(lerp(n.offsetLeft,W-d5.offsetWidth,fold),W-q.offsetWidth,tuck):W,left=side?toy.edge||0:0,k=2*Math.tan(cam.fov*PI/360);
   roomW=right-left;roomH=bot-top;roomX=(left+right)/2;roomY=(top+bot)/2;roomSide=side;dist=max(toy.fit[1]*H/(k*max(bot-top,120)),toy.fit[0]*H/(k*max(right-left-24,120)));
   cam.aspect=W/H;cam.setViewOffset(W,H,(W-right-left)/2,H/2-(top+bot)/2,W,H);place();
 }
@@ -1336,7 +1346,7 @@ function confetti(x,y,{n=150,colors=['#e8154f','#ff6a0a','#ffc60a','#12a94c','#0
   return OVER.add({g:G,step(dt){let live=0;L.forEach((o,i)=>{if(o.gone)return;const k=exp(-dt*2.6);o.vx*=k;o.vy=o.vy*k-dt*620*u;o.vz*=k;o.t+=dt;const f=sin(o.t*o.wb*.55+o.b)*46*u;o.x+=(o.vx+f)*dt;o.y+=o.vy*dt;o.z+=o.vz*dt;o.a+=o.wa*dt;o.b+=o.wb*dt;o.c+=o.wc*dt;if(o.y<-H/2-40&&o.vy<0)o.gone=true;else live++;
       im.setMatrixAt(i,m.compose(p.set(o.x,o.y,o.z),Q.setFromEuler(E.set(o.a*.4+o.b,o.a*.3,o.c)),o.gone?s.set(0,0,0):s.set(o.w,o.h,o.h)))});im.instanceMatrix.needsUpdate=true;return live>0}})}
 /* a run of the same action: go() says how many there have been without a break, or a longer pause than allowed */
-const streak=(gap=1.5)=>{let n=0,t=-1e9;return{go(){const q=performance.now();n=q-t<gap*1e3?n+1:1;t=q;return n},get n(){return n},off(){n=0;t=-1e9}}};
+const streak=(gap=1.5)=>{let n=0,t=-1e9;return{go(){if(!st.secret){n=0;return 1}const q=performance.now();n=q-t<gap*1e3?n+1:1;t=q;return n},get n(){return n},off(){n=0;t=-1e9}}};
 
 /* a smooth path through stops: [moment, value, value, ...] */
 const track=K=>t=>{const n=K.length;let i=0;while(i<n-2&&K[i+1][0]<=t)i++;const a=K[i],b=K[i+1],p=K[max(0,i-1)],q=K[min(n-1,i+2)],d=b[0]-a[0]||1,u=clamp((t-a[0])/d,0,1),u2=u*u,u3=u2*u;return a.slice(1).map((v,j)=>{const w=b[j+1],m=(w-p[j+1])/(b[0]-p[0]||1)*d,o=(q[j+1]-v)/(q[0]-a[0]||1)*d;return(2*u3-3*u2+1)*v+(u3-2*u2+u)*(i?m:0)+(3*u2-2*u3)*w+(u3-u2)*(i<n-2?o:0)})};
@@ -1602,7 +1612,7 @@ function Pop(){
       for(let i=0;i<dots.length;i++){const d=goal[i]-rho[i];if(d){busy=true;rho[i]=abs(d)<.02?goal[i]:clamp(rho[i]+sign(d)*dt*(5+16*(goal[i]?rho[i]:1-rho[i])),0,1)}
         const full=bal>=0?1-smooth(0,FULL,bal):1;face[i*4+3]=rho[i]*full;spine[i*4+3]=(1-rho[i])*full}
       const want=st.finish==='gloss'?1:0;if(shine!==want){busy=true;shine=calm.matches||!self.shown?want:clamp(shine+sign(want-shine)*dt/.28,0,1);polish()}
-      if(wait>0){busy=true;wait-=dt;if(wait<=0){if(quick){quick=false;takeOff()}else{flipT=0;over=false;tone(260,780,.25,.25,'triangle');buzz([12,60,12])}}}
+      if(wait>0){busy=true;wait-=dt;if(wait<=0){const up=quick&&st.secret;quick=false;if(up)takeOff();else{flipT=0;over=false;tone(260,780,.25,.25,'triangle');buzz([12,60,12])}}}
       let turn=0,lift=0;
       if(flipT>=0){busy=true;flipT+=dt/(calm.matches?.25:.72);
         /* edge on, the back takes over as the new front */
@@ -1910,7 +1920,7 @@ function Spin(){
       if(t>cloudy.life){blast=gloom=glare=self.glow[1]=0;reveal(true);drop();eS.x=home.x;eS.y=home.y;eS.z=5;eS.a=.62;eS.vx=eS.vy=eS.va=0}
       return}
     /* the fire: spraying stops the clock, putting it out sets it back */
-    if(burn>0&&!melt){if(spray<.3)burnT+=real}else if(!melt)burnT=0;
+    if(burn>0&&!melt&&st.secret){if(spray<.3)burnT+=real}else if(!melt)burnT=0;
     if(burnT>4&&!shaped){shaped=true;pool.shape(inside);/* lies under the table for now, so the phone can get its picture ready */pool.lay();pool.mesh.visible=true}
     const s=melt?1:smooth(BURN*.5,BURN,burnT);softU.value+=(s-softU.value)*min(1,dt*(s>softU.value?3:.7));if(softU.value<.002&&!s)softU.value=0;
     if(burnT>=BURN&&!melt&&!going){melt=.001;grab=null;st.melts++;found('melt');save();play('melt',{vol:1.1,wet:.25});buzz([60,50,60,50,200])}
@@ -1918,7 +1928,7 @@ function Spin(){
     if(going&&(going+=dt)>.3)drop();
     if(fall){fallV+=46*dt;fall-=fallV*dt;if(fall<=0){if(fallV>5){play('clank',{vol:min(1,fallV/18),wet:.25});buzz(fallV>12?28:10);fall=.0001;fallV*=-.34}else fall=fallV=0}}
     /* the extinguisher: letting go lets the pressure out. The cloud and its sound are made ready well before they are needed */
-    sprayT=held||kb?sprayT+(spray>.5?real:0):0;if(sprayT>8)(cloudy||=Mushroom()).grow();if(sprayT>20&&st.sound)sound('boom');if(sprayT>=SPRAY_MAX)detonate()};
+    sprayT=(held||kb)&&st.secret?sprayT+(spray>.5?real:0):0;if(sprayT>8)(cloudy||=Mushroom()).grow();if(sprayT>20&&st.sound)sound('boom');if(sprayT>=SPRAY_MAX)detonate()};
   /* how the parts stand, from whole to melted: the body sinks into its puddle and the steel rings stay behind in it */
   const pose=()=>{const g=smooth(0,1.1,melt),k=smooth(.2,1.4,melt),s=1-smooth(.25,1.9,melt),o=going?max(.01,1-smooth(0,.28,going)):1,rz=lerp(Z,.17,g),w=softU.value;
     rotor.position.z=cage.position.z=rz+fall;for(const m of[rotor,cage,knob])m.scale.setScalar(o);
@@ -2887,7 +2897,7 @@ function Choco(){
     if(v.q){const q=v.q,u=v.go==='turn'?smooth(0,.2,v.t):1,d=1.3*.56+.36,turned5=v.a-home;q.x=lerp(v.x,v.X+cos(v.a)*d,u);q.y=lerp(v.y,v.Y+sin(v.a)*d,u);q.z=lerp(0,v.z+.2+bob,u);q.a=v.q0+turned5;q.rx=-sin(v.a)*.12*u+sin(v.leg)*.03;q.ry=cos(v.a)*-.12*u;foot(q);pose(q)}
     return true}
   for(const n of['pointerdown','keydown'])addEventListener(n,()=>{quiet5=performance.now();been=false;if(visit&&toy===self)scare()},true);
-  setInterval(()=>{const n=performance.now();if(toy!==self||document.hidden||document.querySelector('dialog[open]')||swap||use||grab||down.size){quiet5=n;return}if(!been&&!visit&&n-quiet5>LONELY)been=sneak()||(quiet5=n-LONELY+2e4,false)},2000);
+  setInterval(()=>{const n=performance.now();if(toy!==self||!st.secret||document.hidden||document.querySelector('dialog[open]')||swap||use||grab||down.size){quiet5=n;return}if(!been&&!visit&&n-quiet5>LONELY)been=sneak()||(quiet5=n-LONELY+2e4,false)},2000);
   const hNear=(x,y,r)=>{let h=.02;near(x,y,r,(p,m,f,a,b,c,d)=>{for(let j=c;j<=d;j+=2)for(let i=a;i<=b;i+=2)if(f.in[j*f.nx+i])h=max(h,p.z+f.H[j*f.nx+i])});for(const p of bits)if(p.tip&&!p.held&&!p.ride&&(x-p.mx)**2+(y-p.my)**2<(p.fr+r)**2&&within(p,x,y,r*.4)<=r*.4)h=max(h,p.z+tall(p));return h};
   function work(dt){const u=use;let want=0,name=hand;if(u&&u.in){
       /* step up onto a stack or down from it without that counting as a stroke */
@@ -2936,7 +2946,7 @@ function Choco(){
       if(hand==='brush')run([-1.6,-.8,0,.8,1.6].flatMap((x,i)=>i%2?line([x,-2.9],[x,2.9],7):line([x,2.9],[x,-2.9],7)),40);else if(hand==='torch')run([[p.x,p.y-.4],...Array(20).fill([p.x+rnd()*.3,p.y-.4+rnd()*.3])],80);else if(hand==='knife'&&st.cut==='v')run(line([p.x-p.fr*.5,p.y],[p.x+p.fr*.5,p.y],14),45);else if(hand)run([...line([p.x,p.y+p.fr*.5],[p.x+.1,p.y-p.fr*.5],14),...(hand==='grater'?line([p.x,p.y-p.fr*.5],[p.x,p.y+p.fr*.5],14):[])],45);
       else{const l=p.foot.reduce((a,b)=>b[1]<a[1]?b:a),y=lerp(l[1],p.y,.18);run(line([p.x+.2,y],[p.x+.2,y-1.1],10),35)}},
     anchor:el=>{const n=el?.id?.slice(2);return kit[n]?[ox+tx0+slotX(kit[n].i),oy+ty0,.1,.55]:[ox,oy,BZ+.3,2]},
-    resize(){/* while the colour tray is open the tools slide out of sight and the bar takes the middle */const wide=W/H>1.15,v=self.view||0;ox=wide?-1.78*(1-tuck):0;oy=wide?0:lerp(1.52,0,max(v,tuck));tx0=wide?4.65:0;ty0=wide?0:lerp(-3.92,-7.2,v);if(tuck){if(wide)tx0=lerp(tx0,max(9,at(W,H/2,0).x+2.8),tuck);else ty0=lerp(ty0,min(-7.2,at(W/2,H,0).y-2),tuck)}tray.visible=tuck<1;desk.position.set(ox,oy,0);tray.position.set(tx0,ty0,0);{const c=$('cuts').style,t=$('tools').style;if(wide){const a=pin(ox+tx0,oy+ty0-1.3,0),y=min(a[1]+10,H-60);if(tuck)a[0]=min(a[0],W-150);c.left=a[0]+'px';c.top=y+'px';c.width='272px';t.setProperty('--side',a[0]+'px');t.setProperty('--low',H-y-48+'px')}else{c.left=c.width='';c.top=document.querySelector('header').getBoundingClientRect().bottom+'px';t.setProperty('--head',c.top)}document.body.classList.toggle('wide',wide)}self.at=[ox,oy];self.span=wide?5.2:4.6;if(toy===self)fitShadow(self.span,0,0);if(!self.set){self.set=true;for(let i=0;i<80;i++)tools(.05)}},
+    resize(){/* while the colour tray is open the tools slide out of sight and the bar takes the middle */const wide=W/H>1.15,v=self.view||0;ox=wide?-1.78*(1-tuck):0;oy=wide?0:lerp(1.52,0,max(v,tuck));tx0=wide?4.65:0;ty0=wide?0:lerp(-3.92,-7.2,v);if(tuck){if(wide)tx0=lerp(tx0,max(9,at(W,H/2,0).x+2.8),tuck);else ty0=lerp(ty0,min(-7.2,at(W/2,H,0).y-2),tuck)}tray.visible=tuck<1;desk.position.set(ox,oy,0);tray.position.set(tx0,ty0,0);{const c=$('cuts').style,t=$('tools').style;if(wide){const a=pin(ox+tx0,oy+ty0-1.3,0),y=min(a[1]+10,H-60);if(tuck)a[0]=min(a[0],W-150);c.left=a[0]+'px';{const s=W<800&&H<=500;c.top=min(y,H-(s?98:60))+'px';c.width=s?'164px':'272px'}t.setProperty('--side',a[0]+'px');t.setProperty('--low',H-y-48+'px')}else{c.left=c.width='';c.top=document.querySelector('header').getBoundingClientRect().bottom+'px';t.setProperty('--head',c.top)}document.body.classList.toggle('wide',wide)}self.at=[ox,oy];self.span=wide?5.2:4.6;if(toy===self)fitShadow(self.span,0,0);if(!self.set){self.set=true;for(let i=0;i<80;i++)tools(.05)}},
     step(dt){clock+=dt;idle=use||grab?0:idle+dt;
       if(swap){swap+=dt*2.6;if(swap<1)slide=-7*swap*swap;else{if(!self.mid2){self.mid2=true;fresh();if(!hand)chocoNow='';stat();buzz(8)}const u=min(1,swap-1);slide=7*(1-u)**3;if(u>=1){swap=0;slide=0;self.mid2=false;play('land',{vol:.6,rate:.7,wet:.2});buzz(14)}}plate.position.x=slide}
       /* press and hold: pick the whole piece up instead of snapping it */
@@ -3656,7 +3666,7 @@ function Globe(){
       /* every change of direction at speed is one shake */
       const d=nx-f.tx,e=nz-f.tz;f.sx=(f.sx||0)*.6+d;f.sz=(f.sz||0)*.6+e;const big=abs(f.sx)>abs(f.sz)?f.sx:f.sz,dir=abs(big)>.22?sign(big):0;f.far+=hypot(d,e);if(dir&&dir!==f.dir){if(f.dir&&f.far>.7)count();f.dir=dir;f.far=0;ph=ph.map(()=>random()*TAU)}f.tx=nx;f.tz=nz},
     up(p){const f=hold;if(!f||f.id!==p.id)return;hold=null;if(!f.moved&&performance.now()-f.at<450)knockOn(p,f)},
-    leave(){trick?.end();mend();uncrack();wide=widen=0;S.z=S.vz=0;hold=script=null;hum('slosh',0);slosh=0},
+    leave(){trick?.end();if(spill)globeNow='';mend();uncrack();wide=widen=0;S.z=S.vz=0;hold=script=null;hum('slosh',0);slosh=0},
     key(e){if(spill){if(/^( |Enter)$/.test(e.key)){e.preventDefault();self.down()}return}if(script)return;const k=e.key;if(k===' '||k==='Enter')script={t:0,flip:false};else if(k==='ArrowUp'||k==='ArrowDown')script={t:0,flip:true};else return;e.preventDefault();
       hold={id:'k',base:script.flip,lx:.3,lz:script.flip?.3:2.6,tx:S.x+.3,tz:S.z+(script.flip?.3:2.6),px:S.x+.3,pz:S.z+(script.flip?.3:2.6),vx:0,vz:0,moved:true,at:0,far:0,dir:0};if(!script.flip)count();wake()},
     anchor:()=>[S.x,0,S.z+HC,R+.12],
@@ -4039,7 +4049,7 @@ function Glitter(){
   /* ---- once the bulldozer has cleared the middle of the tray it hits something: a chest comes up, opens, and gold flies out ---- */
   let chest=null,buried=true,dug=0;
   function bare5(){const x0=round(GX*.18),x1=GX-x0,y0=round(GY*.18),y1=GY-y0;let n=0,c=0;for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){n++;if(H0[j*GX+i]<.3)c++}return c/n}
-  function dig(dt){if(chest||art||(dug+=dt)<.35)return;dug=0;const k=bare5();if(k<.45)buried=true;else if(buried&&k>.74&&tool?.k==='dozer'){buried=false;treasure()}}
+  function dig(dt){if(chest||art||!st.secret||(dug+=dt)<.35)return;dug=0;const k=bare5();if(k<.45)buried=true;else if(buried&&k>.74&&tool?.k==='dozer'){buried=false;treasure()}}
   function treasure(){const u=min(W/390,H/520,1.5),G5=new T.Group(),box=new T.Group(),lid=new T.Group(),m5=(color,o)=>new T.MeshStandardMaterial({color,...o}),wood5=m5('#7a3f1c',{roughness:.6}),dark5=m5('#4d2510',{roughness:.7}),gold5=m5('#ffc02e',{metalness:1,roughness:.24,emissive:'#7a4300',emissiveIntensity:.35}),add=(g,m,p,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
     /* one unit is half the width of the chest. The front looks towards +z */
     const w=1,d=.62,h=.62,wall=(a,b,c,x,y,z,m=wood5)=>add(slab(rr(a,b,.03),c,.012,4,2).translate(0,0,-c/2),m,box,x,y,z);wall(2*w,h,.09,0,h/2,d);wall(2*w,h,.09,0,h/2,-d);for(const s of[-1,1]){const o=wall(2*d,h,.09,s*(w-.045),h/2,0);o.rotation.y=PI/2}wall(2*w,2*d,.06,0,.03,0,dark5).rotation.x=PI/2;
@@ -4206,7 +4216,7 @@ vec3 turn6(vec3 v,float w,float k){vec3 a=normalize(vec3(sin(k*2.4),cos(k*2.4),.
 
   /* pressing and letting go. A key can be held by a finger, the real keyboard or both */
   const speak=(k,up)=>{const id=voiceOf(k),v=VOICE[id],all=!!VOICE[st.voice];let rate=1;if(all){const u=(k.x/bw+.5)*.6+(k.y/bh+.5)*.4;rate=v.tune?2**([0,2,4,7,9,12,14,16][min(7,u*8|0)]/12)*.8:.93+.14*u}say(id,{up,rate,pan:k.x/bw,vol:up?.8:1})};
-  function press(k,by){if(!k)return;if(off6){if(!off6.calm){play('tick',{vol:.3,rate:1.2,pan:k.x/bw});return}}else if(!k.by.size){word6=(word6+(k.id.length>1?'.':k.id.toLowerCase())).slice(-6);if(word6==='fidget'){word6='';setTimeout(()=>{if(toy===self&&!off6){jump6();wake()}},260)}}const first=!k.by.size;k.by.add(by);if(!first)return;speak(k);buzz(12);st.typed=(st.typed||0)+1;keysNow=VOICE[voiceOf(k)].n;const h=uHit.value[hits],c=uHitC.value[hits];h.set(k.x,k.y,.05,1);c.set(VOICE[voiceOf(k)].c).offsetHSL(0,.25,.05);hits=(hits+1)%NHIT;stat();save();wake(700)}
+  function press(k,by){if(!k)return;if(off6){if(!off6.calm){play('tick',{vol:.3,rate:1.2,pan:k.x/bw});return}}else if(!k.by.size){word6=(word6+(k.id.length>1?'.':k.id.toLowerCase())).slice(-6);if(word6==='fidget'&&st.secret){word6='';setTimeout(()=>{if(toy===self&&!off6){jump6();wake()}},260)}}const first=!k.by.size;k.by.add(by);if(!first)return;speak(k);buzz(12);st.typed=(st.typed||0)+1;keysNow=VOICE[voiceOf(k)].n;const h=uHit.value[hits],c=uHitC.value[hits];h.set(k.x,k.y,.05,1);c.set(VOICE[voiceOf(k)].c).offsetHSL(0,.25,.05);hits=(hits+1)%NHIT;stat();save();wake(700)}
   function release(k,by){if(!k||!k.by.delete(by)||k.by.size)return;speak(k,true);wake(700)}
   const freeAll=by=>{for(const k of keys)for(const b of[...k.by])if(!by||b===by||by==='real'&&b[0]==='r')release(k,b)};
   const near=(p,far=.16)=>{const h=at(p.x,p.y,TOPZ-.03);let b=null,d=far;for(const k of keys){const e=hypot(max(abs(h.x-k.x)-k.w/2,0),max(abs(h.y-k.y)-k.h/2,0));if(e<d){d=e;b=k}}return b};
@@ -4319,7 +4329,7 @@ function Piano(){
   const naming=()=>{if(song){pianoNow='The piano knows this one';stat();return}pianoNow=keys.filter(k=>k.by.size).map(k=>name(base()+k.s)).join('  ');stat()};
   /* ---- it knows how the song about the star goes on. The lights go out, and a small star jumps from key to key ---- */
   const SONG=[[5,1],[5,1],[4,1],[4,1],[2,1],[2,1],[0,2],...[0,1].flatMap(()=>[[7,1],[7,1],[5,1],[5,1],[4,1],[4,1],[2,2]]),[0,1],[0,1],[7,1],[7,1],[9,1],[9,1],[7,2],[5,1],[5,1],[4,1],[4,1],[2,1],[2,1],[0,3.4]],BEAT=.43,heard=[],starry=['#ff9f38','#3d2003'],nightly=['#3a4bb8','#0d1440'];let song=null,evTo=1;
-  function hear(m){if(song)return;const n=performance.now();if(heard.length&&n-heard[heard.length-1][1]>4000)heard.length=0;heard.push([m,n]);if(heard.length>7)heard.shift();if(heard.length===7&&[0,0,7,7,9,9,7].every((d,i)=>heard[i][0]-heard[0][0]===d)){const r=heard[0][0];heard.length=0;encore(r)}}
+  function hear(m){if(song||!st.secret)return;const n=performance.now();if(heard.length&&n-heard[heard.length-1][1]>4000)heard.length=0;heard.push([m,n]);if(heard.length>7)heard.shift();if(heard.length===7&&[0,0,7,7,9,9,7].every((d,i)=>heard[i][0]-heard[0][0]===d)){const r=heard[0][0];heard.length=0;encore(r)}}
   function encore(root){const u=min(W,H)/390,G5=new T.Group();let t=0,at5=1.15;const l=SONG.map(([d,b])=>{const o={m:root+d,t:at5,end:at5+b*BEAT*.9};at5+=b*BEAT;return o}),END=at5+.5,keyAt=m=>byS.get(m-base());
     /* the star */
     const pts=[];for(let i=0;i<10;i++){const a=PI/2+i*PI/5,r=i%2?.56:1;pts.push([cos(a)*r,sin(a)*r])}
@@ -4599,7 +4609,7 @@ uniform sampler2D uA,uB,uZ,uBack;uniform vec2 uRes;uniform vec4 uL,uM;uniform ve
   const pot1=v=>{tubby=v;st.tub=v;save();if(v)mix.tub=1;else delete mix.tub;BW.hard=v?1:0;BW.R=v?1.44:1.92;BW.flat=v?1.44:1.2;form.uF.value.z=v?0:.589};
   function swap(v){if(out>0){tell('The tub works with a new batch',2600);return}pot1(v);J=judge(mix);character();pop=.6;still=0;play('land',{vol:.5,wet:.2});marks();say1();wake(800)}
   /* it goes in: count it, work out what it makes, and take back some of the stirring */
-  function goesIn(id,h){mix[id]=(mix[id]||0)+1;list.push([id,h]);if(id==='scent')scent=h;const was=J.made;J=judge(mix);character();const only=Object.keys(mix).filter(k=>k!=='tub').length<2&&!['base','wbase'].includes(id);p=only?0:min(p,STOCK[id].k==='bits'?.6:STOCK[id].k==='drops'?.5:.35);if(!was&&J.made)p=min(p,.1);done=false;cured();still=0;say1();marks();if(!crowded&&kinds()>=CROWD)crowded=due7=true}
+  function goesIn(id,h){mix[id]=(mix[id]||0)+1;list.push([id,h]);if(id==='scent')scent=h;const was=J.made;J=judge(mix);character();const only=Object.keys(mix).filter(k=>k!=='tub').length<2&&!['base','wbase'].includes(id);p=only?0:min(p,STOCK[id].k==='bits'?.6:STOCK[id].k==='drops'?.5:.35);if(!was&&J.made)p=min(p,.1);done=false;cured();still=0;say1();marks();if(!crowded&&st.secret&&kinds()>=CROWD)crowded=due7=true}
   const FLY=.38,POUR={pour:1.05,drops:.75,powder:.8,foam:1.15,tubful:1.1,lump:.5,bits:.85};
   const from=new T.Quaternion(),to=new T.Quaternion(),up3=V(0,0,1),dir=V(),mouth=V(),strand=new T.Mesh(new T.CylinderGeometry(1,1,1,16,18,true).translate(0,-.5,0).rotateX(PI/2),mat({color:'#fff',roughness:.08,clearcoat:1,side:T.DoubleSide}));strand.visible=false;strand.castShadow=true;strand.frustumCulled=false;group.add(strand);
   const packs={};
@@ -6207,7 +6217,7 @@ function Pottery(){
     const menu1=()=>{if(shop.act===b)shop.menu()};
     /* ---- left spinning at full speed with no hand on it: it starts to swing, lets go, slaps against the screen and slides down. The piece itself comes back just as it was ---- */
     const DIZZY=20;let spun8=0,wild=0,lost=null,lift8=0;const endLost=()=>{if(lost)OVER.end(lost)};
-    function dizzy(dt){const on=want&&b.om>12&&!U&&!morph&&!b.swap&&!b.sk.use&&!lost&&toy===self&&shop.act===b,was=spun8;spun8=on?spun8+dt:max(0,spun8-dt*(U?16:7));if(on&&was<12&&spun8>=12){tell('It is getting wobbly',2600);play('rumble',{vol:.18,rate:1.3})}
+    function dizzy(dt){const on=want&&st.secret&&b.om>12&&!U&&!morph&&!b.swap&&!b.sk.use&&!lost&&toy===self&&shop.act===b,was=spun8;spun8=on?spun8+dt:max(0,spun8-dt*(U?16:7));if(on&&was<12&&spun8>=12){tell('It is getting wobbly',2600);play('rumble',{vol:.18,rate:1.3})}
       wild=.17*smooth(11.5,DIZZY,spun8)**1.6;if(on&&wild>.03&&random()<dt*9*wild*6){const a=b.ang+rnd();drops.throw(cos(a)*.6,sin(a)*.6,ZH+.4,cos(a)*2.4,sin(a)*2.4,.8,slipC(),.02+random()*.025)}if(spun8>=DIZZY){spun8=0;fling()}}
     /* a flat dollop with a ragged edge, one unit wide on average, thick in the middle */
     function dollop(lobes,rough8){const NR8=16,NA8=lobes?120:40,P=[],ix=[],ph=[0,1,2,3].map(()=>random()*TAU),L=Array.from({length:lobes},(_,i)=>({a:(i+rnd()*.35)/lobes*TAU,h:.12+random()**2*.62,w:.13+random()*.12})),edge=a=>{let r=.8+rough8*(sin(a*2+ph[0])*.5+sin(a*3+ph[1])*.4+sin(a*5+ph[2])*.25);for(const l of L)r+=l.h*exp(-((wrap(a-l.a)/l.w)**2));return r};
@@ -6413,16 +6423,18 @@ function theme(){
   document.body.classList.toggle('dim',(d||!!toy?.hot)&&!night);const hex=toy?toy.bg[night?1:0]:'#ffffff';bgT.set(hex);scene.environment=makeEnv(toy?.bounce||hex);expo.t=d?(night?.22:.1):night?.86:1;wake(500);if(app){const m=$('bar')||document.head.appendChild(Object.assign(document.createElement('meta'),{id:'bar',name:'theme-color'}));m.content=getComputedStyle(document.body).backgroundColor}
 }
 dark.addEventListener('change',theme);new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function show(t){
-  t=NAMES[t]?t:'pop';const first=!toy,next=get(t);if(toy===next)return;
+function show(t,again){
+  t=NAMES[t]?t:'pop';const first=!toy,next=get(t);if(toy===next&&!again)return;
   toy?.leave?.();OVER.clear();if(toy)toy.group.visible=false;down.clear();toy=next;toy.group.visible=true;fitShadow(toy.span,...(toy.mid||[]));st.toy=t;toolNow='';
   document.body.dataset.toy=t;$('name').textContent=NAMES[t];$('motion').textContent=t==='glitter'?'Move it with your phone':'Shake it with your phone';for(const k of ORDER)$('k-'+k).hidden=k!==t;$('ring').style.display='none';
-  document.querySelectorAll('nav [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));{const n=ORDER.indexOf(t),s=document.querySelector('nav').style;s.setProperty('--n',n);s.setProperty('--a',n%7);s.setProperty('--b',n/7|0)}
+  document.querySelectorAll('nav [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));{const n=ORDER.indexOf(t),s=document.querySelector('nav').style;s.setProperty('--n',n);s.setProperty('--a',n%8);s.setProperty('--b',n/8|0)}
   intro=calm.matches?1:.72;iv=0;sway.x=sway.y=sway.tx=sway.ty=0;theme();if(first){tableM.color.copy(bgT);expo.v=expo.t}
   toy.menu?.();stat();save();size();
 }
-const mini=(v,e)=>{st.mini=v;save();document.body.classList.add('slide');document.body.classList.toggle('mini',v);snap(v?900:1200,.3);buzz(8);if(!e.detail)setTimeout(()=>$(v?'pull':'tuck').focus(),calm.matches?0:300);wake()};
-$('tuck').onclick=e=>mini(true,e);$('pull').onclick=e=>mini(false,e);
+$('e-on').onclick=()=>{st.secret=!st.secret;save();eggCount();play('tick',{vol:.3,rate:st.secret?1:.8,wet:.1});buzz(8);if(!st.secret&&toy)show(st.toy,true)};
+/* few: the toys are hidden. mini: everything is, and what comes back afterwards is what was there before */
+const bars=(few,all,e,to)=>{const less=few>st.few||all>st.mini,c=document.body.classList;st.few=few;st.mini=all;save();c.add('slide');c.toggle('few',few);c.toggle('mini',all);snap(less?900:1200,.3);buzz(8);if(!e.detail)setTimeout(()=>$(to).focus(),calm.matches?0:300);wake()};
+$('fold').onclick=e=>bars(true,false,e,'unfold');$('unfold').onclick=e=>bars(false,false,e,'fold');$('tuck').onclick=$('tuck2').onclick=e=>bars(st.few,true,e,'pull');$('pull').onclick=e=>bars(st.few,false,e,st.few?'tuck2':'tuck');
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==st.toy){show(b.dataset.t);snap(1200,.3);buzz(8)}};
 
 /* the loop runs only while something moves, to save battery */
@@ -6431,7 +6443,7 @@ function wake(ms=250){awake=max(awake,performance.now()+ms);if(!raf&&toy){prev=p
 function frame(now){
   const gap=now-prev,dt=clamp(gap/1000,.001,.034);prev=now;
   if(gap>0&&gap<120){seen++;slow+=gap;if(seen===45){const ms=slow/seen;seen=slow=0;if(tried&&ms>tried*.92){dpr=min(best,dpr*1.25);tried=0;settled=true;size()}else if(ms>24&&dpr>1.05&&!settled){tried=ms;dpr=max(1,dpr*.8);size()}else tried=0}}
-  if(tuck!==+st.mini){tuck=calm.matches?+st.mini:clamp(tuck+(st.mini?1:-1)*dt/.24,0,1);frameUp();if(toy!==toys.glitter)toy.resize?.();awake=max(awake,now+80);if(tuck===+st.mini)setTimeout(()=>{document.body.classList.remove('slide');size()},60)}
+  if(tuck!==+st.mini||fold!==+st.few){const go=(v,on)=>calm.matches?+on:clamp(v+(on?1:-1)*dt/.24,0,1);tuck=go(tuck,st.mini);fold=go(fold,st.few);frameUp();if(toy!==toys.glitter)toy.resize?.();awake=max(awake,now+80);if(tuck===+st.mini&&fold===+st.few)setTimeout(()=>{document.body.classList.remove('slide');size()},60)}
   let busy=toy.step(dt,now);if(OVER.step(dt))busy=true;
   for(let i=0;i<2;i++){iv+=((1-intro)*330-iv*21)*dt/2;intro+=iv*dt/2}toy.group.scale.setScalar(intro);
   for(const a of['x','y'])sway[a]+=(sway['t'+a]-sway[a])*min(1,dt*7);
