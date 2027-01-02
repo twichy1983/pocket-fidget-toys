@@ -35,7 +35,7 @@ Thirteen 3D fidget toys to play with, all in one place.
 • Glitter: a whole screen of it. Push it, blow it, rake it, or tilt your phone and watch it slide. Paint a picture under it, or pick glitter that glows in the dark
 • Keys: a keyboard where every key sounds different
 • Piano: from three octaves up to all 88 keys, with the notes written on them
-• Slime: mix 45 ingredients into 30 kinds of slime, then stretch and squish it, or fill the whole screen and drag your fingers through
+• Slime: mix 45 ingredients into 30 kinds of slime, then stretch and squish it, or fill the whole screen and drag your fingers through, and save your best ones in a gallery
 • Wood: stack, nail, screw, drill and saw wooden blocks, turn bowls and cups on a spinning lathe, or carve wood by hand, then save your best pieces in a gallery
 • Pottery: shape wet clay on a spinning wheel, carve, paint and glaze it, fire it in a kiln, and squeegee the mess off the floor
 
